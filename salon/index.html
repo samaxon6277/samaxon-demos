@@ -318,6 +318,97 @@ footer a:hover{color:#fff;transform:translateX(4px)}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ===== smoothness pass (29 Dec 2026): gentle ease-out, .55-.9s, smaller movement, zero jhatka ===== */
+.btn,.nav-links a.btn,.chip,.arc-btn,.burger,.drawer-close{transition:transform .65s var(--ease),box-shadow .65s var(--ease),background-color .65s var(--ease),color .65s var(--ease),border-color .65s var(--ease)}
+.btn svg,.card .more svg,.dd-btn svg{transition:transform .65s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn-primary::after{transition:transform .9s var(--ease)}
+header{transition:transform .75s var(--ease),background-color .65s var(--ease),box-shadow .65s var(--ease);will-change:transform}
+.logo-mark{transition:transform .75s var(--ease)}
+.logo:hover .logo-mark{transform:rotate(-4deg) scale(1.04)}
+.nav-links a{transition:color .6s var(--ease),background-color .6s var(--ease)}
+.nav-links a::after{transition:transform .65s var(--ease)}
+.burger:hover{border-color:var(--primary);transform:translateY(-1px)}
+.burger:active{transform:scale(.97)}
+.drawer-bg{opacity:0;visibility:hidden;transition:opacity .65s var(--ease),visibility 0s linear .65s}
+.drawer.open .drawer-bg{opacity:1;visibility:visible;transition:opacity .65s var(--ease),visibility 0s}
+.drawer-panel{visibility:hidden;transition:transform .8s var(--ease),visibility 0s linear .8s}
+.drawer.open .drawer-panel{visibility:visible;transition:transform .8s var(--ease),visibility 0s}
+.drawer-panel a{transition:background-color .6s var(--ease),color .6s var(--ease),transform .6s var(--ease)}
+.drawer-panel a:hover,.drawer-panel a.active{transform:translateX(3px)}
+.drawer-panel a svg{width:18px;height:18px;flex:none}
+.drawer.open .drawer-panel a{animation:softIn .65s var(--ease) backwards}
+.drawer.open .drawer-panel a:nth-of-type(2){animation-delay:.06s}
+.drawer.open .drawer-panel a:nth-of-type(3){animation-delay:.12s}
+.drawer.open .drawer-panel a:nth-of-type(4){animation-delay:.18s}
+.drawer.open .drawer-panel a:nth-of-type(5){animation-delay:.24s}
+.drawer.open .drawer-panel a:nth-of-type(6){animation-delay:.3s}
+.drawer-close:hover{background:var(--tint);color:var(--primary);transform:rotate(90deg)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes softIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes imgIn{from{opacity:0}to{opacity:1}}
+.page.active{animation:pageIn .75s var(--ease)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.arch-badge{animation-duration:6s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.card{transition:transform .75s var(--ease),box-shadow .75s var(--ease),border-color .75s var(--ease)}
+.card:hover{transform:translateY(-4px)}
+.card .ic{transition:transform .75s var(--ease)}
+.card:hover .ic{transform:rotate(-4deg) scale(1.04)}
+.card:hover .more svg{transform:translateX(3px)}
+.arc-btn:hover{transform:translateY(-2px)}
+.arc-dots i{transition:width .65s var(--ease),background-color .65s var(--ease)}
+.card-img,.svc-img{background:linear-gradient(160deg,var(--tint),var(--sky-tint))}
+.gal,.arc-item{background:linear-gradient(170deg,#F3E3EE,#E6DCF5 55%,#D8E9F5)}
+.card-img img,.svc-img img,.gal img,.arc-item img,.arch>img{animation:imgIn .85s var(--ease) backwards}
+.card-img img,.svc-img img,.gal img{transition:transform .9s var(--ease)}
+.card:hover .card-img img,.svc:hover .svc-img img,.gal:hover img{transform:scale(1.035)}
+.chip:hover{transform:translateY(-1px)}
+.svc{animation:softIn .65s var(--ease) backwards;transition:transform .75s var(--ease),box-shadow .75s var(--ease)}
+.svc:hover{transform:translateY(-4px)}
+.avatar{transition:transform .8s var(--ease)}
+.stylist:hover .avatar{transform:scale(1.035) rotate(2deg)}
+.gal{transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
+.gal:hover{transform:translateY(-4px) scale(1.008);box-shadow:var(--shadow)}
+.inp{transition:border-color .6s var(--ease),box-shadow .6s var(--ease),background-color .6s var(--ease)}
+.err-msg{display:block;max-height:0;opacity:0;overflow:hidden;margin-top:0;transform:translateY(-3px);transition:max-height .6s var(--ease),opacity .6s var(--ease),margin-top .6s var(--ease),transform .6s var(--ease)}
+.err-msg.show{max-height:3.4em;opacity:1;margin-top:7px;transform:none;animation:none}
+.dd-list,.cal{visibility:hidden;transform:translateY(-6px) scale(.99);transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s linear .6s}
+.dd.open .dd-list,.cal.open{visibility:visible;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s}
+.dd-list button{transition:background-color .55s var(--ease),color .55s var(--ease)}
+.dd.open .dd-list button{animation:softIn .55s var(--ease) backwards}
+.dd.open .dd-list button:nth-child(2){animation-delay:.05s}
+.dd.open .dd-list button:nth-child(3){animation-delay:.1s}
+.dd.open .dd-list button:nth-child(4){animation-delay:.15s}
+.dd.open .dd-list button:nth-child(5){animation-delay:.2s}
+.dd.open .dd-list button:nth-child(6){animation-delay:.25s}
+.dd.open .dd-list button:nth-child(n+7){animation-delay:.3s}
+.cal-grid{animation:softIn .55s var(--ease) backwards;min-height:284px;align-content:start}
+.cal-head{animation:softIn .55s var(--ease) backwards}
+.cal-nav button{transition:background-color .55s var(--ease),color .55s var(--ease),transform .55s var(--ease)}
+.cal-nav button:hover{transform:translateY(-1px)}
+.cal-grid button{transition:background-color .55s var(--ease),color .55s var(--ease),transform .55s var(--ease),box-shadow .55s var(--ease)}
+.cal-grid button:hover:not(:disabled){transform:scale(1.06)}
+footer a{transition:color .6s var(--ease),transform .6s var(--ease)}
+footer a:hover{transform:translateX(3px)}
+.toast{opacity:0;visibility:hidden;transition:transform .75s var(--ease),opacity .65s var(--ease),visibility 0s linear .75s}
+.toast.show{opacity:1;visibility:visible;transition:transform .75s var(--ease),opacity .65s var(--ease),visibility 0s}
+.count{font-variant-numeric:tabular-nums}
+.crafted-btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(120deg,var(--primary),#4A3A75 58%,var(--accent));color:#fff;font-weight:800;font-size:.86rem;letter-spacing:.01em;padding:11px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.28);box-shadow:0 12px 28px rgba(58,24,41,.35);transition:transform .65s var(--ease),box-shadow .65s var(--ease),background-color .65s var(--ease),color .65s var(--ease)}
+.crafted-btn svg{width:16px;height:16px;flex:none;transition:transform .65s var(--ease)}
+.crafted-btn:hover{color:#fff;transform:translateY(-2px);box-shadow:0 18px 38px rgba(109,46,79,.5)}
+.crafted-btn:hover svg{transform:translateX(3px)}
+.crafted-btn:active{transform:translateY(0) scale(.985)}
+.foot-bottom{align-items:center}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -335,7 +426,7 @@ footer a:hover{color:#fff;transform:translateX(4px)}
       <a href="#contact" data-nav="contact">Contact</a>
       <a class="btn btn-primary nav-cta" href="#booking" data-nav="booking">Book a Visit
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <button class="burger" id="burger" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg></button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg></button>
     </nav>
   </div>
 </header>
@@ -344,12 +435,12 @@ footer a:hover{color:#fff;transform:translateX(4px)}
   <div class="drawer-bg" id="drawerBg"></div>
   <div class="drawer-panel">
     <button class="drawer-close" id="drawerClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <a href="#home" data-nav="home">Home <span>→</span></a>
-    <a href="#services" data-nav="services">Services <span>→</span></a>
-    <a href="#gallery" data-nav="gallery">Gallery <span>→</span></a>
-    <a href="#stylists" data-nav="stylists">Stylists <span>→</span></a>
-    <a href="#booking" data-nav="booking">Booking <span>→</span></a>
-    <a href="#contact" data-nav="contact">Contact <span>→</span></a>
+    <a href="#home" data-nav="home">Home <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#services" data-nav="services">Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#gallery" data-nav="gallery">Gallery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#stylists" data-nav="stylists">Stylists <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#booking" data-nav="booking">Booking <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#contact" data-nav="contact">Contact <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <p style="color:var(--muted);font-weight:600;font-size:.88rem;padding:14px 16px">Concept demo website by SamaXon Digital Solutions. Salon name, team and prices are sample content.</p>
   </div>
 </div>
@@ -587,7 +678,8 @@ footer a:hover{color:#fff;transform:translateX(4px)}
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="yr"></span> Lumière Salon — concept demo by SamaXon Digital Solutions</span>
+      <span>© <span id="yr"></span> Lumière Salon — concept demo</span>
+      <a class="crafted-btn" href="https://samaxon.site" target="_blank" rel="noopener">Crafted by SamaXon Digital Solutions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <span>Multi-page demo · Home / Services / Gallery / Stylists / Booking / Contact</span>
     </div>
   </div>
@@ -718,7 +810,7 @@ function arcRender(){
     var y=abs*abs*16;
     el.style.transform="translateX("+x+"px) translateY("+y+"px) rotateY("+rotY+"deg) scale("+sc+")";
     el.style.opacity=abs>3.2?0:String(Math.max(.25,1-abs*.3));
-    el.style.filter="blur("+Math.min(3.2,abs*1.15)+"px) brightness("+(1-Math.min(.22,abs*.08))+")";
+    el.style.filter="blur("+Math.min(2,abs*.8)+"px) brightness("+(1-Math.min(.18,abs*.06))+")";
     el.style.zIndex=String(50-Math.round(abs*10));
     el.style.pointerEvents=abs>3.2?"none":"auto";
   });
@@ -726,10 +818,12 @@ function arcRender(){
   arcDots.forEach(function(d,i){d.classList.toggle("on",i===cur)});
   arcLabel.textContent=(cur+1)+" / "+LOOKS.length+" — "+LOOKS[cur].t;
 }
-function arcAnimate(){
+var arcLastT=0;
+function arcAnimate(ts){
+  var dt=arcLastT?Math.min(50,ts-arcLastT):16.7;arcLastT=ts;
   var diff=arcTarget-arcPos;
-  if(Math.abs(diff)<0.001){arcPos=arcTarget;arcRender();arcRaf=null;return}
-  arcPos+=diff*(reduced?1:0.11);
+  if(reduced||Math.abs(diff)<0.001){arcPos=arcTarget;arcRender();arcRaf=null;arcLastT=0;return}
+  arcPos+=diff*(1-Math.exp(-dt/150));
   arcRender();
   arcRaf=requestAnimationFrame(arcAnimate);
 }
@@ -748,7 +842,7 @@ var drag=null;
 stage.addEventListener("pointerdown",function(e){
   drag={x:e.clientX,pos:arcPos,lastX:e.clientX,lastT:performance.now(),vel:0,moved:false};
   stage.setPointerCapture(e.pointerId);
-  if(arcRaf){cancelAnimationFrame(arcRaf);arcRaf=null}
+  if(arcRaf){cancelAnimationFrame(arcRaf);arcRaf=null;arcLastT=0}
 });
 stage.addEventListener("pointermove",function(e){
   if(!drag)return;
@@ -764,7 +858,7 @@ stage.addEventListener("pointermove",function(e){
 });
 function dragEnd(){
   if(!drag)return;
-  var flick=drag.moved?-drag.vel*2.2:0;
+  var flick=drag.moved?Math.max(-1.2,Math.min(1.2,-drag.vel*2.2)):0;
   arcGo(Math.round(arcPos+flick));
   drag=null;
 }
@@ -783,7 +877,9 @@ $("#galGrid").innerHTML=GALLERY.map(function(l,i){
 var CATS=["All","Hair","Skin","Bridal","Nails","Spa","Grooming"];
 var activeCat="All";
 function renderFilters(){
-  $("#svcFilters").innerHTML=CATS.map(function(c){
+  var wrap=$("#svcFilters");
+  if(wrap.children.length){$$(".chip",wrap).forEach(function(b){b.classList.toggle("on",b.dataset.cat===activeCat)});return}
+  wrap.innerHTML=CATS.map(function(c){
     return '<button class="chip'+(c===activeCat?" on":"")+'" data-cat="'+c+'">'+c+'</button>';
   }).join("");
   $$("#svcFilters .chip").forEach(function(b){
@@ -794,10 +890,21 @@ var SVC_IMG={Hair:[1,7,9,2],Skin:[10,6,11],Bridal:[5,3,8],Nails:[4,7],Spa:[6,10,
 var SVC_ALT={1:"Styling stations with arched mirrors and cream chairs",2:"Hair wash lounge with reclining chairs and basins",3:"Marble reception desk with blush pink lounge seating",4:"Nail and pedicure lounge by tall windows",5:"Bridal makeup vanity with round illuminated mirrors",6:"Spa room with two treatment beds",7:"Colour and product bar with arched display shelves",8:"Relax lounge with a curved sofa and pink armchairs",9:"Wood-panelled grooming and styling stations",10:"Calm spa treatment room with a massage bed",11:"Arched shelves of salon care products",12:"Grand salon hall with chandeliers and arched mirrors"};
 (function(){var seen={};SERVICES.forEach(function(s){var pool=SVC_IMG[s.c]||[1];var k=seen[s.c]||0;seen[s.c]=k+1;s.img=pool[k%pool.length]});})();
 function inr(n){return "₹"+n.toLocaleString("en-IN")}
+function smoothSwap(el,mutate){
+  if(reduced||!el.children.length){mutate();return}
+  var oldH=el.offsetHeight;
+  el.style.height=oldH+"px";el.style.overflow="hidden";
+  el.style.transition="height .7s cubic-bezier(.22,1,.36,1)";
+  mutate();
+  var newH=el.scrollHeight;
+  requestAnimationFrame(function(){el.style.height=newH+"px"});
+  setTimeout(function(){el.style.height="";el.style.overflow="";el.style.transition=""},760);
+}
 function renderServices(){
+  smoothSwap($("#svcGrid"),function(){
   var list=SERVICES.filter(function(s){return activeCat==="All"||s.c===activeCat});
-  $("#svcGrid").innerHTML=list.map(function(s){
-    return '<article class="svc"><div class="svc-img">'+photo(s.img,SVC_ALT[s.img])+'</div><div class="svc-top"><h3>'+s.n+'</h3><span class="cat">'+s.c+'</span></div>'
+  $("#svcGrid").innerHTML=list.map(function(s,i){
+    return '<article class="svc" style="animation-delay:'+Math.min(i*55,330)+'ms"><div class="svc-img">'+photo(s.img,SVC_ALT[s.img])+'</div><div class="svc-top"><h3>'+s.n+'</h3><span class="cat">'+s.c+'</span></div>'
       +'<p>'+s.d+'</p><div class="svc-meta"><div class="price">'+inr(s.p)+'<small>Demo price</small></div>'
       +'<span class="dur">'+ICONS.clock+s.t+'</span></div>'
       +'<button class="btn btn-ghost book-link" data-book="'+s.n+'">Book this '+ICONS.arrow+'</button></article>';
@@ -808,6 +915,7 @@ function renderServices(){
       goPage("booking");
       toast("Service selected — pick your date and time.");
     });
+  });
   });
 }
 renderFilters();renderServices();
@@ -842,10 +950,12 @@ $("#hoursList").innerHTML=HOURS.map(function(h,i){
 var PAGES=["home","services","gallery","stylists","booking","contact"];
 function goPage(name){
   if(PAGES.indexOf(name)<0)name="home";
+  var cur=$(".page.active");
+  if(cur&&cur.id==="page-"+name){closeDrawer();window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});return}
   PAGES.forEach(function(p){$("#page-"+p).classList.toggle("active",p===name)});
   $$("[data-nav]").forEach(function(a){a.classList.toggle("active",a.dataset.nav===name)});
   closeDrawer();
-  window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+  window.scrollTo(0,0);
   if(location.hash!=="#"+name)history.replaceState(null,"","#"+name);
   requestAnimationFrame(function(){observeReveals();typeHeadings();});
 }
@@ -866,8 +976,8 @@ $$("#stylistGrid [data-stylist]").forEach(function(b){
 
 /* drawer */
 var drawer=$("#drawer");
-function closeDrawer(){drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true")}
-$("#burger").addEventListener("click",function(){drawer.classList.add("open");drawer.setAttribute("aria-hidden","false")});
+function closeDrawer(){drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");$("#burger").setAttribute("aria-expanded","false");document.body.style.overflow=""}
+$("#burger").addEventListener("click",function(){header.classList.remove("hidden");drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");this.setAttribute("aria-expanded","true");document.body.style.overflow="hidden"});
 $("#drawerClose").addEventListener("click",closeDrawer);
 $("#drawerBg").addEventListener("click",closeDrawer);
 
@@ -904,13 +1014,14 @@ function typeHeadings(){
       if(!en[0].isIntersecting)return;
       io.disconnect();h.dataset.done="1";
       var text=h.dataset.type.replace(/&amp;/g,"&");
+      var hh=h.offsetHeight;if(hh)h.style.minHeight=hh+"px";
       if(reduced){h.textContent=text;return}
       h.innerHTML='<span class="tw"></span><span class="caret"></span>';
       var span=h.querySelector(".tw"),i=0;
       (function step(){
         span.textContent=text.slice(0,++i);
         if(i<text.length)setTimeout(step,42);
-        else setTimeout(function(){h.textContent=text},900);
+        else setTimeout(function(){h.textContent=text;h.style.minHeight=""},900);
       })();
     },{threshold:.4});
     io.observe(h);
@@ -918,17 +1029,24 @@ function typeHeadings(){
 }
 
 /* ---------- reveal + counters ---------- */
+var revealIO=null;
 function observeReveals(){
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}
-    });
-  },{threshold:.12});
-  $$(".reveal:not(.in)").forEach(function(el){io.observe(el)});
+  if(!revealIO){
+    revealIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add("in");revealIO.unobserve(en.target);
+          setTimeout(function(){en.target.style.transitionDelay="0ms"},1150);
+        }
+      });
+    },{threshold:.12});
+  }
+  $$(".reveal:not(.in)").forEach(function(el){revealIO.observe(el)});
 }
 var cio=new IntersectionObserver(function(entries){
   entries.forEach(function(en){
-    if(!en.isIntersecting)return;
+    if(!en.isIntersecting||en.target.dataset.counted)return;
+    en.target.dataset.counted="1";
     cio.unobserve(en.target);
     var to=+en.target.dataset.to,start=null;
     if(reduced){en.target.textContent=to;return}
@@ -940,11 +1058,13 @@ var cio=new IntersectionObserver(function(entries){
     })(performance.now());
   });
 },{threshold:.5});
-$$(".count").forEach(function(el){cio.observe(el)});
+$$(".count").forEach(function(el){if(!reduced)el.textContent="0";cio.observe(el)});
 
 /* ---------- toast ---------- */
 var toastTimer=null;
 function toast(msg){
+  var tEl=$("#toast");
+  if(tEl.classList.contains("show")&&!reduced&&tEl.animate)tEl.animate([{opacity:.35},{opacity:1}],{duration:550,easing:"cubic-bezier(.22,1,.36,1)"});
   $("#toastText").textContent=msg;
   $("#toast").classList.add("show");
   clearTimeout(toastTimer);
@@ -953,7 +1073,7 @@ function toast(msg){
 
 /* ---------- custom dropdowns ---------- */
 function makeDropdown(el,placeholder,options){
-  el.innerHTML='<button type="button" class="inp dd-btn" aria-haspopup="listbox"><span class="ph dd-label">'+placeholder+'</span>'
+  el.innerHTML='<button type="button" class="inp dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="ph dd-label">'+placeholder+'</span>'
     +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>'
     +'<div class="dd-list" role="listbox">'+options.map(function(o){
         return '<button type="button" role="option" data-val="'+o.v+'"><span>'+o.v+'</span>'+(o.h?"<small>"+o.h+"</small>":"")+'</button>';
@@ -970,10 +1090,10 @@ function makeDropdown(el,placeholder,options){
     e.stopPropagation();
     var was=el.classList.contains("open");
     closeAllPopups();
-    if(!was)el.classList.add("open");
+    if(!was){el.classList.add("open");btn.setAttribute("aria-expanded","true")}
   });
   $$(".dd-list button",el).forEach(function(b){
-    b.addEventListener("click",function(){el._set(b.dataset.val);el.classList.remove("open");clearErr(el)});
+    b.addEventListener("click",function(){el._set(b.dataset.val);el.classList.remove("open");btn.setAttribute("aria-expanded","false");clearErr(el)});
   });
   return el;
 }
@@ -1030,7 +1150,7 @@ dateBtn.addEventListener("click",function(e){
   if(!was)cal.classList.add("open");
 });
 function closeAllPopups(){
-  $$(".dd.open").forEach(function(d){d.classList.remove("open")});
+  $$(".dd.open").forEach(function(d){d.classList.remove("open");var b=d.querySelector(".dd-btn");if(b)b.setAttribute("aria-expanded","false")});
   cal.classList.remove("open");
 }
 document.addEventListener("click",function(e){
