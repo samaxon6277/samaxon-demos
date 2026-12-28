@@ -10,19 +10,26 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - name: Download zip from draft release and extract interior demos
+      - name: Download zip and extract new demos
         run: |
           set -e
-          ASSET_ID=$(gh api repos/${{ github.repository }}/releases --jq '.[] | .assets[] | select(.name=="samaxon-demos-live.zip") | .id' | head -1)
+          ASSET_ID=$(gh api repos/${{ github.repository }}/releases --jq '.[] | .assets[] | select(.name=="samaxon-demos-new.zip") | .id' | head -1)
           echo "Asset: $ASSET_ID"
           gh api repos/${{ github.repository }}/releases/assets/$ASSET_ID -H "Accept: application/octet-stream" > /tmp/demos.zip
-          unzip -l /tmp/demos.zip | head -50
-          unzip -o /tmp/demos.zip "designer-homez/*" "studio-shya/*" "casa-interior-studio/*"
-          ls -R designer-homez studio-shya casa-interior-studio
+          unzip -l /tmp/demos.zip
+          rm -rf /tmp/x && mkdir -p /tmp/x && unzip -o /tmp/demos.zip -d /tmp/x
+          for d in salon cafe real-estate gym; do
+            src=$(find /tmp/x -type d -name "$d" | head -1)
+            echo "$d -> $src"
+            test -n "$src"
+            rm -rf "$d"
+            cp -R "$src" "$d"
+            ls -R "$d" | head -40
+          done
       - name: Commit extracted folders
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add designer-homez studio-shya casa-interior-studio
-          git commit -m "Add interior demo sites" || echo "Nothing to commit"
+          git add salon cafe real-estate gym
+          git commit -m "Add salon cafe real-estate gym demo sites" || echo "Nothing to commit"
           git push
