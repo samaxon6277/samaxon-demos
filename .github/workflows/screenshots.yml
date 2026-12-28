@@ -1,4 +1,4 @@
-name: Screenshots
+name: Screenshots all pages 9x16
 on:
   workflow_dispatch:
 permissions:
@@ -8,19 +8,88 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Take 9x16 screenshots
+      - name: Install playwright
+        run: pip install -q playwright && python -m playwright install --with-deps chromium
+      - name: Screenshot every page of every demo at 540x960
         run: |
-          set -e
-          mkdir -p screenshots
-          for d in salon cafe real-estate gym; do
-            google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=540,960 --virtual-time-budget=12000 --screenshot="screenshots/$d.png" "https://samaxon6277.github.io/samaxon-demos/$d/"
-            ls -lh "screenshots/$d.png"
-            file "screenshots/$d.png"
-          done
+          cat > /tmp/shots.py <<'PY'
+          import os, re, shutil, threading, http.server, functools
+          from playwright.sync_api import sync_playwright
+          handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory='.')
+          srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8000), handler)
+          threading.Thread(target=srv.serve_forever, daemon=True).start()
+          demos = ['salon', 'cafe', 'real-estate', 'gym']
+          shutil.rmtree('screenshots', ignore_errors=True)
+          os.makedirs('screenshots', exist_ok=True)
+          manifest = []
+          def slug(route):
+              s = re.sub(r'[^a-z0-9]+', '-', route.lower()).strip('-')
+              return s or 'home'
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              for d in demos:
+                  ctx = b.new_context(viewport={'width': 540, 'height': 960}, device_scale_factor=1)
+                  page = ctx.new_page()
+                  base = f'http://127.0.0.1:8000/{d}/'
+                  queue = ['']
+                  seen = set()
+                  os.makedirs(f'screenshots/{d}', exist_ok=True)
+                  # discover nav buttons (cafe style) first
+                  try:
+                      page.goto(base, wait_until='networkidle', timeout=30000)
+                  except Exception:
+                      page.goto(base, timeout=30000)
+                  page.wait_for_timeout(1200)
+                  nav_texts = page.evaluate("""() => [...document.querySelectorAll('nav button, header button')].map(e => e.innerText.trim()).filter(Boolean)""")
+                  for t in nav_texts:
+                      try:
+                          page.goto(base, timeout=30000); page.wait_for_timeout(600)
+                          page.get_by_role('button', name=t, exact=False).first.click(timeout=3000)
+                          page.wait_for_timeout(800)
+                          h = page.evaluate('() => location.hash')
+                          if h and h not in queue:
+                              queue.append(h)
+                      except Exception as e:
+                          print(d, 'nav button skip', t, e)
+                  while queue and len(seen) < 35:
+                      route = queue.pop(0)
+                      key = route.rstrip('/') or '#home'
+                      if key in seen:
+                          continue
+                      seen.add(key)
+                      url = base + route if route else base
+                      try:
+                          page.goto(url, wait_until='networkidle', timeout=30000)
+                      except Exception:
+                          page.goto(url, timeout=30000)
+                      page.wait_for_timeout(1800)
+                      page.evaluate('() => window.scrollTo(0,0)')
+                      page.wait_for_timeout(400)
+                      name = slug(route) if route else 'home'
+                      path = f'screenshots/{d}/{name}.png'
+                      page.screenshot(path=path)
+                      title = page.title()
+                      manifest.append(f'{d}/{name}.png\t{route or "(root)"}\t{title}')
+                      print('SHOT', path, route, title, flush=True)
+                      hrefs = page.evaluate("""() => [...document.querySelectorAll('a[href^=\"#\"]')].map(a => a.getAttribute('href'))""")
+                      for h in hrefs:
+                          if h and len(h) > 1 and h not in queue and (h.rstrip('/') or '#home') not in seen:
+                              queue.append(h)
+                  shutil.copyfile(f'screenshots/{d}/home.png', f'screenshots/{d}.png')
+                  ctx.close()
+              b.close()
+          open('screenshots/manifest.txt', 'w').write('\n'.join(manifest) + '\n')
+          print('\n'.join(manifest))
+          print('TOTAL', len(manifest))
+          PY
+          python /tmp/shots.py
+          find screenshots -type f | sort
+          file screenshots/*/*.png | head -60
       - name: Commit screenshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add screenshots
-          git commit -m "Add 9x16 screenshots for new demos" || echo "Nothing to commit"
+          git status --short
+          git commit -m "Add 9x16 screenshots of every page of all four demos" || echo "Nothing to commit"
           git push
