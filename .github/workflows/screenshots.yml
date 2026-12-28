@@ -19,38 +19,47 @@ jobs:
           srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8000), handler)
           threading.Thread(target=srv.serve_forever, daemon=True).start()
           demos = ['salon', 'cafe', 'real-estate', 'gym']
+          click_pages = {
+            'salon': [('Home','home'),('Services','services'),('Gallery','gallery'),('Stylists','stylists'),('Book a Visit','booking'),('Contact','contact')],
+            'cafe': [('Home','home'),('Menu','menu'),('Gallery','gallery'),('Story','story'),('Reservation','reserve'),('Contact','contact')],
+          }
           shutil.rmtree('screenshots', ignore_errors=True)
           os.makedirs('screenshots', exist_ok=True)
           manifest = []
           def slug(route):
               s = re.sub(r'[^a-z0-9]+', '-', route.lower()).strip('-')
               return s or 'home'
+          def snap(page, d, name, route):
+              page.evaluate('() => window.scrollTo(0,0)')
+              page.wait_for_timeout(500)
+              path = f'screenshots/{d}/{name}.png'
+              page.screenshot(path=path)
+              h1 = page.evaluate("() => (document.querySelector('h1')||{}).innerText || ''")
+              manifest.append(f'{d}/{name}.png\t{route}\t{page.title()}\t{h1.strip()[:80]}')
+              print('SHOT', path, route, h1.strip()[:80], flush=True)
           with sync_playwright() as p:
               b = p.chromium.launch()
               for d in demos:
                   ctx = b.new_context(viewport={'width': 540, 'height': 960}, device_scale_factor=1)
                   page = ctx.new_page()
                   base = f'http://127.0.0.1:8000/{d}/'
-                  queue = ['']
-                  seen = set()
                   os.makedirs(f'screenshots/{d}', exist_ok=True)
-                  # discover nav buttons (cafe style) first
                   try:
                       page.goto(base, wait_until='networkidle', timeout=30000)
                   except Exception:
                       page.goto(base, timeout=30000)
-                  page.wait_for_timeout(1200)
-                  nav_texts = page.evaluate("""() => [...document.querySelectorAll('nav button, header button')].map(e => e.innerText.trim()).filter(Boolean)""")
-                  for t in nav_texts:
-                      try:
-                          page.goto(base, timeout=30000); page.wait_for_timeout(600)
-                          page.get_by_role('button', name=t, exact=False).first.click(timeout=3000)
-                          page.wait_for_timeout(800)
-                          h = page.evaluate('() => location.hash')
-                          if h and h not in queue:
-                              queue.append(h)
-                      except Exception as e:
-                          print(d, 'nav button skip', t, e)
+                  page.wait_for_timeout(1500)
+                  if d in click_pages:
+                      for label, name in click_pages[d]:
+                          clicked = page.evaluate("""(label) => { const els=[...document.querySelectorAll('nav a, nav button, header a, header button')]; const el=els.find(e=>e.innerText.trim()===label) || els.find(e=>e.innerText.trim().startsWith(label)); if(el){el.click(); return true;} return false; }""", label)
+                          print(d, label, 'clicked', clicked, flush=True)
+                          page.wait_for_timeout(1800)
+                          snap(page, d, name, '#' + name)
+                      shutil.copyfile(f'screenshots/{d}/home.png', f'screenshots/{d}.png')
+                      ctx.close()
+                      continue
+                  queue = ['']
+                  seen = set()
                   while queue and len(seen) < 35:
                       route = queue.pop(0)
                       key = route.rstrip('/') or '#home'
@@ -63,14 +72,8 @@ jobs:
                       except Exception:
                           page.goto(url, timeout=30000)
                       page.wait_for_timeout(1800)
-                      page.evaluate('() => window.scrollTo(0,0)')
-                      page.wait_for_timeout(400)
                       name = slug(route) if route else 'home'
-                      path = f'screenshots/{d}/{name}.png'
-                      page.screenshot(path=path)
-                      title = page.title()
-                      manifest.append(f'{d}/{name}.png\t{route or "(root)"}\t{title}')
-                      print('SHOT', path, route, title, flush=True)
+                      snap(page, d, name, route or '(root)')
                       hrefs = page.evaluate("""() => [...document.querySelectorAll('a[href^=\"#\"]')].map(a => a.getAttribute('href'))""")
                       for h in hrefs:
                           if h and len(h) > 1 and h not in queue and (h.rstrip('/') or '#home') not in seen:
@@ -84,12 +87,11 @@ jobs:
           PY
           python /tmp/shots.py
           find screenshots -type f | sort
-          file screenshots/*/*.png | head -60
       - name: Commit screenshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add screenshots
           git status --short
-          git commit -m "Add 9x16 screenshots of every page of all four demos" || echo "Nothing to commit"
+          git commit -m "Fix salon cafe page screenshots via nav clicks, all pages 9x16" || echo "Nothing to commit"
           git push
