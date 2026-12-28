@@ -1,0 +1,43 @@
+salon/home.png	(root)	Lumière Salon — Concept Demo by SamaXon
+salon/services.png	#services	Lumière Salon — Concept Demo by SamaXon
+salon/gallery.png	#gallery	Lumière Salon — Concept Demo by SamaXon
+salon/stylists.png	#stylists	Lumière Salon — Concept Demo by SamaXon
+salon/contact.png	#contact	Lumière Salon — Concept Demo by SamaXon
+salon/booking.png	#booking	Lumière Salon — Concept Demo by SamaXon
+cafe/home.png	(root)	Velora Café — Concept Demo by SamaXon
+cafe/gallery.png	#gallery	Velora Café — Concept Demo by SamaXon
+cafe/story.png	#story	Velora Café — Concept Demo by SamaXon
+cafe/reserve.png	#reserve	Velora Café — Concept Demo by SamaXon
+cafe/contact.png	#contact	Velora Café — Concept Demo by SamaXon
+cafe/menu.png	#menu	Velora Café — Concept Demo by SamaXon
+real-estate/home.png	(root)	Aurelle Estates — Signature Homes in Gurugram (Concept Demo)
+real-estate/home.png	#/home	Aurelle Estates — Signature Homes in Gurugram (Concept Demo)
+real-estate/listings.png	#/listings	Listings · Aurelle Estates (Concept Demo)
+real-estate/gallery.png	#/gallery	Gallery · Aurelle Estates (Concept Demo)
+real-estate/about.png	#/about	About · Aurelle Estates (Concept Demo)
+real-estate/enquiry.png	#/enquiry	Enquiry · Aurelle Estates (Concept Demo)
+real-estate/property-skyline-penthouse.png	#/property/skyline-penthouse	Property Details · Aurelle Estates (Concept Demo)
+real-estate/enquiry-prop-skyline-penthouse.png	#/enquiry?prop=skyline-penthouse	Enquiry · Aurelle Estates (Concept Demo)
+real-estate/property-marble-court-villa.png	#/property/marble-court-villa	Property Details · Aurelle Estates (Concept Demo)
+real-estate/enquiry-prop-marble-court-villa.png	#/enquiry?prop=marble-court-villa	Enquiry · Aurelle Estates (Concept Demo)
+real-estate/property-aranya-residence.png	#/property/aranya-residence	Property Details · Aurelle Estates (Concept Demo)
+real-estate/enquiry-prop-aranya-residence.png	#/enquiry?prop=aranya-residence	Enquiry · Aurelle Estates (Concept Demo)
+real-estate/property-heritage-haveli-suite.png	#/property/heritage-haveli-suite	Property Details · Aurelle Estates (Concept Demo)
+real-estate/enquiry-prop-heritage-haveli-suite.png	#/enquiry?prop=heritage-haveli-suite	Enquiry · Aurelle Estates (Concept Demo)
+real-estate/property-fireside-manor.png	#/property/fireside-manor	Property Details · Aurelle Estates (Concept Demo)
+real-estate/enquiry-prop-fireside-manor.png	#/enquiry?prop=fireside-manor	Enquiry · Aurelle Estates (Concept Demo)
+real-estate/property-ivory-duplex.png	#/property/ivory-duplex	Property Details · Aurelle Estates (Concept Demo)
+real-estate/enquiry-prop-ivory-duplex.png	#/enquiry?prop=ivory-duplex	Enquiry · Aurelle Estates (Concept Demo)
+real-estate/property-gardenia-floor.png	#/property/gardenia-floor	Property Details · Aurelle Estates (Concept Demo)
+real-estate/enquiry-prop-gardenia-floor.png	#/enquiry?prop=gardenia-floor	Enquiry · Aurelle Estates (Concept Demo)
+real-estate/property-sky-office-suite.png	#/property/sky-office-suite	Property Details · Aurelle Estates (Concept Demo)
+real-estate/enquiry-prop-sky-office-suite.png	#/enquiry?prop=sky-office-suite	Enquiry · Aurelle Estates (Concept Demo)
+real-estate/property-lakeview-residence.png	#/property/lakeview-residence	Property Details · Aurelle Estates (Concept Demo)
+real-estate/enquiry-prop-lakeview-residence.png	#/enquiry?prop=lakeview-residence	Enquiry · Aurelle Estates (Concept Demo)
+gym/home.png	(root)	AEROFIT Club — Home (Concept Demo)
+gym/programs.png	#programs	AEROFIT Club — Programs (Concept Demo)
+gym/trainers.png	#trainers	AEROFIT Club — Trainers (Concept Demo)
+gym/gallery.png	#gallery	AEROFIT Club — Gallery (Concept Demo)
+gym/plans.png	#plans	AEROFIT Club — Plans (Concept Demo)
+gym/contact.png	#contact	AEROFIT Club — Contact (Concept Demo)
+gym/trial.png	#trial	AEROFIT Club — Trial (Concept Demo)
