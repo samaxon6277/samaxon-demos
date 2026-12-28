@@ -1,4 +1,4 @@
-name: Extract demos
+name: Extract demos v2
 on:
   workflow_dispatch:
 permissions:
@@ -10,11 +10,12 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - name: Download zip and extract new demos
+      - name: Download v2 zip and extract all four demos
         run: |
           set -e
-          ASSET_ID=$(gh api repos/${{ github.repository }}/releases --jq '.[] | .assets[] | select(.name=="samaxon-demos-new.zip") | .id' | head -1)
+          ASSET_ID=$(gh api repos/${{ github.repository }}/releases --jq '.[] | .assets[] | select(.name=="samaxon-demos-new-v2.zip") | .id' | head -1)
           echo "Asset: $ASSET_ID"
+          test -n "$ASSET_ID"
           gh api repos/${{ github.repository }}/releases/assets/$ASSET_ID -H "Accept: application/octet-stream" > /tmp/demos.zip
           unzip -l /tmp/demos.zip
           rm -rf /tmp/x && mkdir -p /tmp/x && unzip -o /tmp/demos.zip -d /tmp/x
@@ -24,12 +25,13 @@ jobs:
             test -n "$src"
             rm -rf "$d"
             cp -R "$src" "$d"
-            ls -R "$d" | head -40
+            find "$d" -type f | sort
           done
       - name: Commit extracted folders
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add salon cafe real-estate gym
-          git commit -m "Add salon cafe real-estate gym demo sites" || echo "Nothing to commit"
+          git status --short
+          git commit -m "Update salon cafe real-estate gym demos from v2 zip" || echo "Nothing to commit"
           git push
