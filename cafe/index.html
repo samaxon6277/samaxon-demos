@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><link rel="icon" href="data:,"><title>Velora Café — Concept Demo by SamaXon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7EF;--surface:#fff;--ink:#12241E;--primary:#2D5A4C;--primary2:#1E4035;--peach:#F2A87E;--peach-soft:#FDEEE2;--peach-dark:#9A4E26;--mint:#E4F1EA;--mint2:#4FCFAD;--muted:#46594F;--line:#E3DCCB;--gold:#B7793B;--radius:22px;--shadow:0 18px 45px rgba(45,90,76,.13)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--mint)}::-webkit-scrollbar-thumb{background:var(--primary);border-radius:99px;border:2px solid var(--mint)}
+::selection{background:var(--peach);color:var(--ink)}button,input,textarea{font:inherit}button{cursor:pointer;min-height:44px}:focus-visible{outline:3px solid var(--peach-dark);outline-offset:3px;border-radius:8px}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif;line-height:1.05;font-weight:600}
+.wrap{width:min(1180px,92%);margin:auto}.page{display:none}.page.active{display:block;animation:pageIn .55s cubic-bezier(.22,1,.36,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* NAV hide/show */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:transform .45s cubic-bezier(.22,1,.36,1),background .35s,box-shadow .35s}
+nav.scrolled{background:rgba(251,247,239,.92);backdrop-filter:blur(16px);box-shadow:0 10px 35px rgba(18,36,30,.10)}
+nav.hidden{transform:translateY(-110%)}
+.nav-in{width:min(1180px,92%);margin:auto;display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--ink);text-align:left}
+.logo-mark{width:44px;height:44px;border-radius:50% 50% 50% 8px;background:linear-gradient(135deg,var(--primary),var(--mint2));display:grid;place-items:center;color:#fff;flex:none;transition:transform .4s}
+.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}
+.logo b{font-family:"Cormorant Garamond",serif;font-size:27px;line-height:1;display:block}.logo small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--peach-dark);font-weight:800}
+.links{display:flex;gap:4px;margin-left:auto}.links button{background:none;border:0;padding:10px 13px;border-radius:99px;font-weight:700;color:var(--muted);position:relative;transition:.3s}
+.links button:after{content:"";position:absolute;left:16px;right:16px;bottom:6px;height:2px;background:var(--peach-dark);transform:scaleX(0);transition:.35s;border-radius:2px}
+.links button:hover{color:var(--primary);transform:translateY(-1px)}.links button.on{color:var(--primary)}.links button.on:after{transform:scaleX(1)}
+.btn{border:0;border-radius:99px;padding:13px 24px;font-weight:800;display:inline-flex;align-items:center;gap:9px;justify-content:center;transition:.35s cubic-bezier(.22,1,.36,1);text-decoration:none}
+.btn-p{background:var(--primary);color:#fff;box-shadow:0 12px 28px rgba(45,90,76,.28)}.btn-p:hover{background:var(--primary2);transform:translateY(-3px)}
+.btn-o{background:#fff;color:var(--primary);border:1.5px solid var(--line)}.btn-o:hover{border-color:var(--peach);transform:translateY(-3px);box-shadow:var(--shadow)}
+.btn-peach{background:var(--peach);color:var(--ink)}.btn-peach:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(242,168,126,.45)}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line);background:#fff;place-items:center}
+.mobile-menu{display:none;background:rgba(251,247,239,.98);border-top:1px solid var(--line);padding:12px 4% 20px}
+.mobile-menu.open{display:grid;gap:4px}.mobile-menu button{text-align:left;background:none;border:0;padding:13px 14px;border-radius:14px;font-weight:800;color:var(--ink)}.mobile-menu button.on{background:var(--mint);color:var(--primary)}
+.demo-tag{position:fixed;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:var(--ink);color:#FFF3E4;padding:9px 15px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.04em;box-shadow:var(--shadow)}
+/* HERO */
+.hero{padding:138px 0 70px;position:relative;background:radial-gradient(700px 420px at 88% 8%,#FDE3CF,transparent 65%),radial-gradient(650px 420px at 4% 30%,#DFF0E7,transparent 65%),var(--bg)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);color:var(--peach-dark);font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:8px 15px;border-radius:99px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;margin-top:26px}
+h1{font-size:clamp(52px,7.2vw,92px);letter-spacing:-.01em}h1 em{color:var(--primary);font-style:italic}h1 .pe{color:var(--peach-dark)}
+.caret{display:inline-block;width:3px;height:.82em;background:var(--peach-dark);vertical-align:-.08em;margin-left:3px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.lead{font-size:18px;color:var(--muted);max-width:540px;margin:20px 0 28px}.cta-row{display:flex;gap:13px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}.hero-meta div b{display:block;font-size:15px}.hero-meta span{color:var(--muted);font-size:13px}
+.scene{border-radius:190px 190px 28px 28px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff;position:relative;transition:transform .5s}.scene:hover{transform:translateY(-6px) rotate(.4deg)}
+.scene svg{display:block;width:100%;height:auto}
+.float-card{position:absolute;background:#fff;border-radius:18px;padding:13px 17px;box-shadow:var(--shadow);display:flex;gap:11px;align-items:center;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-9px)}}.fc1{left:-18px;bottom:42px}.fc2{right:-10px;top:64px;animation-delay:1.4s}
+.float-card b{font-size:19px;line-height:1.1;display:block}.float-card span{font-size:12px;color:var(--muted)}
+.ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none}.ic-p{background:var(--peach-soft);color:var(--peach-dark)}.ic-m{background:var(--mint);color:var(--primary)}
+/* sections */
+section{padding:78px 0}.sec-head{max-width:680px;margin-bottom:42px}.sec-head.center{margin-inline:auto;text-align:center}
+h2{font-size:clamp(38px,5vw,58px);margin:14px 0 12px}h2 em{color:var(--primary);font-style:italic}
+.sec-head p{color:var(--muted);font-size:17px}.tint{background:linear-gradient(180deg,var(--mint),#EFF6F1)}.peachbg{background:linear-gradient(180deg,var(--peach-soft),#FFF6EC)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s cubic-bezier(.22,1,.36,1)}.reveal.in{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 22px;text-align:center;transition:.4s}.stat:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--peach)}
+.stat .num{font-family:"Cormorant Garamond",serif;font-size:clamp(46px,5vw,66px);font-weight:700;color:var(--primary);line-height:1}.stat p{color:var(--muted);font-weight:700;font-size:14px;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.45s cubic-bezier(.22,1,.36,1)}.card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.card .art{height:190px;overflow:hidden}.card .art svg{width:100%;height:100%;display:block;transition:transform .7s}.card:hover .art svg{transform:scale(1.07)}
+.card-body{padding:22px}.card h3{font-size:28px;margin-bottom:7px}.card p{color:var(--muted);font-size:15px}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.price{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;color:var(--peach-dark)}
+.tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--mint);color:var(--primary);padding:5px 11px;border-radius:99px}.tag.pe{background:var(--peach-soft);color:var(--peach-dark)}
+/* arc gallery */
+.arc-stage{position:relative;height:440px;perspective:1200px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.arc-stage:active{cursor:grabbing}.arc-card{position:absolute;left:50%;top:26px;width:min(340px,72vw);margin-left:calc(min(340px,72vw)/-2);border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 24px 55px rgba(18,36,30,.20);will-change:transform,opacity;transition:box-shadow .3s}
+.arc-card svg{display:block;width:100%;height:270px}.arc-cap{padding:16px 20px 20px}.arc-cap h3{font-size:26px}.arc-cap p{color:var(--muted);font-size:14px}
+.arc-reflect{transform:scaleY(-1);opacity:.14;mask-image:linear-gradient(to top,transparent 55%,#000);-webkit-mask-image:linear-gradient(to top,transparent 55%,#000);pointer-events:none}
+.arc-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
+.arrow{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--primary);transition:.3s}.arrow:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+.dots{display:flex;gap:8px}.dot{width:11px;height:11px;min-height:11px;border-radius:99px;border:0;background:#CBD8CF;padding:0;transition:.35s}.dot.on{width:32px;background:var(--peach-dark)}
+.hint{text-align:center;color:var(--muted);font-size:13px;font-weight:700;margin-top:12px}
+/* menu */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:11px 20px;font-weight:800;color:var(--muted);transition:.3s}.chip:hover{transform:translateY(-2px);border-color:var(--peach)}.chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.veg{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--primary)}.veg i{width:14px;height:14px;border:2px solid var(--primary);border-radius:4px;display:grid;place-items:center}.veg i:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary)}.veg.nv{color:var(--peach-dark)}.veg.nv i{border-color:var(--peach-dark)}.veg.nv i:before{background:var(--peach-dark);border-radius:1px;transform:rotate(45deg)}
+/* story */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}.split .scene{border-radius:28px}
+.timeline{display:grid;gap:0;margin-top:10px}.tl{display:grid;grid-template-columns:86px 26px 1fr;gap:14px;padding:20px 0;border-bottom:1px dashed var(--line)}
+.tl b{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--peach-dark)}.tl .node{width:16px;height:16px;border-radius:50%;background:var(--peach);border:4px solid #fff;box-shadow:0 0 0 2px var(--peach);margin-top:9px}
+.tl h3{font-size:25px}.tl p{color:var(--muted);font-size:15px}
+.quote{background:var(--primary);color:#EFF8F2;border-radius:30px;padding:clamp(32px,5vw,58px);position:relative;overflow:hidden}
+.quote:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(242,168,126,.25);right:-110px;top:-130px}
+.quote p{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,3.6vw,42px);line-height:1.25;position:relative}.quote small{display:block;margin-top:18px;font-family:Manrope;font-size:14px;color:#CDE6D8;font-weight:700}
+/* forms custom */
+.form-card{background:#fff;border:1px solid var(--line);border-radius:30px;padding:clamp(24px,4vw,44px);box-shadow:var(--shadow)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}
+label{font-weight:800;font-size:14px}.field input,.field textarea{border:1.5px solid var(--line);border-radius:15px;padding:14px 16px;background:#FFFDF8;color:var(--ink);width:100%;transition:.3s;min-height:52px}
+.field textarea{min-height:104px;resize:vertical}.field input:hover,.field textarea:hover{border-color:var(--peach)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px var(--mint)}
+.err{color:#B3261E;font-size:13px;font-weight:700;display:none}.field.bad input{border-color:#B3261E}.field.bad .err{display:block}
+.dd{position:relative}.dd-btn{width:100%;display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);background:#FFFDF8;border-radius:15px;padding:14px 16px;font-weight:700;color:var(--ink);min-height:52px;transition:.3s}
+.dd-btn:hover{border-color:var(--peach)}.dd-btn svg{transition:.3s}.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd-list{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:7px;z-index:30;display:none;max-height:248px;overflow:auto}
+.dd.open .dd-list{display:block;animation:pageIn .25s}.dd-list button{display:flex;width:100%;text-align:left;background:none;border:0;padding:11px 13px;border-radius:11px;font-weight:700;color:var(--muted)}.dd-list button:hover{background:var(--mint);color:var(--primary)}.dd-list button.sel{background:var(--peach-soft);color:var(--peach-dark)}
+.seg{display:flex;background:var(--mint);border-radius:99px;padding:5px;gap:4px}.seg button{flex:1;border:0;background:none;border-radius:99px;padding:11px;font-weight:800;color:var(--muted);transition:.3s}.seg button.on{background:#fff;color:var(--primary);box-shadow:0 4px 14px rgba(18,36,30,.12)}
+.success{display:none;text-align:center;padding:18px 0}.success.show{display:block;animation:pageIn .5s}
+.success .big-ic{width:78px;height:78px;border-radius:50%;background:var(--mint);color:var(--primary);display:grid;place-items:center;margin:0 auto 18px}
+.summary{background:var(--peach-soft);border-radius:18px;padding:18px;text-align:left;margin:20px 0;font-weight:700;color:var(--ink);white-space:pre-line}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.info{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.4s}.info:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.info h3{font-size:26px;margin:14px 0 6px}.info p{color:var(--muted);font-size:15px}.info a{color:var(--peach-dark);font-weight:800}
+footer{background:var(--ink);color:#E9F2EC;padding:64px 0 110px}footer h3{font-size:36px;color:#fff}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:38px}.foot p,.foot button{color:#BFD2C6}.foot button{display:block;background:none;border:0;padding:6px 0;font-weight:700;text-align:left;min-height:36px}.foot button:hover{color:var(--peach)}
+.foot small{color:#93AA9C;display:block;margin-top:34px;border-top:1px solid rgba(255,255,255,.14);padding-top:20px}
+.page-hero{padding:150px 0 30px;text-align:center;background:radial-gradient(640px 340px at 50% 0,#FDE3CF,transparent 70%)}
+.page-hero p{color:var(--muted);max-width:600px;margin:auto;font-size:17px}
+@media(max-width:960px){.links,.nav-cta{display:none}.burger{display:grid}.hero-grid,.split{grid-template-columns:1fr}.cards,.menu-grid,.info-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr 1fr}.fc1{left:8px}.fc2{right:8px}}
+@media(max-width:600px){section{padding:56px 0}.hero{padding-top:116px}.cards,.menu-grid,.info-grid,.fgrid{grid-template-columns:1fr}.arc-stage{height:430px}.tl{grid-template-columns:64px 20px 1fr}.foot{grid-template-columns:1fr}.demo-tag{font-size:11px;right:10px}.hero-meta{gap:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<nav id="nav"><div class="nav-in">
+<button class="logo" data-go="home" aria-label="Velora Café home"><span class="logo-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10h13v5a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M7 6c0-1.2 1-1.3 1-2.5M11 6c0-1.2 1-1.3 1-2.5"/></svg></span><span><b>Velora</b><small>Café &amp; Kitchen</small></span></button>
+<div class="links" id="links"></div>
+<button class="btn btn-p nav-cta" data-go="reserve">Reserve a Table</button>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+</div><div class="mobile-menu" id="mobileMenu"></div></nav>
+
+<main>
+<!-- HOME -->
+<div class="page" id="page-home">
+<header class="hero"><div class="wrap"><span class="eyebrow">Concept Demo · SamaXon Portfolio</span>
+<div class="hero-grid"><div>
+<h1><span class="typewriter" data-text="Slow mornings, golden afternoons."></span><span class="caret"></span></h1>
+<p class="lead">Velora is a fictional premium café concept — ivory arches, peach light, mint calm, and a kitchen that treats every plate like a small celebration.</p>
+<div class="cta-row"><button class="btn btn-p" data-go="reserve">Reserve a Table <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn btn-o" data-go="menu">Explore the Menu</button></div>
+<div class="hero-meta"><div><b>8 AM – 11 PM</b><span>Open every day</span></div><div><b>Andheri West</b><span>Concept location, Mumbai</span></div><div><b>Pet friendly</b><span>Outdoor terrace</span></div></div>
+</div>
+<div style="position:relative"><div class="scene" id="heroScene"></div>
+<div class="float-card fc1"><span class="ic ic-p"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span><span><b>4.9 / 5</b><span>Guest rating (demo)</span></span></div>
+<div class="float-card fc2"><span class="ic ic-m"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span><b>15 min</b><span>Fresh from the oven</span></span></div>
+</div></div></div></header>
+
+<section><div class="wrap"><div class="stats">
+<div class="stat reveal"><div class="num"><span class="count" data-to="12">0</span></div><p>Years of craft (concept)</p></div>
+<div class="stat reveal"><div class="num"><span class="count" data-to="48">0</span>+</div><p>Dishes on the menu</p></div>
+<div class="stat reveal"><div class="num"><span class="count" data-to="120">0</span>k</div><p>Cups poured &amp; counting</p></div>
+<div class="stat reveal"><div class="num"><span class="count" data-to="4.9" data-dec="1">0</span></div><p>Average guest rating</p></div>
+</div></div></section>
+
+<section class="peachbg"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Signature Plates</span><h2><span class="typewriter" data-text="Loved at first bite"></span></h2><p>Three plates our concept kitchen is known for — tap through to the full menu for everything else.</p></div>
+<div class="cards" id="signatureCards"></div>
+<div style="text-align:center;margin-top:36px"><button class="btn btn-p" data-go="menu">See Full Menu</button></div></div></section>
+
+<section><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">The Space</span><h2><span class="typewriter" data-text="Walk through Velora"></span></h2><p>Drag the curved gallery, use the arrows, or tap a side card — it settles softly on the nearest scene.</p></div>
+<div id="arcHome"></div></div></section>
+
+<section class="tint"><div class="wrap"><div class="quote reveal"><p>“A café should feel like sunlight you can sit inside — warm, unhurried, and quietly beautiful.”</p><small>— The Velora philosophy, concept story</small>
+<div style="margin-top:26px;position:relative"><button class="btn btn-peach" data-go="story">Read Our Story</button></div></div></div></section>
+</div>
+
+<!-- MENU -->
+<div class="page" id="page-menu">
+<header class="page-hero"><div class="wrap"><span class="eyebrow">Menu</span><h1 style="font-size:clamp(46px,6vw,76px)"><span class="typewriter" data-text="Made fresh, all day"></span><span class="caret"></span></h1><p>Concept menu with demo prices in rupees. Filter by mood — breakfast, mains, patisserie or coffee.</p></div></header>
+<section style="padding-top:36px"><div class="wrap"><div class="chips" id="menuChips"></div><div class="menu-grid" id="menuGrid"></div>
+<p class="hint" style="margin-top:28px">Prices are illustrative for this concept demo. Taxes extra in a real café.</p></div></section>
+</div>
+
+<!-- GALLERY -->
+<div class="page" id="page-gallery">
+<header class="page-hero"><div class="wrap"><span class="eyebrow">Gallery</span><h1 style="font-size:clamp(46px,6vw,76px)"><span class="typewriter" data-text="Moments at Velora"></span><span class="caret"></span></h1><p>Curved 3D arc gallery — drag with momentum, arrow keys work too.</p></div></header>
+<section style="padding-top:30px"><div class="wrap"><div id="arcGallery"></div>
+<div class="cards" id="galleryCards" style="margin-top:56px"></div></div></section>
+</div>
+
+<!-- STORY -->
+<div class="page" id="page-story">
+<header class="page-hero"><div class="wrap"><span class="eyebrow">Our Story</span><h1 style="font-size:clamp(46px,6vw,76px)"><span class="typewriter" data-text="From one oven to a neighbourhood"></span><span class="caret"></span></h1><p>A fictional founding story, written the way a real café would tell it.</p></div></header>
+<section style="padding-top:36px"><div class="wrap"><div class="split">
+<div class="reveal"><h2>It began with <em>peach light</em> and one good oven</h2><p style="color:var(--muted);font-size:17px;margin-bottom:16px">Velora started as a six-table bakery where the morning sun fell through arched windows and turned everything gold. Guests came for croissants and stayed for the calm.</p><p style="color:var(--muted);font-size:17px">Today the concept kitchen serves slow breakfasts, hand-pulled coffee and patisserie made in small batches — never rushed, never ordinary.</p>
+<div class="cta-row" style="margin-top:26px"><button class="btn btn-p" data-go="reserve">Book Your Morning</button><button class="btn btn-o" data-go="gallery">See the Space</button></div></div>
+<div class="scene reveal" id="storyScene"></div></div>
+<div style="margin-top:70px" class="reveal"><div class="sec-head"><span class="eyebrow">Milestones</span><h2>The Velora <em>journey</em></h2></div><div class="timeline" id="timeline"></div></div>
+</div></section>
+</div>
+
+<!-- RESERVE -->
+<div class="page" id="page-reserve">
+<header class="page-hero"><div class="wrap"><span class="eyebrow">Reservation</span><h1 style="font-size:clamp(46px,6vw,76px)"><span class="typewriter" data-text="Your table is waiting"></span><span class="caret"></span></h1><p>Pick a day, time and party size. This demo validates everything and shows your summary — nothing is sent anywhere.</p></div></header>
+<section style="padding-top:36px"><div class="wrap" style="max-width:820px"><div class="form-card">
+<form id="resForm" novalidate><div class="fgrid">
+<div class="field"><label for="rName">Your name</label><input id="rName" placeholder="e.g. Aarav Sharma" autocomplete="name"><span class="err">Please enter your name (at least 2 letters).</span></div>
+<div class="field"><label for="rPhone">Phone (10 digits)</label><input id="rPhone" placeholder="98765 43210" inputmode="tel" autocomplete="tel"><span class="err">Enter a valid 10-digit mobile number.</span></div>
+<div class="field"><label>Day</label><div class="dd" id="ddDay"></div></div>
+<div class="field"><label>Time</label><div class="dd" id="ddTime"></div></div>
+<div class="field"><label>Guests</label><div class="dd" id="ddGuests"></div></div>
+<div class="field"><label>Seating</label><div class="seg" id="segSeat"><button type="button" class="on">Indoor</button><button type="button">Terrace</button><button type="button">Window</button></div></div>
+<div class="field full"><label for="rNote">Special request (optional)</label><textarea id="rNote" placeholder="Birthday, quiet corner, high chair…"></textarea></div>
+</div>
+<button class="btn btn-p" type="submit" style="width:100%;margin-top:24px;padding:16px">Confirm Reservation</button>
+<p class="hint">Concept demo — no real booking is made and no data leaves this page.</p></form>
+<div class="success" id="resSuccess"><div class="big-ic"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+<h2 style="margin:0">Table reserved, <em id="sucName">friend</em></h2><p style="color:var(--muted)">Here is your demo reservation summary:</p>
+<div class="summary" id="sucSummary"></div>
+<div class="cta-row" style="justify-content:center"><button class="btn btn-o" id="copyBtn">Copy Summary</button><button class="btn btn-p" id="againBtn">Make Another</button></div>
+<p class="hint" id="copyMsg"></p></div>
+</div></div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+<header class="page-hero"><div class="wrap"><span class="eyebrow">Contact</span><h1 style="font-size:clamp(46px,6vw,76px)"><span class="typewriter" data-text="Come say hello"></span><span class="caret"></span></h1><p>Concept contact details for the demo — a real client site would carry their verified number and address here.</p></div></header>
+<section style="padding-top:36px"><div class="wrap">
+<div class="info-grid" id="infoGrid"></div>
+<div class="split" style="margin-top:56px"><div class="form-card reveal"><h2 style="font-size:38px;margin-top:0">Send a <em>message</em></h2>
+<form id="msgForm" novalidate><div class="fgrid" style="grid-template-columns:1fr">
+<div class="field"><label for="mName">Name</label><input id="mName" placeholder="Your name"><span class="err">Please enter your name.</span></div>
+<div class="field"><label for="mText">Message</label><textarea id="mText" placeholder="Catering, events, feedback…"></textarea><span class="err">Write at least 10 characters.</span></div>
+</div><button class="btn btn-p" type="submit" style="width:100%;margin-top:18px;padding:15px">Prepare Message</button>
+<p class="hint" id="msgOut">Demo form — your message is prepared on this page only.</p></form></div>
+<div class="scene reveal" id="contactScene"></div></div>
+</div></section>
+</div>
+</main>
+
+<footer><div class="wrap"><div class="foot">
+<div><h3>Velora Café</h3><p style="margin-top:10px;max-width:340px">A premium café concept demo designed by SamaXon Digital Solutions — multi-page, light premium palette, curved 3D gallery.</p></div>
+<div><h3 style="font-size:24px">Explore</h3><div id="footLinks"></div></div>
+<div><h3 style="font-size:24px">Visit (Concept)</h3><p>14, Linking Road, Andheri West<br>Mumbai — demo address<br>Open daily 8 AM – 11 PM</p></div>
+</div><small>Concept demo by SamaXon · Fictional café, illustrative prices and ratings · No real bookings are taken on this page.</small></div></footer>
+<div class="demo-tag">Concept Demo · SamaXon</div>
+
+<script>
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ---------- SVG illustrated scenes (no stock, no emoji) ---------- */
+function scene(kind){var sky={cafe:["#FDE3CF","#FFF6EC"],coffee:["#E4F1EA","#FFF6EC"],pastry:["#FDEEE2","#FFF9F0"],pasta:["#E9F3EC","#FFF6EC"],terrace:["#DFF0E7","#FDEEE2"],oven:["#FDE3CF","#FFF3E4"]}[kind]||["#FDEEE2","#FFF6EC"];
+var inner={
+cafe:'<path d="M60 300V130a70 70 0 0 1 140 0v170z" fill="#fff" opacity=".75"/><path d="M230 300V110a80 80 0 0 1 160 0v190z" fill="#fff" opacity=".9"/><circle cx="310" cy="95" r="34" fill="#F2A87E"/><rect x="90" y="238" width="240" height="14" rx="7" fill="#2D5A4C"/><rect x="120" y="252" width="12" height="48" fill="#1E4035"/><rect x="288" y="252" width="12" height="48" fill="#1E4035"/><path d="M170 238c0-16 12-24 26-24s26 8 26 24z" fill="#F2A87E"/><rect x="238" y="214" width="34" height="24" rx="5" fill="#fff"/><path d="M272 219h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#fff" stroke-width="5"/><path d="M70 300c8-34 26-50 44-54-4 22-16 42-44 54zM350 300c-8-34-26-50-44-54 4 22 16 42 44 54z" fill="#4FCFAD" opacity=".8"/>',
+coffee:'<circle cx="210" cy="165" r="105" fill="#fff"/><circle cx="210" cy="165" r="82" fill="#FDEEE2"/><circle cx="210" cy="165" r="58" fill="#8A5A36"/><path d="M210 128c20 14 20 30 0 44-20-14-20-30 0-44zM210 150c10 8 10 18 0 26-10-8-10-18 0-26z" fill="#FFF3E4"/><path d="M292 145h14a24 24 0 0 1 0 48h-18" fill="none" stroke="#fff" stroke-width="13"/><path d="M175 62c0-14 12-16 12-30M215 62c0-14 12-16 12-30M255 62c0-14 12-16 12-30" stroke="#F2A87E" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="88" cy="248" r="26" fill="#F2A87E"/><circle cx="340" cy="70" r="16" fill="#4FCFAD"/>',
+pastry:'<rect x="60" y="120" width="300" height="150" rx="18" fill="#fff" opacity=".85"/><rect x="60" y="190" width="300" height="10" fill="#E3DCCB"/><path d="M105 185c4-26 24-38 44-32 18 5 24 20 18 32z" fill="#E8A15C"/><path d="M120 160c10 8 24 8 34 0M118 174c12 8 26 8 38 0" stroke="#B7793B" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="245" cy="162" r="27" fill="#F7C8A8"/><circle cx="245" cy="150" r="10" fill="#C94F3D"/><path d="M300 185v-34h44v34z" fill="#BFE6D2"/><path d="M300 151c8-10 14 4 22-4s14 6 22 4" fill="#4FCFAD"/><path d="M105 255c6-22 26-30 42-24 15 6 18 16 14 24zM205 255c6-22 26-30 42-24 15 6 18 16 14 24zM300 255c4-18 20-26 34-20 12 5 15 13 12 20z" fill="#E8A15C"/><rect x="48" y="270" width="324" height="14" rx="7" fill="#2D5A4C"/>',
+pasta:'<ellipse cx="210" cy="215" rx="140" ry="52" fill="#fff"/><ellipse cx="210" cy="205" rx="112" ry="40" fill="#FDEEE2"/><path d="M130 200c30-28 60 14 88-8s52 6 72 10M140 214c28-20 54 10 82-6s48 4 64 8M160 188c24-16 44 8 66-4" stroke="#E8A15C" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="175" cy="192" r="12" fill="#C94F3D"/><circle cx="248" cy="200" r="12" fill="#C94F3D"/><path d="M205 172c10-14 28-16 38-8-6 14-24 18-38 8zM150 210c12-8 26-4 32 6-10 10-26 8-32-6z" fill="#2D5A4C"/><path d="M320 90l-58 92M338 104l-58 88" stroke="#B7793B" stroke-width="7" stroke-linecap="round"/><path d="M120 92c0-14 12-16 12-30M165 92c0-14 12-16 12-30" stroke="#F2A87E" stroke-width="7" fill="none" stroke-linecap="round"/>',
+terrace:'<circle cx="330" cy="72" r="36" fill="#F2A87E"/><path d="M40 300V190h340v110z" fill="#fff" opacity=".8"/><path d="M210 84l118 74H92z" fill="#2D5A4C"/><rect x="205" y="150" width="9" height="96" fill="#1E4035"/><rect x="140" y="238" width="140" height="12" rx="6" fill="#B7793B"/><rect x="158" y="250" width="10" height="42" fill="#8A5A36"/><rect x="252" y="250" width="10" height="42" fill="#8A5A36"/><path d="M96 300c4-40 22-62 46-70-2 30-16 56-46 70zM330 300c-4-40-22-62-46-70 2 30 16 56 46 70z" fill="#4FCFAD"/><circle cx="210" cy="222" r="15" fill="#F7C8A8"/>',
+oven:'<rect x="95" y="80" width="230" height="190" rx="26" fill="#2D5A4C"/><rect x="125" y="118" width="170" height="104" rx="18" fill="#12241E"/><path d="M150 205c8-30 34-44 60-38 24 5 36 22 34 38z" fill="#E8A15C"/><path d="M168 182c14 10 32 10 46 0" stroke="#B7793B" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="150" cy="98" r="8" fill="#F2A87E"/><circle cx="185" cy="98" r="8" fill="#4FCFAD"/><circle cx="220" cy="98" r="8" fill="#F7C8A8"/><rect x="255" y="90" width="44" height="16" rx="8" fill="#FDEEE2"/><path d="M70 300h280" stroke="#B7793B" stroke-width="10" stroke-linecap="round"/>'
+}[kind]||"";
+return '<svg viewBox="0 0 420 320" role="img" aria-label="'+kind+' illustration"><defs><linearGradient id="g'+kind+Math.random().toString(36).slice(2,7)+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+sky[0]+'"/><stop offset="1" stop-color="'+sky[1]+'"/></linearGradient></defs><rect width="420" height="320" fill="'+sky[1]+'"/><circle cx="360" cy="40" r="120" fill="'+sky[0]+'"/><circle cx="30" cy="300" r="110" fill="'+sky[0]+'" opacity=".7"/>'+inner+'</svg>'}
+$("#heroScene").innerHTML=scene("cafe");$("#storyScene").innerHTML=scene("oven");$("#contactScene").innerHTML=scene("terrace");
+/* ---------- data ---------- */
+var MENU=[
+{n:"Velora Signature Latte",c:"coffee",p:249,d:"Double shot, velvet milk, a whisper of jaggery caramel.",art:"coffee",veg:1,tag:"Bestseller"},
+{n:"Peach Cold Brew",c:"coffee",p:279,d:"18-hour cold brew over peach nectar and mint ice.",art:"coffee",veg:1,tag:"New"},
+{n:"Masala Cortado",c:"coffee",p:219,d:"Espresso cut with spiced steamed milk, small and strong.",art:"coffee",veg:1},
+{n:"Avocado Sourdough",c:"breakfast",p:349,d:"Smashed avocado, chilli crunch, poached egg, seeds.",art:"pastry",veg:1,tag:"Bestseller"},
+{n:"Brioche French Toast",c:"breakfast",p:329,d:"Caramelised banana, mascarpone, toasted pecans.",art:"pastry",veg:1},
+{n:"Shakshuka & Focaccia",c:"breakfast",p:379,d:"Slow tomato-pepper stew, baked eggs, herbed focaccia.",art:"pasta",veg:1},
+{n:"Truffle Mushroom Pasta",c:"mains",p:549,d:"Hand-cut pasta, wild mushrooms, parmesan snow.",art:"pasta",veg:1,tag:"Chef's Pick"},
+{n:"Grilled Cottage Cheese Steak",c:"mains",p:479,d:"Charred paneer, mint chimichurri, baby potatoes.",art:"pasta",veg:1},
+{n:"Herb Chicken Bowl",c:"mains",p:529,d:"Char-grilled chicken, quinoa, greens, tahini drizzle.",art:"pasta",veg:0},
+{n:"Butter Croissant",c:"patisserie",p:179,d:"27 layers, baked at dawn, shatters exactly right.",art:"pastry",veg:1,tag:"Baked Daily"},
+{n:"Peach & Almond Tart",c:"patisserie",p:289,d:"Roasted peach, almond cream, vanilla bean glaze.",art:"pastry",veg:1},
+{n:"Pistachio Opera Slice",c:"patisserie",p:319,d:"Pistachio sponge, coffee buttercream, dark ganache.",art:"pastry",veg:1}];
+function dishCard(m){return '<article class="card reveal in"><div class="art">'+scene(m.art)+'</div><div class="card-body"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span class="veg'+(m.veg?"":" nv")+'"><i></i>'+(m.veg?"Veg":"Non-veg")+'</span>'+(m.tag?'<span class="tag pe">'+m.tag+'</span>':"")+'</div><h3>'+m.n+'</h3><p>'+m.d+'</p><div class="price-row"><span class="price">₹'+m.p+'</span><button class="btn btn-o" style="padding:9px 18px" data-go="reserve">Reserve</button></div></div></article>'}
+$("#signatureCards").innerHTML=[MENU[0],MENU[6],MENU[10]].map(dishCard).join("");
+var cats=[["all","All"],["breakfast","Breakfast"],["mains","Mains"],["patisserie","Patisserie"],["coffee","Coffee"]];
+$("#menuChips").innerHTML=cats.map(function(c,i){return '<button class="chip'+(i?"":" on")+'" data-cat="'+c[0]+'">'+c[1]+'</button>'}).join("");
+function renderMenu(cat){$("#menuGrid").innerHTML=MENU.filter(function(m){return cat==="all"||m.c===cat}).map(dishCard).join("");bindGo($("#menuGrid"))}
+renderMenu("all");
+$("#menuChips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;$$(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");renderMenu(b.dataset.cat)});
+/* gallery */
+var SCENES=[["cafe","The Arched Hall","Ivory arches, peach banquettes, morning light."],["coffee","Slow Coffee Bar","Single-origin beans, poured with patience."],["pastry","Patisserie Counter","Croissants and tarts, baked in small batches."],["pasta","From the Kitchen","Hand-cut pasta, finished to order."],["terrace","The Terrace","Mint shade, open sky, pet friendly."],["oven","Dawn Baking","First trays out before the city wakes."]];
+$("#galleryCards").innerHTML=SCENES.map(function(s){return '<article class="card reveal"><div class="art">'+scene(s[0])+'</div><div class="card-body"><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div></article>'}).join("");
+function buildArc(el){el.innerHTML='<div class="arc-stage" tabindex="0" aria-label="Curved gallery, drag or use arrow keys">'+SCENES.map(function(s,i){return '<div class="arc-card" data-i="'+i+'">'+scene(s[0])+'<div class="arc-cap"><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div></div>'}).join("")+'</div><div class="arc-controls"><button class="arrow" data-dir="-1" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots">'+SCENES.map(function(_,i){return '<button class="dot" data-i="'+i+'" aria-label="Scene '+(i+1)+'"></button>'}).join("")+'</div><button class="arrow" data-dir="1" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div><p class="hint">Drag to explore · <span class="arc-label"></span></p>';
+var stage=$(".arc-stage",el),cards=$$(".arc-card",el),dots=$$(".dot",el),label=$(".arc-label",el),pos=0,target=0,drag=null;
+function layout(){cards.forEach(function(card,i){var off=i-pos;while(off>SCENES.length/2)off-=SCENES.length;while(off<-SCENES.length/2)off+=SCENES.length;var a=Math.abs(off);
+card.style.transform="translateX("+(off*62)+"%) translateZ("+(-a*190)+"px) rotateY("+(-off*34)+"deg) scale("+(1-Math.min(a,3)*.07)+")";
+card.style.opacity=a>2.6?0:(1-a*.22);card.style.zIndex=String(20-Math.round(a*4));card.style.filter="blur("+Math.min(a*1.6,4)+"px) brightness("+(1-a*.06)+")";card.style.pointerEvents=a>2.6?"none":"auto"});
+var cur=((Math.round(pos)%SCENES.length)+SCENES.length)%SCENES.length;dots.forEach(function(d,i){d.classList.toggle("on",i===cur)});label.textContent=SCENES[cur][1]+" · "+(cur+1)+" / "+SCENES.length}
+function tick(){pos+=(target-pos)*(reduced?1:.11);if(Math.abs(target-pos)<.001)pos=target;layout();requestAnimationFrame(tick)}tick();
+function go(d){target=Math.round(target)+d}
+el.addEventListener("click",function(e){var a=e.target.closest(".arrow"),d=e.target.closest(".dot"),card=e.target.closest(".arc-card");
+if(a)go(+a.dataset.dir);else if(d){var cur=((Math.round(target)%SCENES.length)+SCENES.length)%SCENES.length;var diff=+d.dataset.i-cur;if(diff>3)diff-=SCENES.length;if(diff<-3)diff+=SCENES.length;target+=diff}
+else if(card&&!dragMoved){var off=+card.dataset.i-(((Math.round(target)%SCENES.length)+SCENES.length)%SCENES.length);if(off>3)off-=SCENES.length;if(off<-3)off+=SCENES.length;target+=off}});
+var dragMoved=false;
+stage.addEventListener("pointerdown",function(e){drag={x:e.clientX,t:target,last:e.clientX,v:0,time:Date.now()};dragMoved=false;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener("pointermove",function(e){if(!drag)return;var dx=e.clientX-drag.x;if(Math.abs(dx)>6)dragMoved=true;target=drag.t-dx/210;drag.v=(e.clientX-drag.last);drag.last=e.clientX});
+function endDrag(){if(!drag)return;target=Math.round(target-drag.v/26);drag=null;setTimeout(function(){dragMoved=false},60)}
+stage.addEventListener("pointerup",endDrag);stage.addEventListener("pointercancel",endDrag);
+stage.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});layout()}
+buildArc($("#arcHome"));buildArc($("#arcGallery"));
+/* story timeline + contact */
+$("#timeline").innerHTML=[["2014","Six tables, one oven","Velora opens as a tiny bakery on a quiet lane."],["2017","The coffee bar","Single-origin beans and slow brews join the menu."],["2020","Terrace mornings","Outdoor seating under mint shade, pets welcome."],["2024","Patisserie studio","A dedicated studio for tarts, opera slices and celebration cakes."]].map(function(t){return '<div class="tl"><b>'+t[0]+'</b><span class="node"></span><div><h3>'+t[1]+'</h3><p>'+t[2]+'</p></div></div>'}).join("");
+var ICONS={pin:'<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'};
+$("#infoGrid").innerHTML=[["pin","Visit Us","14, Linking Road, Andheri West, Mumbai (concept address)"],["phone","Call / WhatsApp","Demo number placeholder — a real site shows the verified number here."],["clock","Hours","Open every day, 8 AM – 11 PM. Kitchen closes 10:30 PM."]].map(function(x){return '<div class="info reveal"><span class="ic ic-m"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+ICONS[x[0]]+'</svg></span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'}).join("");
+/* ---------- routing ---------- */
+var PAGES=[["home","Home"],["menu","Menu"],["gallery","Gallery"],["story","Story"],["reserve","Reservation"],["contact","Contact"]];
+$("#links").innerHTML=PAGES.map(function(p){return '<button data-go="'+p[0]+'">'+p[1]+'</button>'}).join("");
+$("#mobileMenu").innerHTML=PAGES.map(function(p){return '<button data-go="'+p[0]+'">'+p[1]+'</button>'}).join("");
+$("#footLinks").innerHTML=PAGES.map(function(p){return '<button data-go="'+p[0]+'">'+p[1]+'</button>'}).join("");
+function show(id){if(!$("#page-"+id))id="home";$$(".page").forEach(function(p){p.classList.toggle("active",p.id==="page-"+id)});
+$$("[data-go]").forEach(function(b){b.classList.toggle("on",b.dataset.go===id)});
+$("#mobileMenu").classList.remove("open");$("#burger").setAttribute("aria-expanded","false");
+window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});typeIn($("#page-"+id));observeReveals();countUp($("#page-"+id));
+try{history.replaceState(null,"","#"+id)}catch(e){}}
+function bindGo(scope){$$("[data-go]",scope||document).forEach(function(b){if(b._bound)return;b._bound=1;b.addEventListener("click",function(){show(b.dataset.go)})})}
+bindGo(document);
+$("#burger").addEventListener("click",function(){var m=$("#mobileMenu"),open=m.classList.toggle("open");this.setAttribute("aria-expanded",open)});
+/* hide/show navbar */
+var lastY=0;window.addEventListener("scroll",function(){var y=window.scrollY,nav=$("#nav");nav.classList.toggle("scrolled",y>24);
+if(y>140&&y>lastY+6)nav.classList.add("hidden");else if(y<lastY-4||y<=140)nav.classList.remove("hidden");lastY=y},{passive:true});
+/* typewriter */
+function typeIn(scope){$$(".typewriter",scope).forEach(function(el){var text=el.dataset.text;if(reduced){el.textContent=text;return}
+el.textContent="";var i=0;clearInterval(el._t);el._t=setInterval(function(){el.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(el._t)},34)})}
+/* reveal + count-up */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.14});
+function observeReveals(){$$(".reveal:not(.in)").forEach(function(el){io.observe(el)});setTimeout(function(){$$(".page.active .reveal:not(.in)").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight*1.6)el.classList.add("in")})},700);setTimeout(function(){$$(".page.active .reveal").forEach(function(el){el.classList.add("in")})},1200)}
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0),t0=null;
+function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/1500,1),ease=1-Math.pow(1-k,3);el.textContent=(to*ease).toFixed(dec);if(k<1)requestAnimationFrame(step)}reduced?el.textContent=to.toFixed(dec):requestAnimationFrame(step)})},{threshold:.4});
+function countUp(scope){$$(".count",scope).forEach(function(el){cio.observe(el)})}
+/* ---------- custom dropdowns ---------- */
+function dropdown(el,options,initial){var val=initial||options[0];
+el.innerHTML='<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span>'+val+'</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-list" role="listbox">'+options.map(function(o){return '<button type="button" role="option" class="'+(o===val?"sel":"")+'">'+o+'</button>'}).join("")+'</div>';
+var btn=$(".dd-btn",el);btn.addEventListener("click",function(e){e.stopPropagation();$$(".dd.open").forEach(function(d){if(d!==el)d.classList.remove("open")});el.classList.toggle("open");btn.setAttribute("aria-expanded",el.classList.contains("open"))});
+$$(".dd-list button",el).forEach(function(o){o.addEventListener("click",function(){val=o.textContent;$("span",btn).textContent=val;$$(".dd-list button",el).forEach(function(x){x.classList.toggle("sel",x===o)});el.classList.remove("open")})});
+return{get value(){return val}}}
+document.addEventListener("click",function(){$$(".dd.open").forEach(function(d){d.classList.remove("open")})});
+var days=[],fmt={weekday:"short",day:"numeric",month:"short"};
+for(var i=0;i<7;i++){var d=new Date();d.setDate(d.getDate()+i);days.push((i===0?"Today · ":i===1?"Tomorrow · ":"")+d.toLocaleDateString("en-IN",fmt))}
+var ddDay=dropdown($("#ddDay"),days),ddTime=dropdown($("#ddTime"),["8:30 AM","10:00 AM","12:30 PM","2:00 PM","4:30 PM","6:30 PM","8:00 PM","9:30 PM"],"6:30 PM"),
+ddGuests=dropdown($("#ddGuests"),["1 guest","2 guests","3 guests","4 guests","5 guests","6 guests","7+ guests (group)"],"2 guests");
+var seat="Indoor";$("#segSeat").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;$$("#segSeat button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");seat=b.textContent});
+/* ---------- forms ---------- */
+function mark(id,ok){var f=$(id).closest(".field");f.classList.toggle("bad",!ok);return ok}
+$("#resForm").addEventListener("submit",function(e){e.preventDefault();
+var name=$("#rName").value.trim(),phone=$("#rPhone").value.replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"");
+var ok=mark("#rName",name.length>=2);ok=mark("#rPhone",/^[6-9]\d{9}$/.test(phone))&&ok;
+if(!ok){$(".field.bad input").focus();return}
+$("#sucName").textContent=name.split(" ")[0];
+$("#sucSummary").textContent="Velora Café — Demo Reservation\nName: "+name+"\nPhone: +91 "+phone+"\nDay: "+ddDay.value+"\nTime: "+ddTime.value+"\nGuests: "+ddGuests.value+"\nSeating: "+seat+($("#rNote").value.trim()?"\nRequest: "+$("#rNote").value.trim():"");
+this.style.display="none";$("#resSuccess").classList.add("show");$("#copyMsg").textContent=""});
+$("#againBtn").addEventListener("click",function(){$("#resSuccess").classList.remove("show");var f=$("#resForm");f.style.display="";f.reset()});
+$("#copyBtn").addEventListener("click",function(){var t=$("#sucSummary").textContent;
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){$("#copyMsg").textContent="Summary copied."},function(){$("#copyMsg").textContent="Copy not available here — long-press the summary to copy."});
+else $("#copyMsg").textContent="Copy not available here — long-press the summary to copy."});
+$("#msgForm").addEventListener("submit",function(e){e.preventDefault();var ok=mark("#mName",$("#mName").value.trim().length>=2);
+ok=mark("#mText",$("#mText").value.trim().length>=10)&&ok;if(!ok)return;
+$("#msgOut").textContent="Message prepared for "+$("#mName").value.trim()+" (demo — nothing was sent). A live site would deliver this to the café inbox / WhatsApp."});
+show((location.hash||"#home").slice(1));
+</script></body></html>
