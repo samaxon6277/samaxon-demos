@@ -1,0 +1,26 @@
+name: Screenshots
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take 9x16 screenshots
+        run: |
+          set -e
+          mkdir -p screenshots
+          for d in salon cafe real-estate gym; do
+            google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=540,960 --virtual-time-budget=12000 --screenshot="screenshots/$d.png" "https://samaxon6277.github.io/samaxon-demos/$d/"
+            ls -lh "screenshots/$d.png"
+            file "screenshots/$d.png"
+          done
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots
+          git commit -m "Add 9x16 screenshots for new demos" || echo "Nothing to commit"
+          git push
