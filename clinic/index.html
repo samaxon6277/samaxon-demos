@@ -588,7 +588,31 @@ footer p:hover{color:#EDE9F5}
 </style>
 <style id="sx-boot">html.sx-wait main{min-height:100svh}html.sx-wait footer{visibility:hidden}body::before{content:"";position:fixed;inset:0;background:var(--bg,#fff);z-index:9998;opacity:0;pointer-events:none;transition:opacity .45s ease}html.sx-wait body::before{opacity:1}body::after{content:"";position:fixed;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid rgba(0,0,0,.12);border-top-color:rgba(0,0,0,.55);z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s ease;animation:sxspin .8s linear infinite}html.sx-wait body::after{opacity:1}@keyframes sxspin{to{transform:rotate(360deg)}}</style>
 <script>document.documentElement.classList.add("sx-wait");(function(){var done=false;function ready(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("sx-wait")})})}document.addEventListener("DOMContentLoaded",ready);window.addEventListener("load",ready);setTimeout(ready,5000)})();</script>
-</head>
+<style id="sx-hero-full">/* Samar: hero poori screen perfectly fit, PC/tablet/mobile */
+html,body{overflow-x:clip!important}
+.hero{width:100%!important;min-height:100svh!important;box-sizing:border-box!important}
+.nav-in,header .wrap.nav,header .nav{width:min(1760px,calc(100% - clamp(48px,9vw,180px)))!important;max-width:none!important;margin-inline:auto!important}
+@media(max-width:900px){.nav-in,header .wrap.nav,header .nav{width:calc(100% - 40px)!important}}
+
+.hero{display:flex!important;align-items:center!important;padding:118px 0 54px!important}
+.hero>.wrap{width:min(1760px,calc(100% - clamp(48px,9vw,180px)))!important;max-width:none!important;margin-inline:auto!important}
+.hero-grid{gap:clamp(40px,5vw,96px)!important;width:100%!important}
+.hero h1{font-size:clamp(3rem,5.4vw,6.4rem)!important;line-height:1.02!important}
+.hero .lead,.hero-sub{font-size:clamp(1.05rem,1.35vw,1.3rem)!important;max-width:36em!important}
+.hero .arch,.hero .hero-img,.hero .main-img,.hero .scene{height:min(72svh,780px)!important;aspect-ratio:auto!important;width:100%!important}
+.hero .scene img,.hero .hero-img img.main{width:100%!important;height:100%!important;object-fit:cover!important}
+@media(max-width:900px){
+ .hero{padding:104px 0 44px!important;align-items:flex-start!important}
+ .hero>.wrap{width:calc(100% - 40px)!important}
+ .hero-grid{grid-template-columns:1fr!important;gap:36px!important}
+ .hero h1{font-size:clamp(2.5rem,11vw,3.6rem)!important}
+ .hero .arch,.hero .hero-img,.hero .main-img,.hero .scene{height:min(42svh,460px)!important}
+}
+@media(min-width:901px) and (max-width:1100px){
+ .hero h1{font-size:clamp(2.8rem,6vw,4.2rem)!important}
+ .hero .arch,.hero .hero-img,.hero .main-img,.hero .scene{height:min(62svh,640px)!important}
+}
+</style></head>
 <body>
 <header class="nav" id="nav">
   <div class="nav-in">
