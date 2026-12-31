@@ -188,6 +188,81 @@ nav{transition:transform .75s var(--ease),background-color .65s var(--ease),box-
 }
 </style><style id="sx-boot">html.sx-wait main{min-height:100svh}html.sx-wait footer{visibility:hidden}body::before{content:"";position:fixed;inset:0;background:var(--bg,#fff);z-index:9998;opacity:0;pointer-events:none;transition:opacity .45s ease}html.sx-wait body::before{opacity:1}body::after{content:"";position:fixed;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid rgba(0,0,0,.12);border-top-color:rgba(0,0,0,.55);z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s ease;animation:sxspin .8s linear infinite}html.sx-wait body::after{opacity:1}@keyframes sxspin{to{transform:rotate(360deg)}}</style>
 <script>document.documentElement.classList.add("sx-wait");(function(){var done=false;function ready(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("sx-wait")})})}document.addEventListener("DOMContentLoaded",ready);window.addEventListener("load",ready);setTimeout(ready,5000)})();</script>
+<style id="sx-fix-cafe">
+/* ===== SamaXon demo fix: sticky bar, cart, offers, reviews, party, map ===== */
+@media(min-width:861px){.hero{min-height:100svh;display:flex;align-items:center}}
+.sx-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;display:none;grid-template-columns:1fr 1.25fr 1fr;gap:8px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:0 18px 45px rgba(45,90,76,.22);backdrop-filter:blur(10px)}
+.sx-bar a,.sx-bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:16px;padding:9px 4px;font-weight:800;font-size:13.5px;text-decoration:none;color:var(--primary);background:var(--mint);min-height:52px;transition:transform .35s cubic-bezier(.22,1,.36,1),background .3s}
+.sx-bar a:active,.sx-bar button:active{transform:scale(.97)}
+.sx-bar svg{width:20px;height:20px}
+.sx-bar .sx-wa{background:#1FA855;color:#fff}
+.sx-bar .sx-book{background:var(--primary);color:#fff}
+.sx-bar small{font-size:9.5px;font-weight:700;opacity:.75;letter-spacing:.02em}
+@media(max-width:860px){.sx-bar{display:grid}body{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.demo-tag{left:14px;right:auto;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+.sx-add{display:inline-flex;align-items:center;gap:7px;background:var(--primary);color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:800;transition:.35s cubic-bezier(.22,1,.36,1)}
+.sx-add:hover{background:var(--primary2);transform:translateY(-2px)}
+.sx-add svg{width:16px;height:16px}
+.sx-step{display:inline-flex;align-items:center;gap:2px;background:var(--mint);border:1.5px solid var(--primary);border-radius:99px;padding:3px}
+.sx-step button{width:36px;height:36px;min-height:36px;border:0;border-radius:50%;background:#fff;color:var(--primary);font-size:19px;font-weight:800;display:grid;place-items:center;transition:transform .25s}
+.sx-step button:active{transform:scale(.92)}
+.sx-step b{min-width:26px;text-align:center;color:var(--primary)}
+.veg.egg{color:#9A6A1B}.veg.egg i{border-color:#9A6A1B}.veg.egg i:after{background:#E8A33D}
+.sx-cartpill{position:fixed;left:50%;transform:translate(-50%,220%);opacity:0;pointer-events:none;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:71;background:var(--ink);color:#FFF3E4;border:0;border-radius:99px;padding:14px 24px;font-weight:800;display:flex;gap:10px;align-items:center;box-shadow:0 18px 40px rgba(18,36,30,.35);transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s;white-space:nowrap}
+.sx-cartpill.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.sx-cartpill svg{width:19px;height:19px}
+@media(min-width:861px){.sx-cartpill{bottom:28px}}
+.sx-scrim{position:fixed;inset:0;background:rgba(18,36,30,.45);z-index:80;opacity:0;pointer-events:none;transition:opacity .45s}
+.sx-scrim.open{opacity:1;pointer-events:auto}
+.sx-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--bg);z-index:81;transform:translateX(105%);transition:transform .55s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;box-shadow:-18px 0 50px rgba(18,36,30,.25)}
+.sx-drawer.open{transform:none}
+.sx-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.sx-drawer-head h3{font-size:30px;margin:0}
+.sx-x{width:42px;height:42px;min-height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink);transition:transform .3s}
+.sx-x:hover{transform:rotate(90deg)}
+.sx-drawer-body{flex:1;overflow-y:auto;padding:16px 22px}
+.sx-line{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.sx-line b{font-size:15px;display:block;line-height:1.3}
+.sx-line span{color:var(--muted);font-size:13px;font-weight:700}
+.sx-line .sx-step button{width:30px;height:30px;min-height:30px;font-size:16px}
+.sx-empty{text-align:center;color:var(--muted);padding:36px 10px;font-weight:700}
+.sx-drawer-foot{padding:16px 22px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line);background:#fff}
+.sx-total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-bottom:12px}
+.sx-total b{color:var(--peach-dark)}
+.sx-wa-btn{width:100%;background:#1FA855;color:#fff;border:0;border-radius:99px;padding:16px;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:.35s cubic-bezier(.22,1,.36,1)}
+.sx-wa-btn:hover{background:#178A45;transform:translateY(-2px)}
+.sx-wa-btn svg{width:20px;height:20px}
+.sx-note{font-size:12px;color:var(--muted);text-align:center;margin-top:9px;font-weight:600}
+.sx-seg{display:flex;background:var(--mint);border-radius:99px;padding:4px;gap:4px;margin-bottom:12px}
+.sx-seg button{flex:1;border:0;background:none;border-radius:99px;padding:10px;font-weight:800;color:var(--muted);min-height:42px;transition:.3s}
+.sx-seg button.on{background:#fff;color:var(--primary);box-shadow:0 4px 14px rgba(45,90,76,.15)}
+.sx-inp{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 15px;font:inherit;background:#fff;margin-bottom:10px;color:var(--ink)}
+.sx-inp:focus{outline:3px solid var(--peach);outline-offset:1px;border-color:var(--peach)}
+.sx-offers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sx-offer{border-radius:var(--radius);padding:30px 26px;border:1px solid var(--line);background:#fff;transition:.45s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+.sx-offer:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.sx-offer .big{font-family:"Cormorant Garamond",serif;font-size:52px;font-weight:700;line-height:1;color:var(--primary)}
+.sx-offer h3{font-size:27px;margin:10px 0 6px}
+.sx-offer p{color:var(--muted);font-size:15px}
+.sx-offer.hot{background:linear-gradient(150deg,var(--primary),var(--primary2));color:#fff;border-color:transparent}
+.sx-offer.hot .big{color:var(--peach)}.sx-offer.hot p{color:#D8E8DF}
+.sx-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sx-review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;transition:.45s cubic-bezier(.22,1,.36,1)}
+.sx-review:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.sx-stars{display:flex;gap:3px;color:#E8A33D;margin-bottom:14px}
+.sx-stars svg{width:18px;height:18px}
+.sx-review p{color:var(--ink);font-size:16px}
+.sx-who{display:flex;align-items:center;gap:12px;margin-top:18px}
+.sx-ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--mint2));color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.sx-who b{display:block;line-height:1.2}.sx-who span{color:var(--muted);font-size:13px;font-weight:700}
+.sx-map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+.sx-map iframe{display:block;width:100%;height:380px;border:0}
+.sx-map-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px}
+.sx-map-bar p{color:var(--muted);font-weight:700;font-size:14.5px}
+.sx-demo-chip{display:inline-block;background:var(--peach-soft);color:var(--peach-dark);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+@media(max-width:960px){.sx-offers,.sx-reviews{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.sx-offers,.sx-reviews{grid-template-columns:1fr}.sx-map iframe{height:300px}}
+.split>*{min-width:0}#sxPOcc{flex-wrap:wrap;border-radius:22px}#sxPOcc button{flex:1 1 42%;min-width:0}
+</style>
 <style id="sx-hero-full">/* Samar: hero poori screen perfectly fit, PC/tablet/mobile */
 html,body{overflow-x:clip!important}
 .hero{width:100%!important;min-height:100svh!important;box-sizing:border-box!important}
@@ -246,9 +321,21 @@ html,body{overflow-x:clip!important}
 <div class="cards" id="signatureCards"></div>
 <div style="text-align:center;margin-top:36px"><button class="btn btn-p" data-go="menu">See Full Menu</button></div></div></section>
 
+
+<section><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Offers</span><h2><span class="typewriter" data-text="Little reasons to drop by"></span></h2><p>Sample offers for this concept demo — a live café would switch these on and off from its own panel.</p></div>
+<div class="sx-offers">
+<div class="sx-offer reveal"><span class="sx-demo-chip">Demo offer</span><div class="big">1 + 1</div><h3>Weekday coffee hours</h3><p>Buy one signature coffee, get the second on the house, Monday to Friday, 3–6 PM.</p></div>
+<div class="sx-offer hot reveal"><span class="sx-demo-chip">Demo offer</span><div class="big">20% off</div><h3>Direct WhatsApp orders</h3><p>Order pickup directly on WhatsApp from this page and skip the aggregator commission — the saving comes to you.</p></div>
+<div class="sx-offer reveal"><span class="sx-demo-chip">Demo offer</span><div class="big">Free</div><h3>Birthday dessert</h3><p>Reserve a birthday table for four or more and the celebration slice is on us.</p></div>
+</div></div></section>
 <section><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">The Space</span><h2><span class="typewriter" data-text="Walk through Velora"></span></h2><p>Drag the curved gallery, use the arrows, or tap a side card — it settles softly on the nearest scene.</p></div>
 <div id="arcHome"></div></div></section>
 
+
+<section class="peachbg"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Guest Words</span><h2><span class="typewriter" data-text="Loved, reviewed, repeated"></span></h2><p>Sample reviews shown for this concept demo — a live site would pull real Google reviews here.</p></div>
+<div class="sx-reviews">
+<article class="sx-review reveal"><div class="sx-stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><p>“The peach cold brew and that quiet arched hall — this became our Sunday ritual within two visits. Staff remember your order by the third.”</p><div class="sx-who"><span class="sx-ava">PM</span><div><b>Priya Malhotra</b><span>Andheri West · Demo review</span></div></div></article><article class="sx-review reveal"><div class="sx-stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><p>“Ordered on WhatsApp for pickup, food was packed and ready in fifteen minutes. The truffle pasta travelled surprisingly well.”</p><div class="sx-who"><span class="sx-ava">RS</span><div><b>Rohan Shetty</b><span>Versova · Demo review</span></div></div></article><article class="sx-review reveal"><div class="sx-stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><p>“Booked the terrace for my mother's birthday. They handled the cake, the seating, everything. Felt like a five-star, priced like a café.”</p><div class="sx-who"><span class="sx-ava">AI</span><div><b>Ananya Iyer</b><span>Lokhandwala · Demo review</span></div></div></article>
+</div></div></section>
 <section class="tint"><div class="wrap"><div class="quote reveal"><p>“A café should feel like sunlight you can sit inside — warm, unhurried, and quietly beautiful.”</p><small>— The Velora philosophy, concept story</small>
 <div style="margin-top:26px;position:relative"><button class="btn btn-peach" data-go="story">Read Our Story</button></div></div></div></section>
 </div>
@@ -314,6 +401,25 @@ html,body{overflow-x:clip!important}
 <p class="hint" id="msgOut">Demo form — your message is prepared on this page only.</p></form></div>
 <div class="scene reveal" id="contactScene"></div></div>
 </div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="split" style="align-items:start">
+<div class="form-card reveal"><span class="eyebrow">Parties &amp; Catering</span><h2 style="font-size:40px;margin:14px 0 8px">Hosting something <em>lovely?</em></h2>
+<p style="color:var(--muted);margin-bottom:20px">Birthdays, office lunches, terrace evenings for up to 60 guests (concept capacity). Tell us the plan — the enquiry opens ready-to-send on WhatsApp.</p>
+<form id="sxPartyForm" novalidate><div class="fgrid">
+<div class="field"><label for="sxPName">Your name</label><input id="sxPName" placeholder="e.g. Kavya Rao"><span class="err">Please enter your name.</span></div>
+<div class="field"><label for="sxPGuests">Guests (approx.)</label><input id="sxPGuests" inputmode="numeric" placeholder="e.g. 25"><span class="err">How many guests, roughly?</span></div>
+<div class="field full"><label>Occasion</label><div class="seg" id="sxPOcc"><button type="button" class="on">Birthday</button><button type="button">Office / Team</button><button type="button">Family Get-together</button><button type="button">Catering at Home</button></div></div>
+<div class="field full"><label for="sxPNote">Date &amp; anything else (optional)</label><textarea id="sxPNote" placeholder="e.g. Saturday evening, vegetarian menu, cake needed…"></textarea></div>
+</div>
+<button class="sx-wa-btn" type="submit" style="margin-top:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 8.6c.3-.7 1.3-.8 1.7-.1l.7 1.3c.2.4.1.9-.2 1.2l-.5.5a6.5 6.5 0 0 0 2.9 2.9l.5-.5c.3-.3.8-.4 1.2-.2l1.3.7c.7.4.6 1.4-.1 1.7-2.9 1.4-8.9-4.6-7.5-7.5z" fill="currentColor" stroke="none"/></svg> Send Party Enquiry on WhatsApp</button>
+<p class="hint">Demo WhatsApp number placeholder — a live site sends this to the café's verified number.</p></form></div>
+<div class="reveal"><span class="eyebrow">Find Us</span><h2 style="font-size:40px;margin:14px 0 8px">In the heart of <em>Andheri West</em></h2>
+<p style="color:var(--muted);margin-bottom:20px">Concept location for the demo. A live site pins the café's exact Google Maps location here, with parking and landmark notes.</p>
+<div class="sx-map"><iframe title="Velora Café concept location map, Andheri West Mumbai" src="https://maps.google.com/maps?q=Linking%20Road%2C%20Andheri%20West%2C%20Mumbai&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div class="sx-map-bar"><p>14, Linking Road, Andheri West, Mumbai (demo address) · Open daily 8 AM – 11 PM</p>
+<a class="btn btn-o" style="padding:10px 20px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Linking+Road+Andheri+West+Mumbai">Get Directions</a></div></div>
+</div></div></div></section>
 </div>
 </main>
 
@@ -322,6 +428,28 @@ html,body{overflow-x:clip!important}
 <div><h3 style="font-size:24px">Explore</h3><div id="footLinks"></div></div>
 <div><h3 style="font-size:24px">Visit (Concept)</h3><p>14, Linking Road, Andheri West<br>Mumbai — demo address<br>Open daily 8 AM – 11 PM</p></div>
 </div><div class="foot-bottom"><a class="crafted-btn" href="https://samaxon.site" target="_blank" rel="noopener">Crafted by SamaXon Digital Solutions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>Fictional café, illustrative prices and ratings · No real bookings are taken on this page.</small></div></div></footer>
+
+<div class="sx-bar" role="navigation" aria-label="Quick actions">
+<a href="tel:+919999999999"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call<small>Demo number</small></a>
+<a class="sx-wa" target="_blank" rel="noopener" href="https://wa.me/919999999999?text=Hi%20Velora%20Caf%C3%A9!%20I%20have%20a%20question."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 8.6c.3-.7 1.3-.8 1.7-.1l.7 1.3c.2.4.1.9-.2 1.2l-.5.5a6.5 6.5 0 0 0 2.9 2.9l.5-.5c.3-.3.8-.4 1.2-.2l1.3.7c.7.4.6 1.4-.1 1.7-2.9 1.4-8.9-4.6-7.5-7.5z" fill="currentColor" stroke="none"/></svg>WhatsApp<small>Demo number</small></a>
+<button class="sx-book" type="button" data-go="reserve"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book Table<small>Reserve</small></button>
+</div>
+<button class="sx-cartpill" id="sxCartPill" type="button" aria-label="View your order"></button>
+<div class="sx-scrim" id="sxScrim"></div>
+<aside class="sx-drawer" id="sxDrawer" aria-label="Your WhatsApp order" aria-hidden="true">
+<div class="sx-drawer-head"><div><h3>Your Order</h3><span class="sx-demo-chip">Demo prices</span></div>
+<button class="sx-x" id="sxDrawerX" aria-label="Close order"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sx-drawer-body">
+<div class="sx-seg" id="sxMode"><button type="button" class="on" data-mode="Pickup">Pickup</button><button type="button" data-mode="Home delivery">Home Delivery</button></div>
+<div id="sxCartLines"></div>
+<input class="sx-inp" id="sxCustName" placeholder="Your name (for the order)" autocomplete="name">
+<input class="sx-inp" id="sxCustAddr" placeholder="Delivery address" style="display:none">
+</div>
+<div class="sx-drawer-foot">
+<div class="sx-total"><span>Total (demo)</span><b id="sxCartTotal">₹0</b></div>
+<a class="sx-wa-btn" id="sxOrderBtn" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 8.6c.3-.7 1.3-.8 1.7-.1l.7 1.3c.2.4.1.9-.2 1.2l-.5.5a6.5 6.5 0 0 0 2.9 2.9l.5-.5c.3-.3.8-.4 1.2-.2l1.3.7c.7.4.6 1.4-.1 1.7-2.9 1.4-8.9-4.6-7.5-7.5z" fill="currentColor" stroke="none"/></svg> Order on WhatsApp</a>
+<p class="sx-note">Demo WhatsApp number placeholder (99999 99999) — a live café receives this order on its verified number. No aggregator commission.</p>
+</div></aside>
 <div class="demo-tag">Concept Demo · SamaXon</div>
 
 <script>
@@ -460,4 +588,112 @@ $("#msgForm").addEventListener("submit",function(e){e.preventDefault();var ok=ma
 ok=mark("#mText",$("#mText").value.trim().length>=10)&&ok;if(!ok)return;
 $("#msgOut").textContent="Message prepared for "+$("#mName").value.trim()+" (demo — nothing was sent). A live site would deliver this to the café inbox / WhatsApp.";fadeText($("#msgOut"))});
 show((location.hash||"#home").slice(1));
-</script></body></html>
+</script><script id="sx-fix-cafe-js">
+/* ===== SamaXon demo fix: bigger menu + WhatsApp cart + party enquiry ===== */
+(function(){
+var WA_NUM="919999999999"; /* demo placeholder number */
+var EXTRA=[
+{n:"Smashed Avo & Egg Toast",c:"breakfast",p:319,d:"Sourdough, smashed avocado, chilli oil, jammy egg.",img:3,veg:2},
+{n:"Masala Maggi Bowl",c:"mains",p:229,d:"Café-style masala noodles, crunchy veg, cheese snow.",img:9,veg:1,tag:"Bestseller"},
+{n:"Peri Peri Chicken Sandwich",c:"mains",p:379,d:"Charred chicken, peri peri mayo, brioche, fries.",img:4,veg:0,tag:"Bestseller"},
+{n:"Alfredo Pasta (Veg)",c:"mains",p:429,d:"Silky white sauce, exotic veg, garlic bread.",img:12,veg:1},
+{n:"Paneer Tikka Wrap",c:"mains",p:299,d:"Smoky paneer tikka, mint slaw, roomali wrap.",img:8,veg:1},
+{n:"Classic Cold Coffee",c:"coffee",p:229,d:"Blended thick with vanilla ice cream, cocoa dust.",img:11,veg:1,tag:"Bestseller"},
+{n:"Hazelnut Cappuccino",c:"coffee",p:269,d:"Double shot, hazelnut, steamed velvet milk.",img:5,veg:1},
+{n:"Virgin Mint Mojito",c:"coffee",p:199,d:"Mint, lime, soda sparkle — zero proof, full refresh.",img:2,veg:1},
+{n:"Blueberry Cheesecake",c:"patisserie",p:349,d:"Baked cheesecake, blueberry compote, biscuit base.",img:7,veg:1,tag:"Bestseller"},
+{n:"Choco Lava Cake",c:"patisserie",p:249,d:"Molten-centre chocolate cake, served warm.",img:6,veg:1}];
+EXTRA.forEach(function(m){MENU.push(m)});
+var cart={}; /* name -> qty */
+function qty(n){return cart[n]||0}
+function cartCount(){var c=0;for(var k in cart)c+=cart[k];return c}
+function cartTotal(){var t=0;MENU.forEach(function(m){t+=qty(m.n)*m.p});return t}
+function vegMark(m){
+ if(m.veg===2)return '<span class="veg egg"><i></i>Egg</span>';
+ return '<span class="veg'+(m.veg?"":" nv")+'"><i></i>'+(m.veg?"Veg":"Non-veg")+'</span>';
+}
+function addControl(m){
+ var q=qty(m.n);
+ if(!q)return '<button class="sx-add" type="button" data-add="'+m.n+'" aria-label="Add '+m.n+' to order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add</button>';
+ return '<span class="sx-step"><button type="button" data-dec="'+m.n+'" aria-label="Remove one '+m.n+'">−</button><b>'+q+'</b><button type="button" data-add="'+m.n+'" aria-label="Add one more '+m.n+'">+</button></span>';
+}
+dishCard=function(m,i){
+ return '<article class="card reveal in" style="animation-delay:'+Math.min((i||0)*55,330)+'ms"><div class="art">'+photo(m.img,m.n)+'</div><div class="card-body"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center">'+vegMark(m)+(m.tag?'<span class="tag pe">'+m.tag+'</span>':"")+'</div><h3>'+m.n+'</h3><p>'+m.d+'</p><div class="price-row"><span class="price">₹'+m.p+'</span>'+addControl(m)+'</div></div></article>';
+};
+function refreshCards(){
+ var on=$("#menuChips .chip.on");
+ renderMenu(on?on.dataset.cat:"all");
+ $("#signatureCards").innerHTML=[MENU[0],MENU[6],MENU[10]].map(dishCard).join("");
+ bindGo($("#signatureCards"));
+}
+var pill=$("#sxCartPill"),drawer=$("#sxDrawer"),scrim=$("#sxScrim");
+var mode="Pickup";
+function orderText(){
+ var lines=["Hi Velora Café! I would like to order ("+mode.toLowerCase()+"):"];
+ MENU.forEach(function(m){if(qty(m.n))lines.push("• "+m.n+" x "+qty(m.n)+" — ₹"+(m.p*qty(m.n)))});
+ lines.push("Total: ₹"+cartTotal()+" (demo prices)");
+ var nm=$("#sxCustName").value.trim(); if(nm)lines.push("Name: "+nm);
+ if(mode!=="Pickup"){var ad=$("#sxCustAddr").value.trim(); if(ad)lines.push("Address: "+ad);}
+ return lines.join("\n");
+}
+function renderCart(){
+ var c=cartCount(),t=cartTotal();
+ pill.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h2l2.4 11.2A2 2 0 0 0 10.4 18h7.9a2 2 0 0 0 2-1.6L22 8H7"/><circle cx="10.5" cy="21" r="1.3"/><circle cx="17.5" cy="21" r="1.3"/></svg><span>'+c+(c===1?" item":" items")+' · ₹'+t+'</span><span>View Order</span>';
+ pill.classList.toggle("show",c>0&&!drawer.classList.contains("open"));
+ var box=$("#sxCartLines");
+ if(!c){box.innerHTML='<p class="sx-empty">Your order is empty.<br>Add something tasty from the menu.</p>'}
+ else{
+  box.innerHTML=MENU.filter(function(m){return qty(m.n)}).map(function(m){
+   return '<div class="sx-line"><div><b>'+m.n+'</b><span>₹'+m.p+' each · ₹'+(m.p*qty(m.n))+'</span></div><span class="sx-step"><button type="button" data-dec="'+m.n+'" aria-label="Remove one '+m.n+'">−</button><b>'+qty(m.n)+'</b><button type="button" data-add="'+m.n+'" aria-label="Add one more '+m.n+'">+</button></span></div>';
+  }).join("");
+ }
+ $("#sxCartTotal").textContent="₹"+t;
+ $("#sxOrderBtn").href="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(orderText());
+}
+function openDrawer(o){
+ drawer.classList.toggle("open",o);scrim.classList.toggle("open",o);
+ drawer.setAttribute("aria-hidden",o?"false":"true");
+ document.body.style.overflow=o?"hidden":"";
+ renderCart();
+}
+pill.addEventListener("click",function(){openDrawer(true)});
+$("#sxDrawerX").addEventListener("click",function(){openDrawer(false)});
+scrim.addEventListener("click",function(){openDrawer(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")openDrawer(false)});
+$("#sxMode").addEventListener("click",function(e){
+ var b=e.target.closest("[data-mode]");if(!b)return;
+ $$("#sxMode button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+ mode=b.dataset.mode;
+ $("#sxCustAddr").style.display=mode==="Pickup"?"none":"";
+ renderCart();
+});
+["sxCustName","sxCustAddr"].forEach(function(id){document.getElementById(id).addEventListener("input",renderCart)});
+document.addEventListener("click",function(e){
+ var a=e.target.closest("[data-add]"),d=e.target.closest("[data-dec]");
+ if(a){cart[a.dataset.add]=qty(a.dataset.add)+1}
+ else if(d){var n=d.dataset.dec;cart[n]=qty(n)-1;if(cart[n]<=0)delete cart[n]}
+ else return;
+ refreshCards();renderCart();
+});
+/* party / catering enquiry -> WhatsApp */
+var occ="Birthday";
+var occSeg=$("#sxPOcc");
+if(occSeg)occSeg.addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ $$("button",occSeg).forEach(function(x){x.classList.remove("on")});b.classList.add("on");occ=b.textContent.trim();
+});
+var pf=$("#sxPartyForm");
+if(pf)pf.addEventListener("submit",function(e){
+ e.preventDefault();
+ var nm=$("#sxPName"),gu=$("#sxPGuests");
+ var ok1=mark("#sxPName",nm.value.trim().length>=2);
+ var ok2=mark("#sxPGuests",parseInt(gu.value,10)>0);
+ if(!ok1||!ok2)return;
+ var note=$("#sxPNote").value.trim();
+ var msg="Hi Velora Café! Party / catering enquiry:\n• Name: "+nm.value.trim()+"\n• Occasion: "+occ+"\n• Guests (approx.): "+gu.value.trim()+(note?"\n• Details: "+note:"");
+ window.open("https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(msg),"_blank","noopener");
+});
+refreshCards();renderCart();bindGo(document);
+})();
+</script>
+</body></html>
