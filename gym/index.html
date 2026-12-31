@@ -335,6 +335,75 @@ footer p{font-weight:500;font-size:.95rem}
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <style id="sx-boot">html.sx-wait main{min-height:100svh}html.sx-wait footer{visibility:hidden}body::before{content:"";position:fixed;inset:0;background:var(--bg,#fff);z-index:9998;opacity:0;pointer-events:none;transition:opacity .45s ease}html.sx-wait body::before{opacity:1}body::after{content:"";position:fixed;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid rgba(0,0,0,.12);border-top-color:rgba(0,0,0,.55);z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s ease;animation:sxspin .8s linear infinite}html.sx-wait body::after{opacity:1}@keyframes sxspin{to{transform:rotate(360deg)}}</style>
 <script>document.documentElement.classList.add("sx-wait");(function(){var done=false;function ready(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("sx-wait")})})}document.addEventListener("DOMContentLoaded",ready);window.addEventListener("load",ready);setTimeout(ready,5000)})();</script>
+<style id="sx-fix-gym">
+/* ===== SamaXon demo fix: 1-tap WhatsApp trial, timetable, transformations, offers, reviews, map ===== */
+@media(min-width:861px){.hero{min-height:100svh;display:flex;align-items:center}}
+.sx-wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#1FA855;color:#fff;font-weight:800;border-radius:99px;padding:16px 30px;text-decoration:none;box-shadow:0 14px 30px rgba(31,168,85,.32);transition:transform .4s cubic-bezier(.22,1,.36,1),background .3s;min-height:54px}
+.sx-wa-btn:hover{background:#178A45;transform:translateY(-2px)}
+.sx-wa-btn svg{width:21px;height:21px}
+.sx-quick{background:linear-gradient(150deg,var(--primary),var(--dark));border-radius:32px;padding:clamp(28px,4.5vw,48px);color:#EAF6F1;position:relative;overflow:hidden}
+.sx-quick h2{color:#fff}
+.sx-quick .lead{color:#C9E4DA}
+.sx-qgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px;align-items:start}
+.sx-qlab{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;color:var(--accent);margin-bottom:12px;display:block}
+.sx-chips{display:flex;flex-wrap:wrap;gap:9px}
+.sx-chips button{padding:11px 18px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.07);color:#EAF6F1;font-weight:800;min-height:46px;transition:.35s cubic-bezier(.22,1,.36,1)}
+.sx-chips button:hover{transform:translateY(-2px);border-color:var(--accent)}
+.sx-chips button.on{background:var(--accent);border-color:var(--accent);color:var(--dark)}
+.sx-quick .sx-note{color:#A9CDBF;font-size:.85rem;font-weight:600;margin-top:14px}
+.sx-offers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.sx-offer{background:var(--surface);border:1.5px solid var(--line);border-radius:26px;padding:30px 26px;transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s;position:relative;overflow:hidden}
+.sx-offer:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.sx-offer .big{font-family:'Sora',sans-serif;font-size:clamp(2.2rem,4vw,3rem);font-weight:800;line-height:1;color:var(--primary)}
+.sx-offer h3{font-size:1.3rem;margin:12px 0 7px}
+.sx-offer p{color:var(--muted)}
+.sx-offer.hot{background:linear-gradient(150deg,var(--accent),#F7C87E);border-color:transparent;color:var(--dark)}
+.sx-offer.hot .big{color:var(--dark)}.sx-offer.hot p{color:#5C421A}
+.sx-demo-chip{display:inline-block;background:var(--sky);color:var(--primary-2);font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:5px 12px;border-radius:99px;margin-bottom:14px}
+.sx-offer.hot .sx-demo-chip{background:rgba(255,255,255,.55)}
+.sx-days{display:flex;gap:9px;flex-wrap:wrap;margin:34px 0 22px}
+.sx-days button{padding:12px 20px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);font-weight:800;color:var(--muted);min-height:48px;transition:.4s cubic-bezier(.22,1,.36,1)}
+.sx-days button:hover{transform:translateY(-2px);border-color:var(--mint)}
+.sx-days button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.sx-women{display:inline-flex;align-items:center;gap:6px;background:#FDE8F1;color:#9C2B5E;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+.sx-women svg{width:13px;height:13px}
+.srow.sx-women-row{border-color:#F3C3D8;background:linear-gradient(120deg,#FFF5F9,var(--surface))}
+.sx-trans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.sx-ba{background:var(--surface);border:1.5px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s}
+.sx-ba:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.sx-ba-view{position:relative;height:300px;overflow:hidden;touch-action:none;cursor:ew-resize;user-select:none}
+.sx-ba-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sx-ba-before{filter:grayscale(.85) brightness(.82) contrast(.95)}
+.sx-ba-after{clip-path:inset(0 0 0 50%)}
+.sx-ba-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.4);transform:translateX(-50%);pointer-events:none}
+.sx-ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:var(--primary);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.3);pointer-events:none}
+.sx-ba-knob svg{width:20px;height:20px}
+.sx-ba-tag{position:absolute;top:14px;background:rgba(11,33,31,.78);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:99px;pointer-events:none}
+.sx-ba-tag.b{left:14px}.sx-ba-tag.a{right:14px}
+.sx-ba-body{padding:22px 24px}
+.sx-ba-body h3{font-size:1.25rem}
+.sx-ba-body p{color:var(--muted);font-size:.95rem;margin-top:5px}
+.sx-ba-stat{display:flex;gap:10px;margin-top:14px}
+.sx-ba-stat div{flex:1;background:var(--tint);border-radius:14px;padding:10px;text-align:center}
+.sx-ba-stat b{display:block;font-family:'Sora',sans-serif;font-size:1.15rem;color:var(--primary)}
+.sx-ba-stat span{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sx-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.sx-review{background:var(--surface);border:1.5px solid var(--line);border-radius:26px;padding:28px 26px;transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s}
+.sx-review:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.sx-stars{display:flex;gap:3px;color:#E8A33D;margin-bottom:14px}
+.sx-stars svg{width:18px;height:18px}
+.sx-who{display:flex;align-items:center;gap:12px;margin-top:18px}
+.sx-ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(140deg,var(--primary),var(--mint));color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.sx-who b{display:block;line-height:1.2}.sx-who span{color:var(--muted);font-size:.85rem;font-weight:700}
+.sx-map{border-radius:28px;overflow:hidden;border:1.5px solid var(--line);box-shadow:var(--shadow-sm);background:#fff}
+.sx-map iframe{display:block;width:100%;height:380px;border:0}
+.sx-map-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px}
+.sx-map-bar p{color:var(--muted);font-weight:700;font-size:.95rem}
+.sx-perday{margin-top:10px;background:var(--tint);border-radius:14px;padding:11px 14px;font-weight:700;color:var(--primary-2);font-size:.92rem;text-align:center}
+.sx-plan-note{max-width:760px;margin:26px auto 0;text-align:center;color:var(--muted);font-weight:600}
+@media(max-width:1020px){.sx-offers,.sx-trans,.sx-reviews{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.sx-qgrid{grid-template-columns:1fr}.sx-offers,.sx-trans,.sx-reviews{grid-template-columns:1fr}.sx-map iframe{height:300px}.sx-ba-view{height:270px}}
+</style>
 <style id="sx-hero-full">/* Samar: hero poori screen perfectly fit, PC/tablet/mobile */
 html,body{overflow-x:clip!important}
 .hero{width:100%!important;min-height:100svh!important;box-sizing:border-box!important}
@@ -861,6 +930,237 @@ document.getElementById('drawerX').addEventListener('click',closeDrawer);
 addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()});
 addEventListener('hashchange',route);
 route();
+</script>
+<script id="sx-fix-gym-js">
+/* ===== SamaXon demo fix: 1-tap WhatsApp trial, timetable, transformations, offers, reviews, map ===== */
+(function(){
+"use strict";
+var WA_NUM="919999999999"; /* demo placeholder number */
+var WA_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+var STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>';
+function esc2(s){return s.replace(/&/g,"&amp;")}
+
+function quickHTML(){
+ var slots=["Today · Morning 6–9 AM","Today · Evening 5–8 PM","Tomorrow · Morning 6–9 AM","Tomorrow · Evening 5–8 PM"];
+ var goals=["Build muscle","Lose fat","Get stronger","More stamina","Just stay active"];
+ return '<section style="padding-top:10px"><div class="wrap"><div class="sx-quick rv">'
+ +'<span class="eyebrow"><i></i> Free Trial · 1-Tap Booking</span>'
+ +'<h2 class="h2" style="margin-top:16px">Pick a slot. Pick a goal.<br>WhatsApp does the rest.</h2>'
+ +'<p class="lead">No form, no waiting for a callback. Choose below and your free-trial message opens ready to send.</p>'
+ +'<div class="sx-qgrid"><div><span class="sx-qlab">Trial slot</span><div class="sx-chips" data-sx-slots>'
+ +slots.map(function(s,i){return '<button type="button" class="'+(i===0?"on":"")+'" data-v="'+s+'">'+s+'</button>'}).join("")
+ +'</div></div><div><span class="sx-qlab">Your goal</span><div class="sx-chips" data-sx-goals>'
+ +goals.map(function(g,i){return '<button type="button" class="'+(i===0?"on":"")+'" data-v="'+g+'">'+g+'</button>'}).join("")
+ +'</div></div></div>'
+ +'<div style="margin-top:30px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">'
+ +'<a class="sx-wa-btn" data-sx-wa target="_blank" rel="noopener" href="#">'+WA_ICON+'Book Free Trial on WhatsApp</a>'
+ +'<span class="sx-note" style="margin:0">Demo WhatsApp number placeholder — a live club receives this on its verified number.</span></div>'
+ +'</div></div></section>';
+}
+function bindQuick(root){
+ root.querySelectorAll(".sx-quick").forEach(function(box){
+  if(box._bound)return;box._bound=1;
+  var slot=box.querySelector("[data-sx-slots] .on").dataset.v;
+  var goal=box.querySelector("[data-sx-goals] .on").dataset.v;
+  var btn=box.querySelector("[data-sx-wa]");
+  function upd(){
+   btn.href="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent("Hi AEROFIT Club! I want to book my FREE trial.\n• Slot: "+slot+"\n• Goal: "+goal+"\nPlease confirm my session.");
+  }
+  box.addEventListener("click",function(e){
+   var b=e.target.closest("[data-v]");if(!b)return;
+   var group=b.parentElement;
+   group.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+   b.classList.add("on");
+   if(group.hasAttribute("data-sx-slots"))slot=b.dataset.v;else goal=b.dataset.v;
+   upd();
+  });
+  upd();
+ });
+}
+function offersHTML(){
+ return '<section style="padding-top:10px"><div class="wrap"><div class="center">'
+ +'<span class="eyebrow"><i></i> Current Offers</span><h2 class="h2">Join smart, save more</h2>'
+ +'<p class="lead">Sample offers for this concept demo — a live club switches these from its own panel.</p></div>'
+ +'<div class="sx-offers">'
+ +'<div class="sx-offer hot rv"><span class="sx-demo-chip">Demo offer</span><div class="big">₹0 joining</div><h3>Zero joining fee</h3><p>Join any plan this month and the joining fee is waived completely. Pay only your membership.</p></div>'
+ +'<div class="sx-offer rv"><span class="sx-demo-chip">Demo offer</span><div class="big">20% off</div><h3>Student membership</h3><p>Valid student ID gets 20% off Starter and All-Access plans, every single month.</p></div>'
+ +'<div class="sx-offer rv"><span class="sx-demo-chip">Demo offer</span><div class="big">15% each</div><h3>Couple plan</h3><p>Train together, save together — partners joining on the same day save 15% each.</p></div>'
+ +'</div></div></section>';
+}
+function transHTML(){
+ var data=[
+  {img:TRAINERS[0].img,name:"Rohan's strength block",txt:"Demo transformation story — barbell coaching, protein-first meals and sleep fixed first.",a:"-8 kg",b:"16 weeks",c:"+40 kg deadlift"},
+  {img:TRAINERS[1].img,name:"Priya's mobility reset",txt:"Demo transformation story — sunrise yoga plus two strength days a week, posture rebuilt.",a:"-6 kg",b:"12 weeks",c:"Pain-free desk days"},
+  {img:TRAINERS[2].img,name:"Kabir's boxing conditioning",txt:"Demo transformation story — pad rounds, spin finisher and a coach checking in weekly.",a:"-11 kg",b:"20 weeks",c:"5 km under 28 min"}];
+ return '<section style="padding-top:10px"><div class="wrap"><div class="center">'
+ +'<span class="eyebrow"><i></i> Transformations</span><h2 class="h2">Drag to see the change</h2>'
+ +'<p class="lead">Sample member stories for this concept demo — photos are illustrative. A live club shows real members, with permission.</p></div>'
+ +'<div class="sx-trans">'
+ +data.map(function(d){
+  return '<article class="sx-ba rv"><div class="sx-ba-view" data-ba>'
+  +'<img class="sx-ba-before" src="'+d.img+'" alt="Before — illustrative demo photo">'
+  +'<img class="sx-ba-after" src="'+d.img+'" alt="After — illustrative demo photo">'
+  +'<span class="sx-ba-tag b">Before</span><span class="sx-ba-tag a">After</span>'
+  +'<span class="sx-ba-line"></span><span class="sx-ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>'
+  +'<div class="sx-ba-body"><h3>'+d.name+'</h3><p>'+d.txt+'</p>'
+  +'<div class="sx-ba-stat"><div><b>'+d.a+'</b><span>Weight</span></div><div><b>'+d.b+'</b><span>Time</span></div><div><b style="font-size:.98rem">'+d.c+'</b><span>Win</span></div></div>'
+  +'</div></article>';
+ }).join("")
+ +'</div></div></section>';
+}
+function bindBA(root){
+ root.querySelectorAll("[data-ba]").forEach(function(view){
+  if(view._bound)return;view._bound=1;
+  var after=view.querySelector(".sx-ba-after"),line=view.querySelector(".sx-ba-line"),knob=view.querySelector(".sx-ba-knob");
+  function set(x){
+   var r=view.getBoundingClientRect();
+   var p=Math.min(96,Math.max(4,(x-r.left)/r.width*100));
+   after.style.clipPath="inset(0 0 0 "+p+"%)";
+   line.style.left=p+"%";knob.style.left=p+"%";
+  }
+  var drag=false;
+  view.addEventListener("pointerdown",function(e){drag=true;view.setPointerCapture(e.pointerId);set(e.clientX)});
+  view.addEventListener("pointermove",function(e){if(drag)set(e.clientX)});
+  view.addEventListener("pointerup",function(){drag=false});
+  view.addEventListener("pointercancel",function(){drag=false});
+ });
+}
+function reviewsHTML(){
+ var data=[
+  ["Neha Gupta","All-Access member · Demo review","NG","I joined for the free trial and stayed for the coaches. Sara fixed my back pain in two months of sunrise yoga — I have not missed a week since."],
+  ["Vikram Singh","Coach-Led member · Demo review","VS","Pricing was clear on the website, trial booked on WhatsApp at 11 PM, training next morning. That is how every gym should work."],
+  ["Farah Khan","Women's batch member · Demo review","FK","The women's batch timings are respected, the floor is bright and clean, and nobody stares. Best fitness decision I have made."]];
+ return '<section style="padding-top:10px"><div class="wrap"><div class="center">'
+ +'<span class="eyebrow"><i></i> Member Words</span><h2 class="h2">Loved by the floor</h2>'
+ +'<p class="lead">Sample reviews for this concept demo — a live club pulls real Google reviews here.</p></div>'
+ +'<div class="sx-reviews">'
+ +data.map(function(d){
+  return '<article class="sx-review rv"><div class="sx-stars">'+STAR+STAR+STAR+STAR+STAR+'</div><p>“'+d[3]+'”</p>'
+  +'<div class="sx-who"><span class="sx-ava">'+d[2]+'</span><div><b>'+d[0]+'</b><span>'+d[1]+'</span></div></div></article>';
+ }).join("")
+ +'</div></div></section>';
+}
+function mapHTML(){
+ return '<section style="padding-top:10px"><div class="wrap">'
+ +'<span class="eyebrow"><i></i> Find the Club</span><h2 class="h2">Two minutes from Golf Course Road</h2>'
+ +'<p class="lead" style="margin-bottom:34px">Concept location for the demo — a live site pins the club\'s exact Google Maps spot here, with parking notes.</p>'
+ +'<div class="sx-map rv"><iframe title="AEROFIT Club concept location map, Gurgaon" src="https://maps.google.com/maps?q=Golf%20Course%20Road%2C%20Gurgaon&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
+ +'<div class="sx-map-bar"><p>2nd Floor, Aero Plaza, Golf Course Road, Gurgaon 122002 (demo address) · Open daily 5 AM – 11 PM</p>'
+ +'<a class="btn btn-g" style="padding:11px 22px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Golf+Course+Road+Gurgaon">Get Directions</a></div></div>'
+ +'</div></section>';
+}
+/* ---- weekly timetable with women's batch ---- */
+var WOMEN='<span class="sx-women"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Women\'s batch</span>';
+var BASE=[
+ ["6:00 AM","Sunrise Yoga & Mobility","Sara Khan","All levels",0],
+ ["7:00 AM","Strength Foundations","Aarav Mehta","All levels",0],
+ ["8:00 AM","Rhythm Spin","Naina Rao","All levels",0],
+ ["10:00 AM","Women's Strength & Toning","Sara Khan","Women only",1],
+ ["5:30 PM","Boxing Conditioning","Dev Malhotra","Beginner",0],
+ ["6:30 PM","Power & Muscle Lab","Aarav Mehta","Intermediate+",0],
+ ["7:30 PM","Women's Yoga & Deep Stretch","Sara Khan","Women only",1],
+ ["8:30 PM","Rhythm Spin — Evening Ride","Naina Rao","All levels",0]];
+var DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+function rowsFor(day){
+ if(day==="Sun")return [
+  ["8:00 AM","Long Mobility & Breathwork","Sara Khan","All levels",0],
+  ["9:30 AM","Women's Sunrise Yoga","Sara Khan","Women only",1],
+  ["10:30 AM","Open Floor + Coach Hours","All coaches","All levels",0]];
+ if(day==="Sat")return BASE.slice(0,6).concat([["6:30 PM","Community Conditioning","Dev Malhotra","All levels",0]]);
+ return BASE;
+}
+function timetableHTML(){
+ return '<div class="sx-days" data-sx-days>'+DAYS.map(function(d,i){
+  return '<button type="button" class="'+(i===0?"on":"")+'" data-day="'+d+'">'+d+'</button>'}).join("")+'</div>'
+ +'<div class="sched" data-sx-rows style="margin-top:0"></div>'
+ +'<p style="color:var(--muted);font-weight:600;margin-top:16px">Women\'s batch classes are marked clearly. Sample timetable for this concept demo.</p>';
+}
+function paintRows(box,day){
+ box.innerHTML=rowsFor(day).map(function(r,i){
+  return '<div class="srow rv in'+(r[4]?" sx-women-row":"")+'" style="transition-delay:'+(i*50)+'ms"><span class="time">'+r[0]+'</span>'
+  +'<div><b>'+r[1]+'</b> '+(r[4]?WOMEN:"")+'<br><span>with '+r[2]+'</span></div>'
+  +'<span>60 minutes</span><span class="lvl-tag">'+r[3]+'</span></div>';
+ }).join("");
+}
+function bindTimetable(root){
+ var days=root.querySelector("[data-sx-days]"),rows=root.querySelector("[data-sx-rows]");
+ if(!days||days._bound)return;days._bound=1;
+ paintRows(rows,"Mon");
+ days.addEventListener("click",function(e){
+  var b=e.target.closest("[data-day]");if(!b)return;
+  days.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");paintRows(rows,b.dataset.day);
+ });
+}
+
+var origInit=initPage;
+initPage=function(name){
+ origInit(name);
+ var ctaSec=app.querySelector(".cta")?app.querySelector(".cta").closest("section"):null;
+ function beforeCta(html){
+  if(ctaSec)ctaSec.insertAdjacentHTML("beforebegin",html);
+  else app.insertAdjacentHTML("beforeend",html);
+ }
+ if(name==="home"){
+  beforeCta(quickHTML()+offersHTML()+transHTML()+reviewsHTML());
+ }
+ if(name==="programs"){
+  var sched=app.querySelector(".sched");
+  if(sched){
+   var sec=sched.closest("section");
+   var eb=sec.querySelector(".eyebrow");if(eb)eb.innerHTML="<i></i> Weekly Timetable";
+   var h=sec.querySelector("h2");if(h){h.classList.remove("tw");h.textContent="Class timetable, day by day"}
+   var lead=sec.querySelector(".lead");if(lead)lead.textContent="Pick a day to see its batches. Women's batch classes are marked in pink — same coaches, same care.";
+   sched.outerHTML=timetableHTML();
+  }
+  beforeCta(quickHTML());
+ }
+ if(name==="plans"){
+  app.querySelectorAll(".plan").forEach(function(plan){
+   var priceEl=plan.querySelector("[data-price]");
+   if(!priceEl||plan.querySelector(".sx-perday"))return;
+   var div=document.createElement("div");div.className="sx-perday";
+   priceEl.closest(".price").insertAdjacentElement("afterend",div);
+   function upd(){
+    var v=parseInt(priceEl.getAttribute("data-m"),10);
+    var yearly=document.querySelector('#billToggle [data-bill="y"].on');
+    if(yearly)v=parseInt(priceEl.getAttribute("data-y"),10);
+    div.textContent="That is about ₹"+Math.round(v/30).toLocaleString("en-IN")+" a day — less than one coffee run.";
+   }
+   upd();
+   var tog=document.getElementById("billToggle");
+   if(tog)tog.addEventListener("click",function(){setTimeout(upd,60)});
+  });
+  var plansSec=app.querySelector(".plans")?app.querySelector(".plans").closest("section"):null;
+  if(plansSec){
+   plansSec.insertAdjacentHTML("beforeend",'<div class="wrap"><p class="sx-plan-note">Every plan is framed per month, the way you actually pay. Joining fee: ₹0 this month (demo offer) — a live club shows its exact joining fee here, never hidden at the desk. Sample demo prices.</p></div>');
+   plansSec.insertAdjacentHTML("afterend",offersHTML());
+  }
+  beforeCta(reviewsHTML());
+ }
+ if(name==="trainers"){
+  app.querySelectorAll("#trainerGrid .card").forEach(function(card){
+   var nm=card.querySelector("h3").textContent.trim();
+   var bd=card.querySelector(".bd");
+   if(bd&&!bd.querySelector(".sx-wa-btn")){
+    bd.insertAdjacentHTML("beforeend",'<div style="margin-top:14px"><a class="sx-wa-btn" style="padding:12px 22px;font-size:.92rem" target="_blank" rel="noopener" title="Demo WhatsApp number placeholder" href="https://wa.me/'+WA_NUM+'?text='+encodeURIComponent("Hi AEROFIT Club! I want a free trial session with "+nm+". Please share a slot.")+'">'+WA_ICON+'Trial with '+nm.split(" ")[0]+' on WhatsApp</a></div>');
+   }
+  });
+  beforeCta(transHTML());
+ }
+ if(name==="trial"){
+  var split=app.querySelector(".split");
+  if(split&&split.closest("section"))split.closest("section").insertAdjacentHTML("beforebegin",quickHTML());
+ }
+ if(name==="contact"){
+  beforeCta(mapHTML());
+ }
+ bindQuick(app);bindBA(app);bindTimetable(app);
+ app.querySelectorAll(".rv:not(.in)").forEach(function(el){io.observe(el)});
+ sweepReveal();
+};
+route();
+})();
 </script>
 </body>
 </html>
