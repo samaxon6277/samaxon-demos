@@ -420,6 +420,65 @@ footer a:hover{color:var(--accent);transform:translateX(3px)}
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <style id="sx-boot">html.sx-wait main{min-height:100svh}html.sx-wait footer{visibility:hidden}body::before{content:"";position:fixed;inset:0;background:var(--bg,#fff);z-index:9998;opacity:0;pointer-events:none;transition:opacity .45s ease}html.sx-wait body::before{opacity:1}body::after{content:"";position:fixed;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid rgba(0,0,0,.12);border-top-color:rgba(0,0,0,.55);z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s ease;animation:sxspin .8s linear infinite}html.sx-wait body::after{opacity:1}@keyframes sxspin{to{transform:rotate(360deg)}}</style>
 <script>document.documentElement.classList.add("sx-wait");(function(){var done=false;function ready(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("sx-wait")})})}document.addEventListener("DOMContentLoaded",ready);window.addEventListener("load",ready);setTimeout(ready,5000)})();</script>
+<style id="sx-fix-re">
+/* ===== SamaXon demo fix: WhatsApp enquiry, BHK filter, RERA/floor plan, reviews, map, FAQ ===== */
+@media(min-width:861px){.hero{min-height:100svh;display:flex;align-items:center}}
+.prop .foot{flex-wrap:wrap}
+.sx-wa{flex:1 1 100%;background:#1FA855;color:#fff!important;box-shadow:0 12px 26px rgba(31,168,85,.28)}
+.sx-wa:hover{background:#178A45;transform:translateY(-2px)}
+.sx-wa svg{width:19px;height:19px}
+.sx-wa-note{font-size:.82rem;color:var(--muted);font-weight:700;margin:-8px 0 18px}
+.sx-bhk{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.sx-bhk .lab{font-weight:800;color:var(--muted);font-size:.9rem;margin-right:2px}
+.sx-bhk button{padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:.9rem;color:var(--muted);min-height:44px;transition:transform .45s var(--ease),border-color .4s,color .4s,background-color .4s}
+.sx-bhk button:hover{transform:translateY(-2px);border-color:var(--sky)}
+.sx-bhk button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.hero .sx-bhk{margin-top:18px}
+.sx-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sx-review{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 26px;box-shadow:var(--shadow-sm);transition:transform .5s var(--ease),box-shadow .5s}
+.sx-review:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.sx-stars{display:flex;gap:3px;color:#D99A2B;margin-bottom:14px}
+.sx-stars svg{width:18px;height:18px}
+.sx-review p{color:var(--ink)}
+.sx-sold{display:inline-block;background:#EFF6D8;color:var(--accent-dark);font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.sx-who{display:flex;align-items:center;gap:12px;margin-top:18px}
+.sx-ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(140deg,var(--primary),var(--sky));color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.sx-who b{display:block;line-height:1.2}.sx-who span{color:var(--muted);font-size:.85rem;font-weight:700}
+.sx-map{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm);background:#fff}
+.sx-map iframe{display:block;width:100%;height:380px;border:0}
+.sx-map-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px}
+.sx-map-bar p{color:var(--muted);font-weight:700;font-size:.95rem}
+.sx-loc-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.sx-loc-list{display:grid;gap:12px}
+.sx-loc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-align:left;width:100%;transition:transform .45s var(--ease),box-shadow .45s,border-color .4s}
+.sx-loc:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm);border-color:var(--sky)}
+.sx-loc b{font-family:"Playfair Display",serif;font-size:1.25rem;display:block}
+.sx-loc span{color:var(--muted);font-weight:700;font-size:.9rem}
+.sx-faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.sx-qa{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .4s,box-shadow .45s}
+.sx-qa.open{border-color:var(--sky);box-shadow:var(--shadow-sm)}
+.sx-qa>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:19px 22px;font-weight:800;font-size:1rem;color:var(--ink);min-height:56px}
+.sx-qa .plus{width:34px;height:34px;flex:none;border-radius:50%;background:var(--tint);color:var(--primary);display:grid;place-items:center;transition:transform .45s var(--ease)}
+.sx-qa.open .plus{transform:rotate(45deg)}
+.sx-qa .ans{max-height:0;overflow:hidden;transition:max-height .55s var(--ease)}
+.sx-qa .ans p{padding:0 22px 20px;color:var(--muted)}
+.sx-rera{display:grid;gap:12px}
+.sx-rera .row{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.sx-rera .row span{color:var(--muted);font-weight:700}
+.sx-rera .row b{text-align:right}
+.sx-plan{background:var(--tint2);border:1.5px dashed #C9BFA3;border-radius:18px;padding:16px;margin-top:6px}
+.sx-plan svg{display:block;width:100%;height:auto}
+.sx-plan figcaption{font-size:.82rem;color:var(--muted);font-weight:700;margin-top:10px;text-align:center}
+.sx-demo-chip{display:inline-block;background:#FFF3D6;color:#7A5510;font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.sx-emi-extra{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:.9rem}
+.sx-emi-extra div{background:var(--tint);border-radius:14px;padding:11px 14px;flex:1;text-align:center}
+.sx-emi-extra span{display:block;color:var(--muted);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.sx-emi-extra b{font-size:1.02rem}
+@media(max-width:1020px){.sx-reviews{grid-template-columns:1fr 1fr}.sx-loc-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.sx-reviews{grid-template-columns:1fr}.sx-map iframe{height:300px}}
+/* port adjustment: BHK chips hero me judne ke baad bhi desktop hero ek screen (100svh) me fit rahe */
+@media(min-width:901px){main .hero{padding:88px 0 24px!important}.hero .sx-bhk{margin-top:12px}}
+</style>
 <style id="sx-hero-full">/* Samar: hero poori screen perfectly fit, PC/tablet/mobile */
 html,body{overflow-x:clip!important}
 .hero{width:100%!important;min-height:100svh!important;box-sizing:border-box!important}
@@ -537,6 +596,9 @@ html,body{overflow-x:clip!important}
         <div class="field"><label>Budget up to</label><div class="dd" data-dd="hs-budget"></div></div>
         <button class="btn btn-accent" type="submit"><svg><use href="#i-search"/></svg><span>Search Homes</span></button>
       </form>
+      <div class="sx-bhk rv" id="sxBhkHero"><span class="lab">Quick filter:</span>
+        <button type="button" data-bhk="0" class="on">Any size</button><button type="button" data-bhk="3">3 BHK</button><button type="button" data-bhk="4">4 BHK</button><button type="button" data-bhk="5">5 BHK</button>
+      </div>
 
       <div class="stats">
         <div class="stat rv"><div class="num"><span data-count="9">0</span></div><p>Signature listings live</p></div>
@@ -621,6 +683,45 @@ html,body{overflow-x:clip!important}
       </div>
     </div>
   </div>
+  <div class="sec" style="background:var(--tint2)">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow rv"><svg><use href="#i-heart"/></svg> Buyer &amp; seller stories</span>
+        <h2 class="tw" data-tw="Homes found, deals closed"></h2>
+        <p class="rv">Sample stories for this concept demo — a live agency would show real client reviews and sold homes here.</p>
+      </div>
+      <div class="sx-reviews">
+<article class="sx-review rv"><span class="sx-sold">Sold story · Demo</span><div class="sx-stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><p>“We saw six homes in two weekends, every one exactly as listed. The comparable-price file they shared saved us from overpaying — that honesty is rare.”</p><div class="sx-who"><span class="sx-ava">RK</span><div><b>Rajesh & Meena Kapoor</b><span>Bought in DLF Phase 5</span></div></div></article><article class="sx-review rv"><span class="sx-sold">Sold story · Demo</span><div class="sx-stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><p>“EMI, registration, society transfer — one advisor handled everything while I was travelling for work. Keys were ready the day I landed.”</p><div class="sx-who"><span class="sx-ava">AM</span><div><b>Aditya Malhotra</b><span>Bought on Golf Course Road</span></div></div></article><article class="sx-review rv"><span class="sx-sold">Sold story · Demo</span><div class="sx-stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><p>“They priced my home with evidence, not flattery, and closed above the first portal offers. Weekly updates, zero chasing from my side.”</p><div class="sx-who"><span class="sx-ava">ST</span><div><b>Sarah Thomas</b><span>Sold her Sohna Road home</span></div></div></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv"><svg><use href="#i-pin"/></svg> Locality guide</span>
+        <h2 class="tw" data-tw="Know the neighbourhood first"></h2>
+        <p class="rv">Concept locality notes for the demo. Tap an area to see only the homes available there — a live site adds schools, metro, hospitals and price trends per locality.</p>
+      </div>
+      <div class="sx-loc-grid">
+        <div class="sx-map rv"><iframe title="Aurelle Estates concept service area map, Gurugram" src="https://maps.google.com/maps?q=Golf%20Course%20Road%2C%20Gurugram&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="sx-map-bar"><p>Studio: Golf Course Road, Gurugram (demo address) · Tours daily 9 AM – 7 PM</p>
+        <a class="btn btn-ghost" style="min-height:44px;padding:10px 20px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Golf+Course+Road+Gurugram"><span>Get Directions</span></a></div></div>
+        <div class="sx-loc-list" id="sxLocList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow rv"><svg><use href="#i-doc"/></svg> Questions</span>
+        <h2 class="tw" data-tw="Before you book a tour"></h2>
+      </div>
+      <div class="sx-faq" id="sxFaq"></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ================= LISTINGS ================= -->
@@ -640,6 +741,10 @@ html,body{overflow-x:clip!important}
         <input type="range" id="f-budget" min="2" max="15" step="0.5" value="15" aria-label="Maximum budget in crore rupees"></div>
     </div>
     <div class="chips" id="typeChips" role="group" aria-label="Filter by property type"></div>
+    <div class="sx-bhk" id="sxBhkList" style="margin:-6px 0 18px"><span class="lab">Size:</span>
+      <button type="button" data-bhk="0" class="on">Any size</button><button type="button" data-bhk="3">3 BHK</button><button type="button" data-bhk="4">4 BHK</button><button type="button" data-bhk="5">5 BHK</button>
+    </div>
+    <p class="sx-wa-note">WhatsApp enquiry buttons use a demo number placeholder — a live site connects them to the agency's verified WhatsApp, with the property name pre-filled.</p>
     <div class="result-meta"><div><b id="resCount"></b> <span id="resNote"></span></div>
       <button class="btn btn-ghost" id="clearFilters" style="min-height:44px;padding:10px 20px"><svg><use href="#i-x"/></svg><span>Clear filters</span></button></div>
     <div class="grid3" id="listingGrid"></div>
@@ -1372,6 +1477,149 @@ window.addEventListener("hashchange",route);
   renderGallery();
 
   route();
+})();
+</script>
+<script id="sx-fix-re-js">
+/* ===== SamaXon demo fix: WhatsApp enquiry, BHK filter, RERA/floor plan, EMI+, FAQ ===== */
+(function(){
+"use strict";
+var WA_NUM="919999999999"; /* demo placeholder number */
+var WA_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+function waLink(p){
+ var msg="Hi Aurelle Estates! I am interested in "+p.name+" ("+(p.bhk?p.bhk+" BHK, ":"")+p.area+", Gurugram · "+inr(p.price)+"). Please share details and a tour slot.";
+ return "https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(msg);
+}
+/* --- WhatsApp button on every property card --- */
+var origCard=propCard;
+propCard=function(p,i){
+ var html=origCard(p,i);
+ return html.replace('Book Visit</span></a></div>',
+  'Book Visit</span></a><a class="btn sx-wa" target="_blank" rel="noopener" title="Demo WhatsApp number placeholder" href="'+waLink(p)+'">'+WA_ICON+'<span>WhatsApp Enquiry</span></a></div>');
+};
+/* --- BHK filter (hero + listings) --- */
+filter.bhk=0;
+var origRender=renderListings;
+renderListings=function(){
+ if(filter.bhk){
+  var all=PROPS;
+  PROPS=all.filter(function(p){return p.bhk===filter.bhk});
+  try{origRender()}finally{PROPS=all}
+ }else origRender();
+};
+function paintBhk(){
+ $$("#sxBhkHero button, #sxBhkList button").forEach(function(b){
+  b.classList.toggle("on",parseInt(b.dataset.bhk,10)===filter.bhk);
+ });
+}
+var heroBhk=$("#sxBhkHero");
+if(heroBhk)heroBhk.addEventListener("click",function(e){
+ var b=e.target.closest("[data-bhk]");if(!b)return;
+ filter.bhk=parseInt(b.dataset.bhk,10);paintBhk();renderListings();
+ location.hash="#/listings";
+});
+var listBhk=$("#sxBhkList");
+if(listBhk)listBhk.addEventListener("click",function(e){
+ var b=e.target.closest("[data-bhk]");if(!b)return;
+ filter.bhk=parseInt(b.dataset.bhk,10);paintBhk();queueListings();
+});
+/* --- locality quick list (from live inventory areas) --- */
+var locBox=$("#sxLocList");
+if(locBox){
+ var seen={};
+ PROPS.forEach(function(p){seen[p.area]=(seen[p.area]||0)+1});
+ locBox.innerHTML=Object.keys(seen).map(function(a){
+  return '<button type="button" class="sx-loc rv" data-loc="'+a+'"><b>'+a+'</b><span>'+seen[a]+(seen[a]===1?" home":" homes")+' listed · tap to view</span></button>';
+ }).join("");
+ locBox.addEventListener("click",function(e){
+  var b=e.target.closest("[data-loc]");if(!b)return;
+  filter.area=b.dataset.loc;DD["f-area"].set(filter.area);renderListings();
+  location.hash="#/listings";
+ });
+}
+/* --- FAQ accordion --- */
+var FAQS=[
+ ["Are the prices on this site final?","Prices shown are indicative for this concept demo. On a live site, every listing carries the owner's asking price, and your advisor shares recent comparable sales in the same micro-market before you offer."],
+ ["What is RERA, and why does it matter?","RERA is India's real-estate regulator. A registered project has a public RERA number you can verify on the state portal — it confirms approvals and protects your payment schedule. Each property page here shows where that number appears on a live listing."],
+ ["Can I see the floor plan before visiting?","Yes — every property page has a floor-plan section. In this demo it is an illustrative layout; a live listing carries the actual measured plan with carpet area clearly marked."],
+ ["How does the EMI estimate work?","Move the sliders on any property page — down payment, interest rate and tenure — and the monthly EMI updates instantly, with total interest shown. It is an estimate; final terms depend on your lender."],
+ ["Is there a fee for a private tour?","No. Tours are free and private — one advisor, one family at a time. Book from any property card on WhatsApp or through the visit form."],
+ ["I want to sell my home. Can you help?","Yes — choose “Sell my home” on the enquiry form. We price with comparable evidence, photograph professionally and bring pre-verified buyers."]];
+var faqBox=$("#sxFaq");
+if(faqBox){
+ faqBox.innerHTML=FAQS.map(function(f){
+  return '<div class="sx-qa rv"><button type="button" aria-expanded="false">'+f[0]+'<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="ans"><p>'+f[1]+'</p></div></div>';
+ }).join("");
+ faqBox.addEventListener("click",function(e){
+  var btn=e.target.closest(".sx-qa>button");if(!btn)return;
+  var qa=btn.parentElement,open=qa.classList.contains("open");
+  $$(".sx-qa.open",faqBox).forEach(function(q){q.classList.remove("open");q.querySelector(".ans").style.maxHeight="0";q.querySelector("button").setAttribute("aria-expanded","false")});
+  if(!open){qa.classList.add("open");var a=qa.querySelector(".ans");a.style.maxHeight=a.scrollHeight+"px";btn.setAttribute("aria-expanded","true")}
+ });
+}
+/* --- detail page: WhatsApp + RERA/floor plan + richer EMI --- */
+function planSVG(p){
+ var rooms=p.bhk?["Living / Dining","Kitchen","Master Bedroom","Bedroom 2","Bedroom 3","Balcony"]:["Open Workspace","Cabin","Meeting Room","Pantry","Washroom","Balcony"];
+ return '<svg viewBox="0 0 400 260" role="img" aria-label="Illustrative floor plan layout">'
+ +'<rect x="8" y="8" width="384" height="244" rx="10" fill="#FFFFFF" stroke="#9A7B45" stroke-width="2.5"/>'
+ +'<rect x="8" y="8" width="210" height="150" fill="#EAF1F7" stroke="#B9CBDC"/>'
+ +'<rect x="218" y="8" width="174" height="92" fill="#EFF6D8" stroke="#C4D69A"/>'
+ +'<rect x="218" y="100" width="174" height="92" fill="#F2EEE3" stroke="#D8CBA8"/>'
+ +'<rect x="8" y="158" width="130" height="94" fill="#F2EEE3" stroke="#D8CBA8"/>'
+ +'<rect x="138" y="158" width="120" height="94" fill="#EAF1F7" stroke="#B9CBDC"/>'
+ +'<rect x="258" y="192" width="134" height="60" fill="#DFF0E7" stroke="#A9CDBB"/>'
+ +'<g font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="#2E4F6E" text-anchor="middle">'
+ +'<text x="113" y="86">'+rooms[0]+'</text><text x="305" y="58">'+rooms[2]+'</text>'
+ +'<text x="305" y="150">'+rooms[3]+'</text><text x="73" y="209">'+rooms[1]+'</text>'
+ +'<text x="198" y="209">'+rooms[4]+'</text><text x="325" y="226">'+rooms[5]+'</text></g></svg>';
+}
+var origDetail=renderDetail;
+renderDetail=function(id){
+ origDetail(id);
+ var p=PROPS.filter(function(x){return x.id===id})[0]||PROPS[0];
+ var share=$("#shareBtn");
+ if(share){
+  share.insertAdjacentHTML("afterend",
+   '<a class="btn sx-wa" target="_blank" rel="noopener" style="width:100%;margin-top:11px" href="'+waLink(p)+'">'+WA_ICON+'<span>WhatsApp Enquiry</span></a>'
+   +'<p class="sx-wa-note" style="margin:9px 0 0;text-align:center">Demo WhatsApp number placeholder — message carries this property\'s name automatically.</p>');
+ }
+ var panels=$$("#detailRoot .detail-grid > div:last-child .panel");
+ var emiPanel=panels[panels.length-1];
+ if(emiPanel){
+  emiPanel.insertAdjacentHTML("afterend",
+   '<div class="panel"><h3>RERA &amp; floor plan</h3>'
+   +'<div class="sx-rera" style="margin-top:14px">'
+   +'<div class="row"><span>RERA registration</span><b><span class="sx-demo-chip">Placeholder</span></b></div>'
+   +'<div class="row"><span>RERA number</span><b>Shown here on a live listing</b></div>'
+   +'<div class="row"><span>Carpet area</span><b>'+Math.round(p.sqft*0.78).toLocaleString("en-IN")+' sq.ft. (illustrative)</b></div>'
+   +'<div class="row" style="border-bottom:0"><span>Possession status</span><b>'+p.status+'</b></div></div>'
+   +'<figure class="sx-plan">'+planSVG(p)
+   +'<figcaption>Illustrative layout for this concept demo — a live listing shows the actual measured floor plan. No RERA number is invented here.</figcaption></figure></div>');
+  var out=$(".emi-out",emiPanel);
+  if(out){
+   out.insertAdjacentHTML("afterend",'<div class="sx-emi-extra"><div><span>Total interest</span><b id="sxEmiInt">—</b></div><div><span>Total payable</span><b id="sxEmiTot">—</b></div></div>');
+   var upd=function(){
+    var down=parseFloat($("#emi-down").value),rate=parseFloat($("#emi-rate").value),yrs=parseFloat($("#emi-years").value);
+    var loan=p.price*10000000*(1-down/100),r=rate/1200,n=yrs*12;
+    var e=loan*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+    var ti=e*n-loan;
+    var a=$("#sxEmiInt"),b=$("#sxEmiTot");
+    if(a)a.textContent=inr(ti/10000000);
+    if(b)b.textContent=inr((loan+ti)/10000000);
+   };
+   ["emi-down","emi-rate","emi-years"].forEach(function(i){document.getElementById(i).addEventListener("input",upd)});
+   upd();
+  }
+ }
+};
+/* re-render card grids so WhatsApp buttons appear everywhere */
+renderListings();
+var feat=$("#featuredGrid");
+if(feat){feat.innerHTML=PROPS.filter(function(p){return p.tag==="Featured"}).slice(0,3).map(propCard).join("");bindCardOpens(feat);observeReveals(feat)}
+var m=(location.hash||"").match(/^#\/property\/(.+)$/);
+if(m)renderDetail(decodeURIComponent(m[1]));
+paintBhk();
+observeReveals(document);
+setupTypewriters(document);
 })();
 </script>
 </body>
