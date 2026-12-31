@@ -1658,5 +1658,404 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeDrawe
 
 render();
 </script>
+<!-- SamaXon demo enhancement: pricing, estimator, before/after, reviews, map, qualifying form, case-study fields. Demo-labelled data only. -->
+<style>
+.sxp-sec{padding:clamp(64px,9vw,104px) 0;position:relative}
+.sxp-sec.alt{background:var(--sxtint)}
+.sxp-eyebrow{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:800;color:var(--sxp);margin:0 0 14px}
+.sxp-h{font-family:var(--sxserif);font-size:clamp(32px,4.6vw,52px);line-height:1.12;font-weight:600;margin:0 0 16px;max-width:20ch}
+.sxp-lead{max-width:42em;opacity:.82;margin:0 0 8px;font-size:17px;line-height:1.7}
+.sxp-tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sxp);background:#fff;border:1.5px dashed var(--sxp);border-radius:999px;padding:6px 14px;margin:14px 0 0}
+.sxp-tag svg{width:14px;height:14px;flex:none}
+.sxp-rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.sxp-rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.sxp-rv{opacity:1;transform:none;transition:none}}
+.sxp-grid{display:grid;gap:22px;margin-top:44px}
+.sxp-grid.c3{grid-template-columns:repeat(3,1fr)}
+.sxp-card{background:#fff;border:1px solid rgba(20,30,28,.1);border-radius:22px;padding:32px 28px;box-shadow:0 12px 34px rgba(20,30,28,.07);display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1)}
+.sxp-card:hover{transform:translateY(-6px);box-shadow:0 26px 52px rgba(20,30,28,.13)}
+.sxp-card.hot{border:2px solid var(--sxp);position:relative}
+.sxp-hot{position:absolute;top:-14px;left:28px;background:var(--sxp);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.sxp-card h3{font-family:var(--sxserif);font-size:27px;margin:0 0 6px;font-weight:600}
+.sxp-price{font-size:30px;font-weight:800;color:var(--sxp);line-height:1.2}
+.sxp-price small{font-size:14px;font-weight:600;opacity:.65;color:inherit}
+.sxp-card ul{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:11px;font-size:15.5px}
+.sxp-card li{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.sxp-card li svg{width:17px;height:17px;flex:none;margin-top:3px;color:var(--sxp)}
+.sxp-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--sxp);color:#fff;border:1.5px solid var(--sxp);border-radius:999px;padding:14px 28px;font:inherit;font-weight:700;font-size:15.5px;cursor:pointer;text-decoration:none;transition:background .5s,transform .5s,box-shadow .5s;margin-top:auto}
+.sxp-btn:hover{background:var(--sxpdeep);transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,30,28,.2)}
+.sxp-btn svg{width:17px;height:17px;flex:none}
+.sxp-btn.ghost{background:transparent;color:var(--sxp)}
+.sxp-btn.ghost:hover{background:var(--sxp);color:#fff}
+.sxp-note{font-size:14px;opacity:.7;margin-top:22px;line-height:1.65;max-width:52em}
+/* estimator + form */
+.sxp-panel{background:#fff;border:1px solid rgba(20,30,28,.1);border-radius:26px;box-shadow:0 18px 46px rgba(20,30,28,.09);padding:clamp(26px,4vw,44px);margin-top:44px}
+.sxp-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(26px,4vw,52px);align-items:start}
+.sxp-field{margin-bottom:24px}
+.sxp-field>label{display:block;font-weight:700;font-size:15px;margin-bottom:10px}
+.sxp-field .hint{font-size:13px;opacity:.65;font-weight:500}
+.sxp-input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:14px 16px;border:1.5px solid rgba(20,30,28,.22);border-radius:14px;background:#fff;color:inherit;outline:none;transition:border-color .4s,box-shadow .4s;-moz-appearance:textfield;appearance:textfield}
+.sxp-input::-webkit-outer-spin-button,.sxp-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sxp-input:focus{border-color:var(--sxp);box-shadow:0 0 0 4px var(--sxring)}
+.sxp-input.bad{border-color:#C0392B;box-shadow:0 0 0 4px rgba(192,57,43,.14)}
+.sxp-err{display:none;color:#C0392B;font-size:13.5px;font-weight:600;margin-top:7px}
+.sxp-err.on{display:block}
+.sxp-drop{position:relative}
+.sxp-drop-btn{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;font:inherit;font-size:16px;font-weight:600;text-align:left;padding:14px 16px;border:1.5px solid rgba(20,30,28,.22);border-radius:14px;background:#fff;color:inherit;cursor:pointer;transition:border-color .4s,box-shadow .4s}
+.sxp-drop-btn:focus-visible,.sxp-drop.open .sxp-drop-btn{border-color:var(--sxp);box-shadow:0 0 0 4px var(--sxring);outline:none}
+.sxp-drop-btn svg{width:18px;height:18px;flex:none;color:var(--sxp);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.sxp-drop.open .sxp-drop-btn svg{transform:rotate(180deg)}
+.sxp-drop-list{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:40;background:#fff;border:1px solid rgba(20,30,28,.14);border-radius:16px;box-shadow:0 24px 50px rgba(20,30,28,.18);padding:8px;margin:0;list-style:none;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .4s,transform .4s cubic-bezier(.22,1,.36,1);max-height:288px;overflow:auto;scrollbar-width:thin}
+.sxp-drop.open .sxp-drop-list{opacity:1;transform:none;pointer-events:auto}
+.sxp-drop-list button{width:100%;box-sizing:border-box;display:flex;justify-content:space-between;gap:12px;font:inherit;font-size:15.5px;font-weight:600;text-align:left;padding:12px 14px;border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer;transition:background .3s}
+.sxp-drop-list button:hover,.sxp-drop-list button:focus-visible{background:var(--sxtint);outline:none}
+.sxp-drop-list button.sel{background:var(--sxtint);color:var(--sxp)}
+.sxp-drop-list .sub{font-size:13px;opacity:.6;font-weight:600;white-space:nowrap}
+.sxp-slider{position:relative;height:44px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.sxp-slider .track{position:absolute;left:0;right:0;height:8px;border-radius:999px;background:rgba(20,30,28,.13)}
+.sxp-slider .fill{position:absolute;left:0;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--sxp),var(--sxa))}
+.sxp-slider .thumb{position:absolute;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--sxp);box-shadow:0 6px 16px rgba(20,30,28,.22);transform:translateX(-50%);transition:box-shadow .3s}
+.sxp-slider:active .thumb{box-shadow:0 0 0 8px var(--sxring)}
+.sxp-arearow{display:flex;gap:14px;align-items:center}
+.sxp-arearow .sxp-slider{flex:1}
+.sxp-arearow .sxp-input{width:118px;flex:none;text-align:center;font-weight:700}
+.sxp-out{background:var(--sxtint);border-radius:20px;padding:28px;text-align:left}
+.sxp-out small{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--sxp);margin-bottom:10px}
+.sxp-out .amt{font-family:var(--sxserif);font-size:clamp(30px,3.6vw,42px);font-weight:700;line-height:1.15;color:var(--sxpdeep)}
+.sxp-out p{font-size:14.5px;line-height:1.65;opacity:.8;margin:14px 0 22px}
+.sxp-out .sxp-btn{width:100%;box-sizing:border-box}
+/* before after */
+.sxp-ba{position:relative;margin-top:44px;border-radius:26px;overflow:hidden;aspect-ratio:16/8.2;box-shadow:0 24px 56px rgba(20,30,28,.18);touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none;background:#E9E4DA}
+.sxp-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sxp-ba .before{filter:grayscale(.85) brightness(.72) contrast(.92)}
+.sxp-ba .afterwrap{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.sxp-ba .line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 18px rgba(0,0,0,.4)}
+.sxp-ba .grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:var(--sxp);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.sxp-ba .grip svg{width:26px;height:26px}
+.sxp-ba .lbl{position:absolute;top:18px;background:rgba(12,20,18,.72);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;border-radius:999px;backdrop-filter:blur(6px)}
+.sxp-ba .lbl.b{left:18px}.sxp-ba .lbl.a{right:18px}
+/* reviews */
+.sxp-rev{background:#fff;border:1px solid rgba(20,30,28,.1);border-radius:22px;padding:28px;box-shadow:0 12px 34px rgba(20,30,28,.07);display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s}
+.sxp-rev:hover{transform:translateY(-6px);box-shadow:0 26px 52px rgba(20,30,28,.13)}
+.sxp-rev-head{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.sxp-ava{width:46px;height:46px;border-radius:50%;background:var(--sxp);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
+.sxp-rev-head b{display:block;font-size:16px;line-height:1.3}
+.sxp-rev-head span{font-size:13px;opacity:.62}
+.sxp-g{margin-left:auto;width:22px;height:22px;flex:none}
+.sxp-stars{display:flex;gap:3px;color:#F2A93B;margin-bottom:12px}
+.sxp-stars svg{width:19px;height:19px}
+.sxp-rev p{margin:0;font-size:15.5px;line-height:1.7;opacity:.88}
+/* map */
+.sxp-map{margin-top:44px;border-radius:26px;overflow:hidden;border:1px solid rgba(20,30,28,.12);box-shadow:0 20px 48px rgba(20,30,28,.12);background:var(--sxtint)}
+.sxp-map iframe{display:block;width:100%;height:420px;border:0}
+.sxp-map-bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 26px;background:#fff}
+.sxp-map-bar b{font-size:17px;display:block}
+.sxp-map-bar span{font-size:14.5px;opacity:.7}
+.sxp-map-bar .sxp-btn{margin-top:0}
+/* case study */
+.sxp-case{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.sxp-case>div{background:#fff;border:1px solid rgba(20,30,28,.1);border-radius:18px;padding:22px;box-shadow:0 10px 28px rgba(20,30,28,.06)}
+.sxp-case small{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--sxp);margin-bottom:8px}
+.sxp-case b{font-size:18px;line-height:1.4;display:block}
+.sxp-case span{font-size:13.5px;opacity:.65;line-height:1.55;display:block;margin-top:5px}
+.sxp-formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.sxp-panel form{border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;margin:0!important}
+@media(max-width:980px){.sxp-grid.c3{grid-template-columns:1fr}.sxp-cols{grid-template-columns:1fr}.sxp-case{grid-template-columns:1fr 1fr}.sxp-ba{aspect-ratio:4/3.4}.sxp-map iframe{height:340px}}
+@media(max-width:560px){.sxp-formgrid{grid-template-columns:1fr}.sxp-case{grid-template-columns:1fr}.sxp-arearow{flex-direction:column;align-items:stretch}.sxp-arearow .sxp-input{width:100%}.sxp-map-bar .sxp-btn{width:100%}}
+</style>
+<script>
+(function(){
+"use strict";
+var CFG={"name": "Designer Homez", "wa": "919560450445", "phoneLabel": "+91 95604 50445", "mapQuery": "Designer Homez, Sector 57, Gurugram", "mapLabel": "Sector 57, Gurugram (area ka map)", "cityHint": "Sector 57, Gurugram", "primary": "#216663", "deep": "#0C2726", "accent": "#F2BB4E", "tint": "#E5F1EA", "ring": "rgba(33,102,99,.16)", "serif": "'Playfair Display',Georgia,serif"};
+var PACKS=[
+ {id:"essential",name:"Essential",lo:1450,hi:1850,blurb:"Smart, saaf-suthra ghar — roz ke istemal ke liye mazboot kaam.",pts:["Modular kitchen + wardrobes (laminate finish)","Paint, false ceiling aur basic lighting","Space planning aur 2D layout","Site supervision aur handover"]},
+ {id:"premium",name:"Premium",lo:1950,hi:2650,hot:true,blurb:"Design aur finish dono par dhyaan — sabse zyada chuna jaane wala andaaz.",pts:["Acrylic / PU finish, soft-close hardware","Designer lighting aur wall treatments","3D design views kaam shuru hone se pehle","Dedicated supervisor, weekly progress update"]},
+ {id:"luxury",name:"Luxury",lo:2850,hi:4200,blurb:"Bespoke detailing, premium material aur hotel-jaisi finishing.",pts:["Veneer, stone aur imported fittings","Custom furniture aur statement walls","Home automation ke liye taiyaari","Styling ke saath final handover"]}
+];
+var REVIEWS=[
+ {t:"Sample review text — asal Google review yahan dikhega. Kaam ki quality, time par delivery aur saaf budget par client ke asal shabd final site par aayenge.",when:"Sample · Google review layout"},
+ {t:"Sample review text — yahan asal client apne anubhav ke baare me likhega, jaise design samajhna, site par vyavhaar aur finishing kaisi rahi.",when:"Sample · Google review layout"},
+ {t:"Sample review text — final site par studio ke asal Google reviews rating ke saath yahan apne aap dikhenge. Ye sirf demo layout hai.",when:"Sample · Google review layout"}
+];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function star(){return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z"/></svg>'}
+function check(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>'}
+function waSvg(){return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>'}
+function gSvg(){return '<svg class="sxp-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>'}
+function inr(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+function lakh(n){if(n>=10000000)return "₹"+(n/10000000).toFixed(2).replace(/\.?0+$/,"")+" crore";if(n>=100000)return "₹"+(n/100000).toFixed(1).replace(/\.0$/,"")+" lakh";return inr(n)}
+function waLink(text){return "https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(text)}
+function head(eyebrow,title,lead,tag){
+ return '<p class="sxp-eyebrow">'+eyebrow+'</p><h2 class="sxp-h">'+title+'</h2><p class="sxp-lead">'+lead+'</p>'
+ +(tag?'<span class="sxp-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>'+tag+'</span>':"");
+}
+function dropHTML(id,label,opts,sel){
+ return '<div class="sxp-field"><label id="'+id+'-label">'+label+'</label><div class="sxp-drop" data-drop="'+id+'">'
+ +'<button type="button" class="sxp-drop-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="'+id+'-label"><span data-val>'+esc(opts[sel].label)+'</span>'
+ +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'
+ +'<ul class="sxp-drop-list" role="listbox">'+opts.map(function(o,i){
+   return '<li><button type="button" role="option" aria-selected="'+(i===sel)+'" class="'+(i===sel?"sel":"")+'" data-v="'+esc(o.value)+'" data-l="'+esc(o.label)+'"><span>'+esc(o.label)+'</span>'+(o.sub?'<span class="sub">'+esc(o.sub)+'</span>':"")+'</button></li>';
+ }).join("")+'</ul></div></div>';
+}
+function bindDrop(root,id,onPick){
+ var box=root.querySelector('[data-drop="'+id+'"]');if(!box)return;
+ var btn=box.querySelector(".sxp-drop-btn"),val=btn.querySelector("[data-val]");
+ btn.addEventListener("click",function(e){
+   e.stopPropagation();
+   root.querySelectorAll(".sxp-drop.open").forEach(function(d){if(d!==box){d.classList.remove("open");d.querySelector(".sxp-drop-btn").setAttribute("aria-expanded","false")}});
+   var open=box.classList.toggle("open");btn.setAttribute("aria-expanded",open);
+ });
+ box.querySelectorAll(".sxp-drop-list button").forEach(function(b){
+   b.addEventListener("click",function(){
+     box.querySelectorAll(".sxp-drop-list button").forEach(function(x){x.classList.remove("sel");x.setAttribute("aria-selected","false")});
+     b.classList.add("sel");b.setAttribute("aria-selected","true");
+     val.textContent=b.getAttribute("data-l");
+     box.classList.remove("open");btn.setAttribute("aria-expanded","false");
+     onPick(b.getAttribute("data-v"),b.getAttribute("data-l"));
+   });
+ });
+ document.addEventListener("click",function(e){if(!box.contains(e.target)){box.classList.remove("open");btn.setAttribute("aria-expanded","false")}});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"){box.classList.remove("open");btn.setAttribute("aria-expanded","false")}});
+}
+function pricingHTML(){
+ return '<section class="sxp-sec" data-sxp="pricing"><div class="wrap"><div class="sxp-rv">'
+ +head("Packages","Saaf packages, chhupa hua kharcha nahi","Har ghar alag hota hai, isliye final quote site visit ke baad banta hai — lekin shuruaat ke liye ye andaaz saaf-saaf dekhiye.","Demo packages — asal rates studio final karega")
+ +'</div><div class="sxp-grid c3">'+PACKS.map(function(p,i){
+   return '<article class="sxp-card sxp-rv'+(p.hot?" hot":"")+'" style="transition-delay:'+(i*90)+'ms">'
+   +(p.hot?'<span class="sxp-hot">Sabse zyada chuna gaya</span>':"")
+   +'<h3>'+p.name+'</h3><div class="sxp-price">'+inr(p.lo)+"–"+inr(p.hi)+' <small>/ sq.ft (demo andaaz)</small></div>'
+   +'<p style="margin:12px 0 0;opacity:.8;line-height:1.65">'+p.blurb+'</p>'
+   +'<ul>'+p.pts.map(function(x){return '<li>'+check()+'<span>'+x+'</span></li>'}).join("")+'</ul>'
+   +'<a class="sxp-btn'+(p.hot?"":" ghost")+'" target="_blank" rel="noopener" href="'+waLink("Namaste "+CFG.name+", mujhe "+p.name+" package ("+inr(p.lo)+"–"+inr(p.hi)+"/sq.ft demo andaaz) ke baare me jaanna hai. Mere ghar ke liye sahi andaaz bata dijiye.")+'">'+waSvg()+'WhatsApp par poochiye</a></article>';
+ }).join("")+'</div><p class="sxp-note sxp-rv">Note: Ye demo packages hain taaki aapko andaaz mil sake. Asal rate ghar ke size, material aur kaam ke scope par nirbhar karega — studio site visit ke baad likhit estimate dega.</p></div></section>';
+}
+function estimatorHTML(){
+ return '<section class="sxp-sec alt" data-sxp="estimator"><div class="wrap"><div class="sxp-rv">'
+ +head("Cost Estimator","Apne ghar ka andaaz khud nikaaliye","Area aur package chunein — budget ka andaaz turant saamne. Koi number chhupaya nahi gaya, koi jhootha vaada nahi.","Andaaz hai — final quote site visit ke baad")
+ +'</div><div class="sxp-panel sxp-rv"><div class="sxp-cols"><div>'
+ +'<div class="sxp-field"><label for="sxp-area">Ghar ka area <span class="hint">(sq.ft)</span></label>'
+ +'<div class="sxp-arearow"><div class="sxp-slider" id="sxp-slider" role="slider" aria-label="Area sq ft" aria-valuemin="300" aria-valuemax="5000" aria-valuenow="1200" tabindex="0"><div class="track"></div><div class="fill"></div><div class="thumb"></div></div>'
+ +'<input class="sxp-input" id="sxp-area" type="number" inputmode="numeric" min="100" max="20000" value="1200" aria-label="Area in square feet"></div>'
+ +'<p class="sxp-err" id="sxp-area-err">Sahi area likhiye — kam se kam 100 sq.ft.</p></div>'
+ +dropHTML("sxp-pack","Package chunein",PACKS.map(function(p){return{value:p.id,label:p.name+" package",sub:inr(p.lo)+"–"+inr(p.hi)+"/sq.ft"}}),1)
+ +'<p class="sxp-note" style="margin-top:4px">Andaaz me aam taur par kitchen, wardrobes, ceiling, lighting aur paint shaamil maana gaya hai. Civil kaam, loose furniture aur appliances alag se jud sakte hain.</p>'
+ +'</div><div class="sxp-out"><small>Aapka andaaz budget</small><div class="amt" id="sxp-amt">—</div>'
+ +'<p id="sxp-amt-note"></p><a class="sxp-btn" id="sxp-amt-wa" target="_blank" rel="noopener" href="#">'+waSvg()+'Ye andaaz WhatsApp par bhejein</a></div>'
+ +'</div></div></div></section>';
+}
+function bindEstimator(root){
+ var area=root.querySelector("#sxp-area"),slider=root.querySelector("#sxp-slider"),err=root.querySelector("#sxp-area-err");
+ var amt=root.querySelector("#sxp-amt"),note=root.querySelector("#sxp-amt-note"),wa=root.querySelector("#sxp-amt-wa");
+ if(!area||!slider)return;
+ var pack=PACKS[1],MIN=300,MAX=5000;
+ function paint(){
+   var v=Math.min(MAX,Math.max(MIN,+area.value||MIN)),pc=(v-MIN)/(MAX-MIN)*100;
+   slider.querySelector(".fill").style.width=pc+"%";
+   slider.querySelector(".thumb").style.left=pc+"%";
+   slider.setAttribute("aria-valuenow",v);
+ }
+ function calc(){
+   var v=+area.value,bad=!v||v<100;
+   area.classList.toggle("bad",bad);err.classList.toggle("on",bad);
+   if(bad){amt.textContent="—";note.textContent="Sahi area likhte hi andaaz yahan dikhega.";return}
+   var lo=v*pack.lo,hi=v*pack.hi;
+   amt.textContent=lakh(lo)+" – "+lakh(hi);
+   note.textContent=v.toLocaleString("en-IN")+" sq.ft × "+pack.name+" package ("+inr(pack.lo)+"–"+inr(pack.hi)+"/sq.ft demo andaaz). Final quote site visit aur material selection ke baad pakka hoga.";
+   wa.href=waLink("Namaste "+CFG.name+", maine website par andaaz nikala: "+v.toLocaleString("en-IN")+" sq.ft, "+pack.name+" package, andaaz "+lakh(lo)+" – "+lakh(hi)+". Kripya mere ghar ke liye sahi estimate bata dijiye.");
+   paint();
+ }
+ function fromPointer(e){
+   var r=slider.getBoundingClientRect(),pc=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+   area.value=Math.round((MIN+pc*(MAX-MIN))/10)*10;calc();
+ }
+ slider.addEventListener("pointerdown",function(e){slider.setPointerCapture(e.pointerId);fromPointer(e);
+   var move=function(ev){fromPointer(ev)};
+   slider.addEventListener("pointermove",move);
+   slider.addEventListener("pointerup",function(){slider.removeEventListener("pointermove",move)},{once:true});
+ });
+ slider.addEventListener("keydown",function(e){
+   var v=+area.value||1200;
+   if(e.key==="ArrowRight"||e.key==="ArrowUp"){area.value=Math.min(MAX,v+50);calc();e.preventDefault()}
+   if(e.key==="ArrowLeft"||e.key==="ArrowDown"){area.value=Math.max(MIN,v-50);calc();e.preventDefault()}
+ });
+ area.addEventListener("input",calc);
+ bindDrop(root,"sxp-pack",function(v){pack=PACKS.filter(function(p){return p.id===v})[0]||PACKS[1];calc()});
+ calc();
+}
+function beforeAfterHTML(img){
+ return '<section class="sxp-sec" data-sxp="beforeafter"><div class="wrap"><div class="sxp-rv">'
+ +head("Before / After","Badlaav apni aankhon se dekhiye","Handle ko left-right ghumaiye aur dekhiye ek hi kamra design ke baad kitna badal sakta hai.","Demo slider — asal before/after photos final site par aayengi")
+ +'</div><div class="sxp-ba sxp-rv" id="sxp-ba" role="slider" aria-label="Before after tulna slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">'
+ +'<img class="before" src="'+img+'" alt="Before — demo tasveer">'
+ +'<div class="afterwrap"><img src="'+img+'" alt="After — demo tasveer"></div>'
+ +'<span class="lbl b">Before · Demo</span><span class="lbl a">After · Demo</span>'
+ +'<div class="line"></div><div class="grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-5 6 5 6M15 6l5 6-5 6"/></svg></div>'
+ +'</div><p class="sxp-note sxp-rv">Ye ek demo tulna hai (ek hi concept tasveer par). Final website par studio ke asal project ki before aur after photos isi slider me dikhengi.</p></div></section>';
+}
+function bindBA(root){
+ var ba=root.querySelector("#sxp-ba");if(!ba)return;
+ var wrap=ba.querySelector(".afterwrap"),line=ba.querySelector(".line"),grip=ba.querySelector(".grip");
+ function set(pc){pc=Math.min(96,Math.max(4,pc));wrap.style.clipPath="inset(0 0 0 "+pc+"%)";line.style.left=pc+"%";grip.style.left=pc+"%";ba.setAttribute("aria-valuenow",Math.round(pc))}
+ function fromPointer(e){var r=ba.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}
+ ba.addEventListener("pointerdown",function(e){ba.setPointerCapture(e.pointerId);fromPointer(e);
+   var move=function(ev){fromPointer(ev)};
+   ba.addEventListener("pointermove",move);
+   ba.addEventListener("pointerup",function(){ba.removeEventListener("pointermove",move)},{once:true});
+ });
+ ba.addEventListener("keydown",function(e){
+   var v=+ba.getAttribute("aria-valuenow")||50;
+   if(e.key==="ArrowRight"){set(v+4);e.preventDefault()}
+   if(e.key==="ArrowLeft"){set(v-4);e.preventDefault()}
+ });
+}
+function reviewsHTML(){
+ return '<section class="sxp-sec alt" data-sxp="reviews"><div class="wrap"><div class="sxp-rv">'
+ +head("Google Reviews","Client kya kehte hain","Ghar banwana bharose ka kaam hai — isliye reviews seedha Google se, bina chhupaye.","Sample reviews — asal reviews yahan aayenge")
+ +'</div><div class="sxp-grid c3">'+REVIEWS.map(function(r,i){
+   return '<article class="sxp-rev sxp-rv" style="transition-delay:'+(i*90)+'ms"><div class="sxp-rev-head"><div class="sxp-ava">D</div><div><b>Demo Review</b><span>'+r.when+'</span></div>'+gSvg()+'</div>'
+   +'<div class="sxp-stars" aria-label="Sample 5 star rating">'+star()+star()+star()+star()+star()+'</div><p>'+r.t+'</p></article>';
+ }).join("")+'</div><p class="sxp-note sxp-rv">Upar ke reviews sirf layout dikhane ke liye sample hain — ye asal client ke shabd nahi hain. Final site par '+esc(CFG.name)+' ke asal Google reviews yahan judenge.</p></div></section>';
+}
+function mapHTML(){
+ var q=encodeURIComponent(CFG.mapQuery);
+ return '<section class="sxp-sec" data-sxp="map"><div class="wrap"><div class="sxp-rv">'
+ +head("Studio Tak Pahunchiye","Map par studio dekhiye","Pehle map par jagah dekh lijiye, phir aaram se aaiye — chai hamari taraf se. Direction ke liye button dabaiye.","Area ka map hai — exact address studio confirm karega")
+ +'</div><div class="sxp-map sxp-rv"><iframe title="'+esc(CFG.name)+' — '+esc(CFG.mapLabel)+' map" src="https://maps.google.com/maps?q='+q+'&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>'
+ +'<div class="sxp-map-bar"><div><b>'+esc(CFG.name)+'</b><span>'+esc(CFG.mapLabel)+'</span></div>'
+ +'<a class="sxp-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+q+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Google Maps par direction</a></div></div></div></section>';
+}
+function formHTML(){
+ return '<section class="sxp-sec alt" data-sxp="qualify"><div class="wrap"><div class="sxp-rv">'
+ +head("Budget Enquiry","Pehle budget saaf, phir baat aage","Chaar chhoti jaankari dijiye — studio seedha aapke budget aur samay ke hisaab se salah dega, faltu site visit nahi hoga. Submit karte hi WhatsApp par taiyaar message khul jayega.")
+ +'</div><div class="sxp-panel sxp-rv"><form id="sxp-qform" novalidate><div class="sxp-formgrid">'
+ +dropHTML("sxp-qtype","Property type",[
+   {value:"2 BHK flat",label:"2 BHK flat"},{value:"3 BHK flat",label:"3 BHK flat"},{value:"4 BHK / bada flat",label:"4 BHK / bada flat"},
+   {value:"1 BHK flat",label:"1 BHK flat"},{value:"Villa / independent house",label:"Villa / independent house"},
+   {value:"Office / commercial",label:"Office / commercial"},{value:"Renovation (purana ghar naya)",label:"Renovation (purana ghar naya)"}],1)
+ +'<div class="sxp-field"><label for="sxp-qarea">Area (sq.ft)</label><input class="sxp-input" id="sxp-qarea" type="number" inputmode="numeric" min="100" placeholder="Jaise 1450"><p class="sxp-err" id="sxp-qarea-err">Area likhiye — kam se kam 100 sq.ft.</p></div>'
+ +dropHTML("sxp-qbudget","Budget band",[
+   {value:"₹5 lakh se kam",label:"₹5 lakh se kam"},{value:"₹5–10 lakh",label:"₹5–10 lakh"},{value:"₹10–20 lakh",label:"₹10–20 lakh"},
+   {value:"₹20–40 lakh",label:"₹20–40 lakh"},{value:"₹40 lakh se zyada",label:"₹40 lakh se zyada"},{value:"Abhi pakka nahi — salah chahiye",label:"Abhi pakka nahi — salah chahiye"}],2)
+ +dropHTML("sxp-qtimeline","Kab shuru karna hai?",[
+   {value:"Turant (1 mahine ke andar)",label:"Turant (1 mahine ke andar)"},{value:"1–3 mahine me",label:"1–3 mahine me"},
+   {value:"3–6 mahine me",label:"3–6 mahine me"},{value:"6 mahine ke baad",label:"6 mahine ke baad"}],1)
+ +'<div class="sxp-field"><label for="sxp-qname">Aapka naam <span class="hint">(chahein to)</span></label><input class="sxp-input" id="sxp-qname" type="text" autocomplete="name" placeholder="Naam"></div>'
+ +'<div class="sxp-field"><label for="sxp-qcity">Sheher / area <span class="hint">(chahein to)</span></label><input class="sxp-input" id="sxp-qcity" type="text" placeholder="Jaise '+esc(CFG.cityHint)+'"></div>'
+ +'</div><button type="submit" class="sxp-btn" style="width:100%;box-sizing:border-box;padding:17px 28px;font-size:16.5px">'+waSvg()+'WhatsApp par enquiry bhejein</button>'
+ +'<p class="sxp-note" style="margin-top:16px">Button dabate hi WhatsApp khulega aur upar ki jaankari message me taiyaar milegi — aapko sirf send dabana hai. Number: '+esc(CFG.phoneLabel)+'</p>'
+ +'</form></div></div></section>';
+}
+function bindForm(root){
+ var form=root.querySelector("#sxp-qform");if(!form)return;
+ var state={type:"3 BHK flat",budget:"₹10–20 lakh",timeline:"1–3 mahine me"};
+ bindDrop(root,"sxp-qtype",function(v){state.type=v});
+ bindDrop(root,"sxp-qbudget",function(v){state.budget=v});
+ bindDrop(root,"sxp-qtimeline",function(v){state.timeline=v});
+ var area=root.querySelector("#sxp-qarea"),err=root.querySelector("#sxp-qarea-err");
+ area.addEventListener("input",function(){area.classList.remove("bad");err.classList.remove("on")});
+ form.addEventListener("submit",function(e){
+   e.preventDefault();
+   var v=+area.value;
+   if(!v||v<100){area.classList.add("bad");err.classList.add("on");area.focus();return}
+   var name=root.querySelector("#sxp-qname").value.trim(),city=root.querySelector("#sxp-qcity").value.trim();
+   var lines=["Namaste "+CFG.name+", mujhe interior ke liye enquiry karni hai.","",
+     "Property type: "+state.type,
+     "Area: "+v.toLocaleString("en-IN")+" sq.ft",
+     "Budget band: "+state.budget,
+     "Timeline: "+state.timeline];
+   if(name)lines.push("Naam: "+name);
+   if(city)lines.push("Sheher / area: "+city);
+   lines.push("","Kripya mere budget ke hisaab se salah aur agla kadam bata dijiye.");
+   window.open(waLink(lines.join("\n")),"_blank");
+ });
+}
+function caseHTML(slug){
+ var h=0;for(var i=0;i<slug.length;i++)h=(h*31+slug.charCodeAt(i))%997;
+ var areas=["900–1,200 sq.ft","1,200–1,600 sq.ft","1,600–2,200 sq.ft","2,200–3,000 sq.ft"];
+ var times=["6–8 hafte","8–10 hafte","10–12 hafte","12–16 hafte"];
+ var budgets=["₹8–12 lakh","₹12–18 lakh","₹18–28 lakh","₹28–45 lakh"];
+ var scopes=["Full home — kitchen, wardrobes, ceiling, lighting","Living + bedrooms + kitchen refresh","Full home + bespoke furniture","Kitchen, wardrobes aur poora paint-lighting"];
+ var k=h%4;
+ return '<section class="sxp-sec" data-sxp="case" style="padding-top:clamp(40px,6vw,64px)"><div class="wrap"><div class="sxp-rv">'
+ +head("Case Study","Is project ki jaankari","Area, scope, samay aur budget band — taaki aap apne ghar se tulna kar sakein.","Demo jaankari — asal project data final site par aayega")
+ +'</div><div class="sxp-case">'
+ +'<div class="sxp-rv"><small>Area (Demo)</small><b>'+areas[k]+'</b><span>Demo range hai, asal area final site par likha jayega.</span></div>'
+ +'<div class="sxp-rv"><small>Scope (Demo)</small><b>'+scopes[k]+'</b><span>Kaam ka dayra demo ke liye dikhaya gaya hai.</span></div>'
+ +'<div class="sxp-rv"><small>Timeline (Demo)</small><b>'+times[k]+'</b><span>Design pakka hone ke baad ka andaaz samay.</span></div>'
+ +'<div class="sxp-rv"><small>Budget Band (Demo)</small><b>'+budgets[k]+'</b><span>Demo band hai — asal kharcha daava nahi hai.</span></div>'
+ +'</div><p class="sxp-note sxp-rv">Apne ghar ka andaaz chahiye? <a href="#/contact" style="color:var(--sxp);font-weight:700">Budget enquiry form</a> bhariye ya <a target="_blank" rel="noopener" href="'+waLink("Namaste "+CFG.name+", maine aapka project dekha. Mere ghar ke liye area, samay aur budget ka andaaz bata dijiye.")+'" style="color:var(--sxp);font-weight:700">WhatsApp par poochiye</a>.</p></div></section>';
+}
+function pickImg(app){
+ var imgs=app.querySelectorAll("img"),best=null,bestScore=-1;
+ imgs.forEach(function(im,i){
+   var r=im.getBoundingClientRect(),score=Math.min(r.width,900);
+   if(i<2)score-=400;
+   if(im.src&&score>bestScore){bestScore=score;best=im}
+ });
+ return best?best.src:"";
+}
+function reveal(root){
+ var els=root.querySelectorAll(".sxp-rv:not(.in)");
+ if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.01,rootMargin:"0px 0px 140px 0px"});
+ els.forEach(function(e){io.observe(e)});
+}
+var busy=false;
+function inject(){
+ if(busy)return;
+ var app=document.getElementById("app");if(!app||!app.children.length)return;
+ var parts=(location.hash||"").replace(/^#\/?/,"").split("/"),route=parts[0]||"home";
+ if(app.querySelector("[data-sxp]"))return;
+ busy=true;
+ try{
+   var holder=document.createElement("div");
+   holder.setAttribute("data-sxp-root","1");
+   holder.style.setProperty("--sxp",CFG.primary);
+   holder.style.setProperty("--sxpdeep",CFG.deep);
+   holder.style.setProperty("--sxa",CFG.accent);
+   holder.style.setProperty("--sxtint",CFG.tint);
+   holder.style.setProperty("--sxring",CFG.ring);
+   holder.style.setProperty("--sxserif",CFG.serif);
+   if(route==="home"){
+     holder.innerHTML=beforeAfterHTML(pickImg(app))+pricingHTML()+estimatorHTML()+reviewsHTML()+mapHTML();
+   }else if(route==="contact"){
+     holder.innerHTML=formHTML();
+   }else if(route==="project"){
+     holder.innerHTML=caseHTML(parts[1]||"project");
+   }else{busy=false;return}
+   var footer=app.querySelector("footer");
+   if(route==="project"){
+     var next=app.querySelector(".next-proj");
+     var nextSec=next?next.closest("section"):null;
+     if(nextSec&&nextSec.querySelector(".pd-hero,#mainPhoto,.gal")){nextSec.parentNode.insertBefore(holder,nextSec.nextSibling)}
+     else if(nextSec&&nextSec.parentNode){nextSec.parentNode.insertBefore(holder,nextSec)}
+     else if(next&&next.parentNode){next.parentNode.insertBefore(holder,next)}
+     else if(footer){app.insertBefore(holder,footer)}
+     else app.appendChild(holder);
+   }else if(route==="contact"){
+     var form=app.querySelector("form");
+     var sec=form?form.closest("section"):null;
+     if(sec&&sec.parentNode)sec.parentNode.insertBefore(holder,sec);
+     else if(footer)app.insertBefore(holder,footer);
+     else app.appendChild(holder);
+   }else{
+     var cta=app.querySelector(".cta-band,.cta");
+     var ctaSec=cta?(cta.tagName==="SECTION"?cta:cta.closest("section")):null;
+     if(ctaSec&&ctaSec.parentNode)ctaSec.parentNode.insertBefore(holder,ctaSec);
+     else if(footer)app.insertBefore(holder,footer);
+     else app.appendChild(holder);
+   }
+   bindEstimator(holder);bindBA(holder);bindForm(holder);reveal(holder);
+ }finally{busy=false}
+}
+function boot(){
+ var app=document.getElementById("app");if(!app)return;
+ new MutationObserver(function(){inject()}).observe(app,{childList:true});
+ window.addEventListener("hashchange",function(){setTimeout(inject,60)});
+ inject();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
+</script>
 </body>
 </html>
