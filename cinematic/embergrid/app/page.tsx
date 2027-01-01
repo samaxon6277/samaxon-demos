@@ -9,6 +9,20 @@ import ProjectArt from "@/components/ProjectArt";
 import Reveal from "@/components/Reveal";
 import StudioSequence from "@/components/StudioSequence";
 
+// Spend less scroll on the soft foreground-pillar pass (source ~0.32-0.47)
+// and end before the extreme material-shelf close-up, which is the blurriest
+// range; captions stay matched to what is on screen.
+function remapFilm(p: number) {
+  const pts: [number, number][] = [[0, 0], [0.3, 0.32], [0.42, 0.47], [0.62, 0.64], [0.82, 0.8], [1, 0.93]];
+  for (let i = 1; i < pts.length; i++) {
+    if (p <= pts[i][0]) {
+      const [x0, y0] = pts[i - 1]; const [x1, y1] = pts[i];
+      return y0 + ((p - x0) / (x1 - x0)) * (y1 - y0);
+    }
+  }
+  return 0.93;
+}
+
 const SCENE_NAMES: [number, string][] = [
   [0.15, "01 · The Studio"],
   [0.37, "02 · Material Library"],
@@ -29,24 +43,18 @@ export default function Home() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [mobile, setMobile] = useState<boolean | null>(null);
   const [framesLoaded, setFramesLoaded] = useState(0);
-  const [timedOut, setTimedOut] = useState(false);
 
   useEffect(() => {
     setMobile(
       window.innerWidth < 820 ||
         (window.matchMedia("(pointer: coarse)").matches && window.innerWidth < 1024)
     );
-    // Never trap the visitor behind the loader on a slow network:
-    // the poster frame is already painted and frames keep streaming in.
-    const t = setTimeout(() => setTimedOut(true), 6000);
-    return () => clearTimeout(t);
   }, []);
 
-  // Loader completes once enough of the opening glide is on the device
-  // (42 of 96 desktop frames, 30 of 72 on mobile); the rest stream in.
-  const frameThreshold = mobile ? 30 : 42;
-  const pct = Math.min(100, Math.floor((framesLoaded / frameThreshold) * 100));
-  const loaded = pct >= 100 || timedOut;
+  // No blocking loader: poster + hero paint immediately, frames stream in
+  // behind a small pill indicator.
+  const frameTotal = mobile ? 72 : 96;
+  const loaded = true;
 
   useEffect(() => {
     if (mobile === null) return;
@@ -66,7 +74,7 @@ export default function Home() {
           end: "bottom bottom",
           scrub: 0.35,
           onUpdate: (self) => {
-            film.target = self.progress;
+            film.target = remapFilm(self.progress);
             if (railFill) railFill.style.transform = `scaleY(${self.progress})`;
             if (railPct) railPct.textContent = `${Math.round(self.progress * 100)}%`;
             const name = SCENE_NAMES.find(([lim]) => self.progress < lim)?.[1] ?? "";
@@ -128,8 +136,8 @@ export default function Home() {
       // Scene 5 — the drafting table: finale
       tl.fromTo(
         ".finale",
-        { autoAlpha: 0, y: 70 },
-        { autoAlpha: 1, y: 0, duration: 0.07, ease: "power3.out" },
+        { autoAlpha: 0, y: 70, xPercent: -50, yPercent: -50 },
+        { autoAlpha: 1, y: 0, xPercent: -50, yPercent: -50, duration: 0.07, ease: "power3.out" },
         0.85
       );
       tl.to({}, { duration: 0.04 }, 0.96); // hold the final frame
@@ -143,26 +151,11 @@ export default function Home() {
 
   return (
     <>
-      {/* Loader */}
-      <div className={`loader${loaded ? " done" : ""}`} aria-hidden={loaded}>
-        <div className="loader-box">
-          <div className="loader-word" aria-label="EmberGrid">
-            {"EMBER".split("").map((c, i) => (
-              <span key={i} style={{ animationDelay: `${i * 70}ms` }}>{c}</span>
-            ))}
-            {"GRID".split("").map((c, i) => (
-              <span key={i} className="hot" style={{ animationDelay: `${(i + 5) * 70}ms` }}>{c}</span>
-            ))}
-          </div>
-          <div className="loader-row">
-            <span>Opening the studio</span>
-            <span className="pct">{pct}%</span>
-          </div>
-          <div className="loader-bar">
-            <i style={{ width: `${pct}%` }} />
-          </div>
+      {mobile !== null && framesLoaded < frameTotal && (
+        <div className="stream-pill" role="status" aria-label="Streaming studio film">
+          <i /> Streaming film {framesLoaded}/{frameTotal}
         </div>
-      </div>
+      )}
 
       {/* The film */}
       <div className="film-wrap" ref={wrapRef}>

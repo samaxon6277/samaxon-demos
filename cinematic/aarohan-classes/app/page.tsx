@@ -11,9 +11,9 @@ import SeqCanvas from '../components/SeqCanvas';
 const LabCanvas = dynamic(() => import('../components/Scene3D').then(m => m.LabCanvas), { ssr: false });
 
 const CHAPTERS = [
-  { at: 0, eyebrow: 'Aarohan Classes — Demo Website', title: <>Har seedhi,<br /><span className="grad">manzil ke kareeb.</span></>, body: 'JEE, NEET, Boards aur Foundation — chhote batches, roz practice aur har student par personal dhyaan. Scroll karo, campus ki seedhiyan chadho.' },
+  { at: 0, eyebrow: 'Aarohan Classes — Demo Website', title: <>Har seedhi,<br /><span className="grad">manzil ke kareeb.</span></>, body: 'JEE, NEET, Boards aur Foundation ke liye teacher-led premium classroom aur personal mentorship — chhote batches, roz practice, har doubt ka jawab. Scroll karo, seedhiyan chadho.' },
   { at: 0.24, eyebrow: 'Step 01 — Foundation', title: <>Neev mazboot,<br />toh imarat unchi.</>, body: 'Class 8–10 me Maths aur Science ke concept itne saaf ki aage ki har class aasan lage. Ratta nahi — samajh.' },
-  { at: 0.48, eyebrow: 'Step 02 — JEE & NEET', title: <>Formula hawa me,<br />focus manzil par.</>, body: 'Physics, Chemistry, Maths, Biology — har chapter ke formula cards, roz DPP aur hafte me do test. Galti pakdo, sudhaaro, aage badho.' },
+  { at: 0.48, eyebrow: 'Step 02 — JEE & NEET', title: <>Mentor saath,<br />focus manzil par.</>, body: 'Physics, Chemistry, Maths, Biology — har chapter ke formula cards, roz DPP aur hafte me do test. Teacher har galti pakadta hai, sudhaarta hai, aage badhata hai.' },
   { at: 0.72, eyebrow: 'Step 03 — Boards', title: <>Answer-writing hi<br />number laati hai.</>, body: 'Class 10 aur 12 ke liye board pattern ki practice, sample papers aur teen daur revision — exam hall me koi ghabrahat nahi.' },
   { at: 0.9, eyebrow: 'Manzil — Aarohan', title: <>Upar se nazara<br />kuch aur hi hai.</>, body: 'Neeche ke number demo sample hain — asal institute apne verified aankde yahan dikhayega. Pehli seedhi muft hai: ek free demo class.' },
 ];
@@ -46,10 +46,8 @@ function Film() {
   return (
     <section className="film" ref={wrapRef} aria-label="Aarohan classroom film">
       <div className="film-sticky">
-        <div className="sun-glow" />
-        <SeqCanvas progress={progressRef} range={[0, 0.92]} label="Classroom film — teacher explaining a lesson, scroll to play" />
-        <div className="seq-shade" aria-hidden />
-        <div className="film-vignette" />
+        <div className="film-layout">
+        <div className="chapter-col">
         {CHAPTERS.map((c, i) => (
           <div key={i} className={`chapter${chapter === i ? ' show' : ''}`} aria-hidden={chapter !== i}>
             <div className="chapter-in">
@@ -63,9 +61,12 @@ function Film() {
                       <Link href="/admission" className="btn btn-primary">Free Demo Class {I.arrow}</Link>
                       <Link href="/courses" className="btn btn-ghost">Courses Dekho</Link>
                     </div>
-                    <div className="hero-badges">
-                      <span>JEE Main + Advanced</span><span>NEET-UG</span><span>Boards 10 &amp; 12</span><span>Foundation 8–10</span>
+                    <div className="hero-stats">
+                      <div><b>1,200+</b><span>Students*</span></div>
+                      <div><b>12 saal</b><span>Tajurba*</span></div>
+                      <div><b>28</b><span>Chalte batches*</span></div>
                     </div>
+                    <p className="demo-note">*Demo sample figures — asal institute apne verified aankde dikhayega.</p>
                   </>
                 )}
                 {i === CHAPTERS.length - 1 && (
@@ -84,6 +85,20 @@ function Film() {
             </div>
           </div>
         ))}
+        </div>
+        <div className="film-mediacol">
+          <div className="film-panel">
+            <SeqCanvas progress={progressRef} range={[0, 0.92]} label="Demo classroom film — teacher-led lesson, scroll to play" />
+            <span className="panel-caption">Teacher-led premium classroom<small>Demo film · scroll karke lesson aage badhao</small></span>
+          </div>
+          <div className="course-strip" aria-label="Courses">
+            <span><b>JEE</b>Main + Advanced</span>
+            <span><b>NEET</b>NEET-UG</span>
+            <span><b>Boards</b>Class 10 &amp; 12</span>
+            <span><b>Foundation</b>Class 8–10</span>
+          </div>
+        </div>
+        </div>
         <div className="film-rail" aria-hidden>
           {CHAPTERS.map((_, i) => <i key={i} className={chapter === i ? 'on' : ''} />)}
         </div>

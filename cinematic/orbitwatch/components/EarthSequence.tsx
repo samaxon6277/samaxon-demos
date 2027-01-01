@@ -30,9 +30,13 @@ export default function EarthSequence({ onProgress }: { onProgress?: (loaded: nu
     let destroyed = false;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
-      canvas.width = Math.round(canvas.clientWidth * dpr);
-      canvas.height = Math.round(canvas.clientHeight * dpr);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      // Backing store never exceeds the native 1280x720 (640x360 mobile)
+      // frame, so the panel downscales instead of stretching 720p.
+      const maxW = mobile ? 640 : 1280;
+      const bw = Math.min(Math.round(canvas.clientWidth * dpr), maxW);
+      canvas.width = bw;
+      canvas.height = Math.round(bw * (canvas.clientHeight / canvas.clientWidth));
       lastDrawn = -1;
     };
     resize();
@@ -57,10 +61,10 @@ export default function EarthSequence({ onProgress }: { onProgress?: (loaded: nu
       // Sci-fi HUD tint: deepens with progress, keeps text readable.
       const p = film.progress;
       const grad = ctx.createLinearGradient(0, 0, 0, ch);
-      grad.addColorStop(0, "rgba(0,0,0,0.42)");
+      grad.addColorStop(0, "rgba(0,0,0,0.10)");
       grad.addColorStop(0.35, "rgba(0,0,0,0)");
       grad.addColorStop(0.72, "rgba(0,0,0,0)");
-      grad.addColorStop(1, `rgba(0,0,0,${0.45 + p * 0.25})`);
+      grad.addColorStop(1, `rgba(0,0,0,${0.10 + p * 0.06})`);
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, cw, ch);
       if (!film.firstFrame) film.firstFrame = true;

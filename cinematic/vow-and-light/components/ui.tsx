@@ -44,7 +44,6 @@ export function Chrome({ children }: { children: React.ReactNode }) {
   }, []);
   return (
     <>
-      <div className="loader" aria-hidden><div className="loader-in"><span className="loader-ring" /><p>VOW <i>&amp;</i> LIGHT</p><small>Wedding Photography Studio</small><div className="loader-line"><b /></div></div></div>
       <header className={`topbar ${scrolled ? "solid" : ""}${hidden && !menu ? " topbar-hidden" : ""}`}>
         <Link href="/" className="brand" aria-label="Vow and Light home">
           <svg viewBox="0 0 48 48" aria-hidden><circle cx="19" cy="27" r="12" fill="none" stroke="#c9a24b" strokeWidth="3" /><circle cx="31" cy="27" r="12" fill="none" stroke="#6e1423" strokeWidth="3" /><path d="M24 4l5 8-5 6-5-6z" fill="#e8c877" /></svg>
@@ -94,7 +93,7 @@ export function Chrome({ children }: { children: React.ReactNode }) {
           <div><h4>Studio</h4>{NAV.slice(5).map(([, l, h]) => <Link key={h} href={h}>{l}</Link>)}</div>
           <div>
             <h4>Begin</h4>
-            <p className="muted">Apni date pehle check karein — popular muhurat dates jaldi book hoti hain.</p>
+            <p className="muted">Apni date pehle check karein — popular wedding dates jaldi book hoti hain.</p>
             <Link href="/contact" className="btn btn-gold btn-sm">Date Enquiry</Link>
           </div>
         </div>
@@ -113,25 +112,25 @@ export function Chrome({ children }: { children: React.ReactNode }) {
 /* ---------- AI wedding photo frames ---------- */
 export type Work = { id: number; title: string; cat: string; city: string; hue: number; note: string };
 export const WORKS: Work[] = [
-  { id: 1, title: "Golden Hour Vows", cat: "Wedding", city: "Udaipur", hue: 24, note: "Mandap ke neeche shaam ki aakhri roshni — bina pose, sirf pal." },
+  { id: 1, title: "Golden Hour Vows", cat: "Wedding", city: "Udaipur", hue: 24, note: "Jheel kinare mandap ke neeche shaam ki aakhri roshni — bina pose, sirf pal." },
   { id: 2, title: "Haldi ki Subah", cat: "Haldi", city: "Jaipur", hue: 46, note: "Genda phool, hasi aur peeli roshni ka tyohar." },
-  { id: 3, title: "Do Anguthiyan", cat: "Wedding", city: "Delhi", hue: 350, note: "Ring ceremony ka woh pal jab waqt ruk gaya." },
-  { id: 4, title: "Palace Pre-Wedding", cat: "Pre-Wedding", city: "Lucknow", hue: 18, note: "Purani haveli ki seedhiyon par ek shaam." },
-  { id: 5, title: "Reception Lights", cat: "Reception", city: "Mumbai", hue: 330, note: "Chandeliers ke neeche pehla dance." },
+  { id: 3, title: "Reception ka Pehla Dance", cat: "Reception", city: "Mumbai", hue: 350, note: "Chandeliers ke neeche pehla dance, sabki nazrein aap par." },
+  { id: 4, title: "Lakeside Mandap", cat: "Wedding", city: "Udaipur", hue: 18, note: "Phoolon se saja mandap aur peeche jheel ka kinara." },
+  { id: 5, title: "Chandelier Reception", cat: "Reception", city: "Mumbai", hue: 330, note: "Sunehri roshni me ghira reception hall." },
   { id: 6, title: "Bride Portrait", cat: "Portrait", city: "Indore", hue: 8, note: "Laal joda, sunehri kinari, aur khamosh muskurahat." },
-  { id: 7, title: "Baraat Beats", cat: "Wedding", city: "Agra", hue: 36, note: "Dhol ki thaap par naachte dost aur roshni." },
-  { id: 8, title: "Mehndi Hands", cat: "Haldi", city: "Bhopal", hue: 90, note: "Mehndi ke rang me chhupa naam." },
-  { id: 9, title: "Lake Side Promise", cat: "Pre-Wedding", city: "Udaipur", hue: 200, note: "Jheel kinare suraj doobne se pehle ka waada." },
-  { id: 10, title: "Vidaai Tears", cat: "Wedding", city: "Kanpur", hue: 280, note: "Sabse mushkil, sabse sachcha pal — izzat ke saath." },
-  { id: 11, title: "Groom Portrait", cat: "Portrait", city: "Delhi", hue: 210, note: "Sherwani, safa aur intezaar ki shaan." },
-  { id: 12, title: "Sangeet Night", cat: "Reception", city: "Jaipur", hue: 300, note: "Stage lights aur parivaar ka jashn." },
+  { id: 7, title: "Haldi ki Hasi", cat: "Haldi", city: "Jaipur", hue: 36, note: "Chehre par haldi, aankhon me hasi — sabse sachcha pal." },
+  { id: 8, title: "Mandap ke Phool", cat: "Wedding", city: "Udaipur", hue: 90, note: "Gulab aur gende se saja mandap, golden hour me." },
+  { id: 9, title: "Reception Lights", cat: "Reception", city: "Mumbai", hue: 200, note: "Hazaaron chhoti roshniyon ke beech ek waada." },
+  { id: 10, title: "Dulhan ka Joda", cat: "Portrait", city: "Indore", hue: 280, note: "Haath ki kadhai, purani haveli ki roshni." },
+  { id: 11, title: "Haldi ke Rang", cat: "Haldi", city: "Jaipur", hue: 210, note: "Peela joda, gende ke phool aur parivaar ka shor." },
+  { id: 12, title: "Shaam ki Roshni", cat: "Wedding", city: "Udaipur", hue: 300, note: "Suraj doobne se pehle mandap me ek khamosh pal." },
 ];
-export const CATS = ["All", "Wedding", "Pre-Wedding", "Haldi", "Reception", "Portrait"];
+export const CATS = ["All", "Wedding", "Haldi", "Reception", "Portrait"];
 
 /* AI-generated wedding photographs (demo portfolio) — no code-drawn portraits */
 const WORK_IMG: Record<string, string> = {
   Wedding: "/wedding-hero.webp", Haldi: "/wedding-haldi.webp",
-  "Pre-Wedding": "/wedding-reception.webp", Reception: "/wedding-reception.webp",
+  Reception: "/wedding-reception.webp",
   Portrait: "/wedding-bride.webp", Story: "/wedding-hero.webp",
 };
 const WORK_POS = ["50% 30%", "50% 18%", "38% 42%", "62% 30%", "50% 55%", "50% 22%"];

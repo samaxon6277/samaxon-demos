@@ -11,15 +11,16 @@ export default function SeqCanvas({ progress, range = [0, 1], label, className =
   useEffect(() => {
     const canvas = canvasRef.current; if (!canvas) return;
     const ctx = canvas.getContext('2d'); if (!ctx) return;
-    const mobile = window.matchMedia('(max-width:760px)').matches
-      || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    const dir = mobile ? '/frames/film-m' : '/frames/film-d';
-    const count = mobile ? 40 : 64;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    // Framed 16/9 panel at every size: always the 960x540 desktop frames
+    // (portrait mobile frames would be cropped/upscaled inside the panel).
+    const dir = '/frames/film-d';
+    const count = 64;
     const imgs: (HTMLImageElement | null)[] = Array(count).fill(null);
     const loaded: boolean[] = Array(count).fill(false);
     let cur = 0, drawn = -1, raf = 0, alive = true;
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75);
+      const dpr = Math.min(window.devicePixelRatio || 1, canvas.clientWidth < 560 ? 1.75 : 1.25);
       canvas.width = Math.round(canvas.clientWidth * dpr);
       canvas.height = Math.round(canvas.clientHeight * dpr);
       drawn = -1;

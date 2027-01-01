@@ -2,26 +2,26 @@
 import { useEffect, useRef } from 'react';
 
 /* Scroll-controlled Flow film image sequence (FFmpeg WebP frames).
-   Desktop 64 frames 960x540, mobile 40 portrait frames 480x853 (halki).
-   Lerp toward scroll target = smooth forward AND reverse, zero jhatka.
-   `range` maps a slice of the film progress to the full sequence. */
+   Source frames are 960x540 (16:9) on every device: the panel is 16:9 and
+   capped near native width, so nothing is stretched full-screen and the
+   subject is never cover-cropped (the old portrait mobile frames were
+   cover-cropped into landscape, cutting the subject). Contain-fit inside
+   the panel, DPR capped, lerp toward scroll target = smooth both ways. */
 export default function SeqCanvas({ progress, range = [0, 1], label, className = '' }:
   { progress: React.RefObject<number>; range?: [number, number]; label: string; className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = canvasRef.current; if (!canvas) return;
     const ctx = canvas.getContext('2d'); if (!ctx) return;
-    const mobile = window.matchMedia('(max-width:760px)').matches
-      || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    const dir = mobile ? '/frames/film-m' : '/frames/film-d';
-    const count = mobile ? 40 : 64;
+    const dir = '/frames/film-d';
+    const count = 64;
     const imgs: (HTMLImageElement | null)[] = Array(count).fill(null);
     const loaded: boolean[] = Array(count).fill(false);
     let cur = 0, drawn = -1, raf = 0, alive = true;
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75);
-      canvas.width = Math.round(canvas.clientWidth * dpr);
-      canvas.height = Math.round(canvas.clientHeight * dpr);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.min(1440, Math.round(canvas.clientWidth * dpr));
+      canvas.height = Math.round(canvas.width * (canvas.clientHeight / Math.max(1, canvas.clientWidth)));
       drawn = -1;
     };
     const nearest = (want: number) => {
@@ -35,7 +35,10 @@ export default function SeqCanvas({ progress, range = [0, 1], label, className =
     const draw = (idx: number) => {
       const img = imgs[idx]; if (!img) return;
       const cw = canvas.width, ch = canvas.height;
-      const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      const s = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);
       const w = img.naturalWidth * s, h = img.naturalHeight * s;
       ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
       drawn = idx;
@@ -70,5 +73,8 @@ export default function SeqCanvas({ progress, range = [0, 1], label, className =
     return () => { alive = false; cancelAnimationFrame(raf); window.removeEventListener('resize', resize); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [progress]);
-  return <canvas ref={canvasRef} className={`seq-canvas ${className}`} role="img" aria-label={label} />;
+  return (<>
+    <img className="seq-poster" src="/frames/film-d/frame-001.webp" alt="" aria-hidden="true" />
+    <canvas ref={canvasRef} className={`seq-canvas ${className}`} role="img" aria-label={label} />
+  </>);
 }

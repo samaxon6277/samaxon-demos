@@ -55,11 +55,14 @@ export default function StudioSequence({
     }
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.6 : 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+      // Backing store capped at native frame width (1280 desktop / 486
+      // mobile portrait) so the panel never stretches the 720p source.
+      const bw = Math.min(Math.round(w * dpr), mobile ? 486 : 1280);
+      canvas.width = bw;
+      canvas.height = Math.round(bw * (h / w));
       lastDrawn = -1; // force redraw at the new size
     };
     resize();

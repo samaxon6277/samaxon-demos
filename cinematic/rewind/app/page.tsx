@@ -56,11 +56,16 @@ export default function Home() {
           if (pctRef.current) pctRef.current.textContent = `${String(Math.round(p * 100)).padStart(3, "0")}%`;
           if (barRef.current) barRef.current.style.width = `${p * 100}%`;
           svgRef.current?.querySelectorAll<SVGGeometryElement>(".draw").forEach((el, i, all) => {
-            const local = Math.min(1, Math.max(0, p * 1.25 - (i / all.length) * 0.25));
+            const local = Math.min(1, Math.max(0, 0.34 + p * 0.98 - (i / all.length) * 0.58));
             el.style.strokeDashoffset = String(100 - local * 100);
           });
           svgRef.current?.querySelectorAll<SVGElement>(".fadeIn").forEach(el => { el.style.opacity = String(Math.min(1, Math.max(0, (p - 0.55) * 2.4))); });
         }
+      });
+      /* initial blueprint seed: hero right side is never blank at 000% */
+      svgRef.current?.querySelectorAll<SVGGeometryElement>(".draw").forEach((el, i, all) => {
+        const local = Math.min(1, Math.max(0, 0.34 - (i / all.length) * 0.58));
+        el.style.strokeDashoffset = String(100 - local * 100);
       });
       ScrollTrigger.create({
         trigger: ".waveWrap", start: "top top", end: "bottom bottom", scrub: 0.3,
@@ -91,7 +96,7 @@ export default function Home() {
         }
       });
       gsap.utils.toArray<HTMLElement>(".reveal").forEach(el => {
-        gsap.fromTo(el, { y: 56, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 86%" } });
+        gsap.fromTo(el, { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%" } });
       });
     });
     const onResize = () => drawWave(0.02);
@@ -99,7 +104,7 @@ export default function Home() {
     return () => { window.removeEventListener("resize", onResize); ctx.revert(); };
   }, []);
 
-  const drawProps = { className: "draw", pathLength: 100, strokeDasharray: 100, strokeDashoffset: 100, fill: "none", stroke: "#101410", strokeWidth: 2.4 } as const;
+  const drawProps = { className: "draw", pathLength: 100, strokeDasharray: 100, strokeDashoffset: 84, fill: "none", stroke: "#101410", strokeWidth: 2.4 } as const;
 
   return <>
     {/* SCENE 1 — BLUEPRINT */}
@@ -147,7 +152,7 @@ export default function Home() {
           <div className="eyebrow">Scene 02 — The waveform</div>
           <h2>Your scroll<br />is the playhead.</h2>
           <canvas ref={waveRef} className="waveCanvas" aria-label="Audio waveform filling as you scroll" />
-          <div className="waveMeta"><span>00:00</span><span style={{ color: "#ff5a00" }}>● REC — Side A</span><span>45:00</span></div>
+          <div className="waveMeta"><span>00:00</span><span style={{ color: "#ff5a00" }}><i className="recDot" />REC — Side A</span><span>45:00</span></div>
         </div>
       </div>
     </section>
@@ -157,7 +162,7 @@ export default function Home() {
       <div className="sticky">
         <div className="giant" ref={giantRef}><span className="outline">Unleash</span><span>the <span className="beat">Beat</span></span></div>
         {stageBox.near && <Player3D state={stage} />}
-        <div className="dragBadge">DRAG TO ROTATE ⟲</div>
+        <div className="dragBadge">DRAG TO ROTATE</div>
         <div className="stageHud">
           <div className="eyebrow">Scene 03 — Real 3D</div>
           <h3>Glass shell. Green heart.</h3>

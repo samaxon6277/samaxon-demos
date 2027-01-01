@@ -18,6 +18,7 @@ export default function FilmSequence({ progress, active }: { progress: React.Ref
     const canvas = canvasRef.current, wrap = wrapRef.current;
     if (!canvas || !wrap) return;
     const ctx = canvas.getContext('2d');
+    if (ctx) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; }
     if (!ctx) return;
 
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
@@ -119,7 +120,7 @@ export default function FilmSequence({ progress, active }: { progress: React.Ref
       <canvas ref={canvasRef} className="film-seq-canvas" data-testid="film-sequence" />
       {loadedPct < 100 && (
         <div className="film-loading" aria-hidden="true">
-          <span>Loading the hotel film</span>
+          <span>Loading film</span>
           <i><b style={{ width: `${loadedPct}%` }} /></i>
         </div>
       )}

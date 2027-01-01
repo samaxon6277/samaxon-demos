@@ -7,7 +7,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 export default function SmoothScroll(){
   useEffect(()=>{
     gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({ duration:1.25, smoothWheel:true });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const lenis = new Lenis({ duration:1.2, smoothWheel:true });
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (time:number)=> lenis.raf(time*1000);
     gsap.ticker.add(tick);

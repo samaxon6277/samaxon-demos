@@ -64,29 +64,21 @@ export default function Home() {
     <>
       <section className="film" ref={filmRef} aria-label="Cinematic wedding film">
         <div className="film-sticky">
-          <img className="film-photo" src="/wedding-hero.webp" alt="Indian bride and groom under a flower mandap at golden hour — Vow and Light wedding photography" />
-          <SeqCanvas progress={seqRef} range={[0, 0.88]} label="Wedding film — bride and groom holding hands, scroll to play" />
-          <div className="film-shade" aria-hidden />
-          <div className="film-meta">
-            <span className="demo-tag">Demo Studio · Sample Content</span>
-            <div className="scroll-hint">Scroll<i /></div>
-          </div>
-          <div className="film-progress" aria-hidden>{[0, 1, 2, 3].map(i => <b key={i} className={stage === i ? "on" : ""} />)}</div>
-          <div className="film-ui">
+          <div className="film-grid">
             <div className="film-copy">
               <div className={`stage ${stage === 0 ? "on" : ""}`}>
                 <p className="kicker">Vow &amp; Light · Wedding Photography</p>
-                <h1>Shaadi ki roshni,<br /><em>waade ki kahani.</em></h1>
-                <p>Ye hai Vow &amp; Light — Indian wedding photography studio. Mandap, haldi, reception, vidaai: har pal premium photo aur film me. Scroll karein, kahani khulti jayegi.</p>
+                <h1>Where light<br /><em>keeps the vow.</em></h1>
+                <p>Elegant destination wedding photography aur film — safed gown, sunehri roshni, safed phool. Scroll karein, ye film aage badhegi. Neeche gallery me Indian celebrations bhi hain — mandap, haldi, reception.</p>
                 <div className="row">
                   <Link href="/contact" className="btn btn-maroon">Check Your Date</Link>
                   <Link href="/portfolio" className="btn btn-ghost">Portfolio Dekhein</Link>
                 </div>
               </div>
               <div className={`stage ${stage === 1 ? "on" : ""}`}>
-                <p className="kicker">Scene 02 · Arch Ke Andar</p>
+                <p className="kicker">Scene 02 · Golden Hour</p>
                 <h2>Har pal, <em>film jaisa.</em></h2>
-                <p>Haldi ki hasi se vidaai ke aansu tak — hum pose nahi, asal pal pakadte hain. Roshni, rang aur ehsaas, teeno saath.</p>
+                <p>Arched windows se aati shaam ki roshni, haath me haath — hum pose nahi, asal pal pakadte hain. Roshni, rang aur ehsaas, teeno saath.</p>
               </div>
               <div className={`stage ${stage === 2 ? "on" : ""}`}>
                 <p className="kicker">Scene 03 · Demo Numbers</p>
@@ -108,8 +100,18 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            <div className="film-col">
+              <div className="seq-panel">
+                <SeqCanvas progress={seqRef} range={[0, 0.88]} label="Destination wedding film — bride in white gown and groom in tuxedo holding hands in golden light, scroll to play" />
+                <span className="seq-tag">Scroll — film chalegi</span>
+              </div>
+              <div className="film-caption">
+                <span>Destination wedding film · Scene 0{stage + 1} / 04</span>
+                <span className="demo-tag">Demo Studio · Sample Content</span>
+              </div>
+            </div>
           </div>
-          <span className="drag-note">Scroll — film chalegi</span>
+          <div className="film-progress" aria-hidden>{[0, 1, 2, 3].map(i => <b key={i} className={stage === i ? "on" : ""} />)}</div>
         </div>
       </section>
 
@@ -119,7 +121,7 @@ export default function Home() {
             <div className="sec-head">
               <p className="kicker">Gallery Film</p>
               <h2>Frames jo <em>udte hain,</em> pal jo rukte hain</h2>
-              <p className="lead">Drag karke gallery ghumayein. Har frame ek asal shaadi ka pal — mandap se reception tak. Demo photos AI-generated hain.</p>
+              <p className="lead">Drag karke gallery ghumayein. Ye frames Indian celebrations ke hain — lakeside mandap, haldi ki subah, dulhan ka joda aur reception ka pehla dance. Demo photos AI-generated hain.</p>
             </div>
           </Reveal>
         </div>
@@ -172,7 +174,7 @@ export default function Home() {
           <Reveal>
             <p className="kicker" style={{ display: "inline-block" }}>Date Enquiry</p>
             <h2 className="serif" style={{ fontSize: "clamp(36px,5.6vw,64px)", color: "var(--maroon2)" }}>Aapki date <em style={{ color: "var(--maroon)" }}>khaali hai?</em></h2>
-            <p className="lead" style={{ margin: "18px auto 30px" }}>Muhurat ki dates pehle book hoti hain. Calendar me apni date chunein aur enquiry bhejein — demo form, koi asal booking nahi.</p>
+            <p className="lead" style={{ margin: "18px auto 30px" }}>Popular dates pehle book hoti hain. Calendar me apni date chunein aur enquiry bhejein — demo form, koi asal booking nahi.</p>
             <Link href="/contact" className="btn btn-maroon">Calendar Kholein</Link>
           </Reveal>
         </div>

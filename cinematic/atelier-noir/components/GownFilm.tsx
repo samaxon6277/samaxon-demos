@@ -17,6 +17,7 @@ export default function GownFilm({progress}:{progress:React.RefObject<number>}){
  useEffect(()=>{
   const canvas=canvasRef.current; if(!canvas) return;
   const ctx=canvas.getContext('2d'); if(!ctx) return;
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
   const mobile=window.matchMedia('(max-width:760px)').matches
     || (navigator as any).connection?.saveData===true;
   const {dir,count}=mobile?SETS.mobile:SETS.desktop;
@@ -43,7 +44,8 @@ export default function GownFilm({progress}:{progress:React.RefObject<number>}){
   const draw=(idx:number)=>{
    const img=imgs[idx]; if(!img) return;
    const cw=canvas.width, ch=canvas.height;
-   const s=Math.max(cw/img.naturalWidth, ch/img.naturalHeight);
+   const s=Math.min(cw/img.naturalWidth, ch/img.naturalHeight); /* contain: whole gown, no crop */
+   ctx.fillStyle='#0a0510'; ctx.fillRect(0,0,cw,ch);
    const w=img.naturalWidth*s, h=img.naturalHeight*s;
    ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);
    drawn=idx;

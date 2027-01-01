@@ -42,14 +42,6 @@ const CHAPTERS = [
   },
 ];
 
-const CHECKS = [
-  "Orbit analysis engine",
-  "Realistic Earth frames",
-  "Satellite tracking overlay",
-  "Debris census sync",
-  "Typography loaded",
-];
-
 function SatelliteSvg({ variant }: { variant: number }) {
   const tilt = [-14, 10, -6, 18, -20, 8][variant % 6];
   return (
@@ -72,42 +64,12 @@ function SatelliteSvg({ variant }: { variant: number }) {
 
 export default function Home() {
   const [framesLoaded, setFramesLoaded] = useState(0);
-  const [checks, setChecks] = useState<boolean[]>([false, false, false, false, false]);
-  const [loaded, setLoaded] = useState(false);
   const [chapter, setChapter] = useState(-2); // -2 dream, -1 none, 0..5 chapters, 99 finale
   const filmRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLDivElement>(null);
   const yearRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLElement>(null);
   const chapterRef = useRef(-2);
-
-  // Real loading milestones: first Earth frame, frame stream, first paint, fonts.
-  // Remaining frames keep streaming in behind the film (nearest-frame fallback).
-  useEffect(() => {
-    let alive = true;
-    const mark = (i: number) => alive && setChecks((c) => { const n = [...c]; n[i] = true; return n; });
-    mark(0);
-    document.fonts.ready.then(() => mark(4));
-    const iv = setInterval(() => {
-      if (film.textureReady) mark(1);
-      if (film.firstFrame) mark(2);
-      if (film.framesLoaded >= Math.floor(FRAME_COUNT * 0.55)) { mark(3); clearInterval(iv); }
-    }, 90);
-    return () => { alive = false; clearInterval(iv); };
-  }, []);
-
-  const doneCount = checks.filter(Boolean).length;
-  useEffect(() => {
-    if (doneCount === CHECKS.length) {
-      const t = setTimeout(() => setLoaded(true), 420);
-      return () => clearTimeout(t);
-    }
-  }, [doneCount]);
-
-  useEffect(() => {
-    document.body.style.overflow = loaded ? "" : "hidden";
-    return () => { document.body.style.overflow = ""; };
-  }, [loaded]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -141,33 +103,13 @@ export default function Home() {
     return () => { st.kill(); gsap.ticker.remove(tick); lenis.destroy(); film.progress = 0; };
   }, []);
 
-  const pct = Math.round((doneCount / CHECKS.length) * 100);
-
   return (
     <>
-      <div className={`loader${loaded ? " done" : ""}`} role="status" aria-label="Loading OrbitWatch">
-        <div className="loader-box">
-          <div className="loader-head">
-            <span className="t">ORBITWATCH</span>
-            <span className="pct">{pct}%</span>
-          </div>
-          {CHECKS.map((label, i) => (
-            <div key={label} className={`check${checks[i] ? " on" : ""}`}>
-              <span className="box">
-                {checks[i] && (
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path d="M2 6.5 4.8 9 10 3" stroke="#ff2a1e" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
-                )}
-              </span>
-              {label}
-              <span className="st">{checks[i] ? "OK" : "···"}</span>
-            </div>
-          ))}
-          <div className="loader-bar"><i style={{ width: `${pct}%` }} /></div>
-          <p className="loader-frames">Earth frames {framesLoaded}/{FRAME_COUNT} · realistic orbit sequence</p>
+      {framesLoaded < FRAME_COUNT && (
+        <div className="stream-pill" role="status" aria-label="Streaming Earth frames">
+          <i /> Streaming film {framesLoaded}/{FRAME_COUNT}
         </div>
-      </div>
+      )}
 
       <section className="film" ref={filmRef} aria-label="Space debris scroll story, 1957 to 2049">
         <div className="film-sticky">
@@ -189,7 +131,7 @@ export default function Home() {
 
             <div className={`dream${chapter === -2 ? " show" : ""}`}>
               <div>
-                <h1>[SPACE IS THE DREAM<br />OF <span>HUMANITY</span>]</h1>
+                <h1>[SPACE IS THE DREAM OF <span>HUMANITY</span>]</h1>
                 <p className="scroll-hint">Scroll — 1957 to 2049</p>
               </div>
             </div>

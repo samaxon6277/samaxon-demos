@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef} from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
@@ -15,12 +15,6 @@ const NOTES=[
 export default function Home(){
  const film=useRef(0);
  const wrap=useRef<HTMLDivElement>(null);
- const [load,setLoad]=useState(0);
- const [done,setDone]=useState(false);
- useEffect(()=>{
-  let v=0;const iv=setInterval(()=>{v+=Math.random()*16+8;if(v>=100){v=100;clearInterval(iv);setTimeout(()=>setDone(true),350);}setLoad(Math.floor(v));},130);
-  return()=>clearInterval(iv);
- },[]);
  useEffect(()=>{
   gsap.registerPlugin(ScrollTrigger);
   const ctx=gsap.context(()=>{
@@ -33,27 +27,22 @@ export default function Home(){
      .to('.ov-orbit',{opacity:0,y:-50,duration:0.12,ease:'power2.in'},0.5)
      .fromTo('.ov-notes',{opacity:0,x:70},{opacity:1,x:0,duration:0.16,ease:'power2.out'},0.64)
      .fromTo('.note-card',{opacity:0,x:60},{opacity:1,x:0,duration:0.1,stagger:0.035,ease:'power2.out'},0.66)
-     .to('.scroll-hint',{opacity:0,duration:0.08},0.06);
-   const nums=[{el:'#c1',to:8},{el:'#c2',to:10},{el:'#c3',to:48}];
+     .to('.scroll-hint',{opacity:0,duration:0.08},0.06)
+     .to({},{duration:0.16},0.84);
+   const nums=[{el:'#c2',to:10},{el:'#c3',to:48}];
    nums.forEach(({el,to})=>{
     const o={v:0};
     gsap.to(o,{v:to,ease:'none',scrollTrigger:{trigger:wrap.current,start:'22% top',end:'52% top',scrub:0.6},
       onUpdate:()=>{const n=document.querySelector(el);if(n)n.textContent=String(Math.round(o.v));}});
    });
-   gsap.utils.toArray<HTMLElement>('.reveal').forEach(el=>{
-    gsap.fromTo(el,{opacity:0,y:44},{opacity:1,y:0,duration:0.9,ease:'power3.out',
+   gsap.utils.toArray<HTMLElement>('.reveal').forEach((el,i)=>{
+    gsap.fromTo(el,{opacity:0,y:40},{opacity:1,y:0,duration:1.1,ease:'expo.out',delay:(i%3)*0.07,
       scrollTrigger:{trigger:el,start:'top 86%'}});
    });
   },wrap);
   return()=>ctx.revert();
  },[]);
  return <>
-  <div className={'loader'+(done?' done':'')} aria-hidden={done}>
-   <div className="letters">{'ATELIER NOIR'.split('').map((c,i)=>
-     <span key={i} style={{animationDelay:(i*0.07)+'s'}}>{c===' '?'\u00A0':c}</span>)}</div>
-   <div className="loader-bar"><i style={{width:load+'%'}}/></div>
-   <small>RAISING THE CURTAIN · {load}%</small>
-  </div>
   <div className="film-wrap" ref={wrap}>
    <div className="film-sticky">
     <div className="film-bigtext" aria-hidden="true"><span>ATELIER</span><span className="fill">NOIR</span></div>
@@ -63,11 +52,11 @@ export default function Home(){
       <img className="gown-poster" src="/frames/gown-d/frame-001.webp" alt="" fetchPriority="high"/>
      </picture>
      <GownFilm progress={film}/>
-     <div className="film-scrim" aria-hidden="true"/>
     </div>
+    <div className="film-captions">
     <div className="film-overlay ov-hero">
      <p className="eyebrow">Couture Film · Scroll the Orbit</p>
-     <h1>Real cloth. Real light.<br/>One slow orbit.</h1>
+     <h1>Real cloth. Real light. One slow orbit.</h1>
      <p>Scroll — the camera circles a designer evening gown, gold embroidery catching the light fold by fold. Scroll back and it rewinds just as smoothly. Then design your own below.</p>
      <div className="ov-actions">
        <a className="btn-primary" href="#studio">Enter the 3D Studio</a>
@@ -76,10 +65,10 @@ export default function Home(){
     </div>
     <div className="film-overlay ov-orbit">
      <p className="eyebrow">The Light Journey</p>
-     <h2>One garment.<br/>Every angle, honest.</h2>
+     <h2>One garment. Every angle, honest.</h2>
      <p>Hand-finished folds, sheen that answers the light — every angle of the cloth checked honestly before cutting begins.</p>
      <div className="counters">
-       <div><strong><span id="c1">0</span>s</strong><span>Orbit film</span></div>
+       <div><strong>8s</strong><span>Orbit film</span></div>
        <div><strong><span id="c2">0</span></strong><span>Colours live</span></div>
        <div><strong><span id="c3">0</span>h</strong><span>First fitting*</span></div>
      </div>
@@ -91,6 +80,7 @@ export default function Home(){
        <div className="note-swatch" style={{background:n.grad}}/>
        <div><strong>{n.name}</strong><span>{n.note}</span></div></div>)}
      <Link className="btn-ghost" href="/fabrics" style={{marginTop:'.6rem',pointerEvents:'auto'}}>Explore all fabrics</Link>
+    </div>
     </div>
     <div className="scroll-hint">SCROLL<i/></div>
     <div className="film-progress"><i/></div>

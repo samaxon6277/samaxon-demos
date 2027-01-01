@@ -30,19 +30,16 @@ export function Loader() {
   const [pct, setPct] = useState(0);
   const [done, setDone] = useState(false);
   useEffect(() => {
-    let p = 0;
-    const iv = setInterval(() => {
-      p = Math.min(92, p + Math.random() * 16 + 6);
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = () => {
+      const p = Math.min(100, ((performance.now() - t0) / 500) * 100);
       setPct(Math.floor(p));
-    }, 130);
-    const finish = () => {
-      clearInterval(iv);
-      setPct(100);
-      setTimeout(() => setDone(true), 420);
+      if (p >= 100) { setDone(true); return; }
+      raf = requestAnimationFrame(tick);
     };
-    if (document.readyState === 'complete') setTimeout(finish, 650);
-    else { window.addEventListener('load', finish); setTimeout(finish, 2600); }
-    return () => { clearInterval(iv); window.removeEventListener('load', finish); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, []);
   return (
     <div className={`loader${done ? ' done' : ''}`} aria-hidden={done}>

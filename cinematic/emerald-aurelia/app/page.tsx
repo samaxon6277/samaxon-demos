@@ -9,36 +9,6 @@ import { ArtScene, Tilt, Reveal, Icon, icons } from '@/components/ui';
 
 const FilmSequence = dynamic(()=>import('@/components/FilmSequence'), { ssr:false });
 
-function Loader(){
-  const [pct,setPct]=useState(0);
-  const [done,setDone]=useState(false);
-  useEffect(()=>{
-    let v=0;
-    const iv=setInterval(()=>{
-      v += Math.random()*16+7;
-      if(v>=100){ v=100; clearInterval(iv); setTimeout(()=>setDone(true),420); }
-      setPct(Math.floor(v));
-    },130);
-    return ()=>clearInterval(iv);
-  },[]);
-  const name='EMERALD AURELIA';
-  return (
-    <div className={`loader ${done?'done':''}`} aria-hidden={done}>
-      <div className="loader-inner">
-        <svg width="72" height="72" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 4 L42 20 L24 44 L6 20 Z" fill="none" stroke="#c6a15b" strokeWidth="1.6"/>
-          <path d="M6 20 H42 M24 4 L16 20 L24 44 L32 20 Z" fill="none" stroke="#12805f" strokeWidth="1.2"/>
-          <circle cx="24" cy="20" r="3" fill="#c6a15b"/>
-        </svg>
-        <div className="loader-name">{name.split('').map((c,i)=><span key={i} style={{animationDelay:`${i*55}ms`}}>{c===' '?'\u00A0':c}</span>)}</div>
-        <div className="loader-sub">Luxury Hotel Resort</div>
-        <div className="loader-bar"><i style={{width:`${pct}%`}}/></div>
-        <div className="loader-pct">{pct}%</div>
-      </div>
-    </div>
-  );
-}
-
 const fade=(p:number,a:number,b:number,c:number,d:number)=>{
   if(p<a||p>d) return 0;
   if(p<b) return (p-a)/(b-a);
@@ -65,13 +35,13 @@ export default function Home(){
     const apply=(p:number)=>{
       progress.current=p;
       const set=(el:HTMLDivElement|null,o:number,y=0)=>{ if(el){ el.style.opacity=String(o); el.style.transform=`translateY(${y}px)`; el.style.pointerEvents=o>0.6?'auto':'none'; } };
-      set(s1.current, fade(p,-0.01,0.0,0.10,0.17), (1-fade(p,-0.01,0,0.10,0.17))*-34);
-      set(s2.current, fade(p,0.22,0.29,0.42,0.48), (1-fade(p,0.22,0.29,0.42,0.48))*40);
-      set(s3.current, fade(p,0.50,0.57,0.68,0.75), (1-fade(p,0.50,0.57,0.68,0.75))*40);
-      set(s4.current, fade(p,0.76,0.84,1.01,1.02), (1-fade(p,0.76,0.84,1.01,1.02))*40);
+      set(s1.current, fade(p,-0.01,0.0,0.09,0.15), (1-fade(p,-0.01,0,0.09,0.15))*-24);
+      set(s2.current, fade(p,0.17,0.22,0.30,0.35), (1-fade(p,0.17,0.22,0.30,0.35))*28);
+      set(s3.current, fade(p,0.39,0.45,0.62,0.68), (1-fade(p,0.39,0.45,0.62,0.68))*28);
+      set(s4.current, fade(p,0.74,0.82,1.01,1.02), (1-fade(p,0.74,0.82,1.01,1.02))*28);
       if(barRef.current) barRef.current.style.height=`${p*100}%`;
       if(hintRef.current) hintRef.current.style.opacity=p>0.04?'0':'1';
-      const cp=Math.min(1,Math.max(0,(p-0.50)/0.09));
+      const cp=Math.min(1,Math.max(0,(p-0.43)/0.09));
       const e=1-Math.pow(1-cp,3);
       if(cRooms.current) cRooms.current.textContent=String(Math.round(128*e));
       if(cAcres.current) cAcres.current.textContent=String(Math.round(40*e));
@@ -87,16 +57,15 @@ export default function Home(){
 
   return (
     <>
-      <Loader/>
       {/* ===== THE FILM ===== */}
       <section className="film" ref={filmRef} aria-label="Emerald Aurelia cinematic resort film">
         <div className="film-sticky">
           <div className="film-canvas"><FilmSequence progress={progress} active={filmActive}/></div>
-          <div className="film-vignette"/>
+          <div className="film-captions">
 
           <div className="film-scene" ref={s1}>
             <p className="kicker">Luxury Hotel &amp; Resort · Demo</p>
-            <h1>Step inside a<br/>palace of <em>light</em></h1>
+            <h1>Step inside a palace of <em>light</em></h1>
             <p>A five-star luxury hotel walkthrough. Scroll — and walk with the camera from the grand chandelier lobby, down the marble corridor, into a sea-view suite.</p>
             <div className="film-cta">
               <Link href="/reserve" className="btn btn-gold">Reserve Your Stay <Icon d={icons.arrow} size={16}/></Link>
@@ -104,15 +73,15 @@ export default function Home(){
             </div>
           </div>
 
-          <div className="film-scene side" ref={s2}>
+          <div className="film-scene" ref={s2}>
             <p className="kicker">Scene Two · The Grand Lobby</p>
-            <h2>Marble, gold &amp;<br/><em>chandeliers</em></h2>
-            <p>The camera glides across polished marble under cascading chandeliers, past the concierge and palm courts. Scroll back and the walk rewinds, frame for frame.</p>
+            <h2>Marble, gold &amp; <em>chandeliers</em></h2>
+            <p>Through the glass doors and across polished marble, under cascading chandeliers, past the concierge desk. Scroll back and the walk rewinds, frame for frame.</p>
           </div>
 
           <div className="film-scene" ref={s3}>
-            <p className="kicker">Scene Three · The Numbers <span className="demo-tag">Demo Values</span></p>
-            <h2>Grand, yet <em>personal</em></h2>
+            <p className="kicker">Scene Three · The Marble Corridor <span className="demo-tag">Demo Values</span></p>
+            <h2>Down the corridor, <em>grand yet personal</em></h2>
             <div className="film-counters">
               <div className="counter"><b ref={cRooms}>0</b><span>Rooms &amp; Suites</span></div>
               <div className="counter"><b ref={cAcres}>0</b><span>Acres of Gardens</span></div>
@@ -122,7 +91,7 @@ export default function Home(){
 
           <div className="film-scene" ref={s4}>
             <p className="kicker">Scene Four · The Sea-View Suite</p>
-            <h2>Your suite<br/>faces the <em>sea</em></h2>
+            <h2>Your suite faces the <em>sea</em></h2>
             <p>Down the carpeted corridor, through the suite doors — a king bed, a chandelier, and the ocean filling the window wall.</p>
             <div className="film-cta">
               <Link href="/reserve" className="btn btn-gold">Check Availability <Icon d={icons.arrow} size={16}/></Link>
@@ -130,6 +99,7 @@ export default function Home(){
             </div>
           </div>
 
+          </div>
           <div className="scroll-hint" ref={hintRef}>Scroll the film</div>
           <div className="film-progress"><i ref={barRef} style={{height:'0%'}}/></div>
         </div>

@@ -44,8 +44,7 @@ export default function Home() {
     let raf = 0;
     const tick = () => {
       const elapsed = (performance.now() - startRef.current) / 1000;
-      const cap = readyRef.current || elapsed > 4.5 ? 100 : 86;
-      const p = Math.min((elapsed / 1.7) * 100, cap);
+      const p = Math.min((elapsed / 0.5) * 100, 100);
       setPct(Math.floor(p));
       if (p >= 100) { setLoaded(true); return; }
       raf = requestAnimationFrame(tick);
@@ -80,7 +79,7 @@ export default function Home() {
           },
         },
       });
-      const yPct = mobile ? 0 : -50;
+      const yPct = 0;
       const panel = (sel: string, inAt: number, outAt: number) => {
         tl.fromTo(sel, { autoAlpha: 0, y: 54, yPercent: yPct },
           { autoAlpha: 1, y: 0, yPercent: yPct, duration: 0.055, ease: "power3.out" }, inAt)
@@ -129,19 +128,8 @@ export default function Home() {
 
       <div className="film-wrap" ref={wrapRef}>
         <div className="film-sticky">
-          <div className="film-canvas piece-stage">
-            {PIECES.map((pc) => (
-              <img key={pc.key} src={pc.src} alt={pc.alt}
-                className={`piece-img${piece === pc.key ? " on" : ""}`}
-                onLoad={() => { readyRef.current = true; }} />
-            ))}
-            <div className={`piece-seq${piece === "ring" ? " on" : ""}`} aria-hidden={piece !== "ring"}>
-              <SeqCanvas progress={seqRef} range={[0, 0.62]} label="Diamond ring film — scroll to turn the ring" />
-            </div>
-            <div className="piece-shade" aria-hidden />
-          </div>
-          <div className="film-vignette" />
-          <div className="hero-word" aria-hidden="true">AUREYA</div>
+          <div className="film-layout">
+          <div className="film-copycol">
 
           <div className={`hero-copy${loaded ? " show" : ""}`}>
             <div className="hero-kicker">Aureya · Luxury Jewellery House</div>
@@ -156,7 +144,16 @@ export default function Home() {
               Diamond ring, gold haar, bridal set — har piece ki asal
               khoobsurati, badi saaf tasveeron me. Scroll karein, collection khulti jayegi.
             </p>
-            <p className="drag-hint">Scroll — ring se bridal set tak</p>
+            <div className="hero-ctas">
+              <Link href="/shop" className="btn gold">Shop the pieces</Link>
+              <Link href="/appointment" className="btn outline">Book a private viewing</Link>
+            </div>
+            <div className="hero-stats" aria-label="House highlights, demo figures">
+              <div><b>27</b><span>saal of the house*</span></div>
+              <div><b>14</b><span>karigar in atelier*</span></div>
+              <div><b>3</b><span>collections — Bridal, Signature, Everyday</span></div>
+            </div>
+            <p className="drag-hint">Scroll — ring se bridal set tak · *demo figures</p>
           </div>
 
           <div className="scene-panel left panel-orbit">
@@ -195,21 +192,6 @@ export default function Home() {
             <Link href="/collections" className="btn gold">Enter the collections</Link>
           </div>
 
-          <div className="gem-switch" aria-label="Choose a jewellery piece">
-            <span className="gem-switch-label">
-              {PIECES.find((x) => x.key === piece)?.label}
-              <small>AI demo photo · asal piece dukaan par dekhein</small>
-            </span>
-            <div className="gem-btns">
-              {PIECES.map((pc) => (
-                <button key={pc.key} className={`gem-btn${piece === pc.key ? " on" : ""}`}
-                  aria-pressed={piece === pc.key} onClick={() => setPiece(pc.key)}>
-                  {pc.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
           <div className="finale">
             <span className="panel-kicker light">05 · Aureya</span>
             <h2>Wear the light<br />you were promised.</h2>
@@ -218,6 +200,36 @@ export default function Home() {
               <Link href="/appointment" className="btn ghost-light">Book a private viewing</Link>
             </div>
             <small>Demo house — prices and figures are sample content.</small>
+          </div>
+          </div>
+
+          <div className="film-mediacol">
+            <div className="film-panel piece-stage">
+              {PIECES.map((pc) => (
+                <img key={pc.key} src={pc.src} alt={pc.alt} data-piece={pc.key}
+                  className={`piece-img${piece === pc.key ? " on" : ""}`}
+                  onLoad={() => { readyRef.current = true; }} />
+              ))}
+              <div className={`piece-seq${piece === "ring" ? " on" : ""}`} aria-hidden={piece !== "ring"}>
+                <SeqCanvas progress={seqRef} range={[0, 0.62]} label="Diamond ring film — scroll to turn the ring" />
+              </div>
+              <span className="panel-caption">
+                {PIECES.find((x) => x.key === piece)?.label}
+                <small>{piece === "ring" ? "Scroll film · AI demo visual" : "AI demo photo · asal piece dukaan par dekhein"}</small>
+              </span>
+            </div>
+            <div className="gem-switch live" aria-label="Choose a jewellery piece">
+              <div className="gem-btns">
+                {PIECES.map((pc) => (
+                  <button key={pc.key} className={`gem-btn${piece === pc.key ? " on" : ""}`}
+                    aria-pressed={piece === pc.key} onClick={() => setPiece(pc.key)}>
+                    <img src={pc.src} alt="" aria-hidden="true" />
+                    <span>{pc.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
           </div>
 
           <div className="film-rail" aria-hidden="true">

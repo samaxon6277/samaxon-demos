@@ -344,3 +344,87 @@ h2{font-size:clamp(2.1rem,5vw,3.6rem)}h2 em,h1 em,h3 em{font-style:italic;color:
 .boom-copy h2{font-size:clamp(1.9rem,4vw,3.2rem);text-shadow:0 4px 30px rgba(0,0,0,.55)}
 .exploded-wrap{height:min(80svh,840px);top:57%}
 @media (max-width:700px){.boom-copy{top:8svh}.exploded-wrap{height:68svh;top:60%}}
+
+/* ===== Film fix: framed cinematic panel, readable headline, no ghost/wash =====
+   960x540 source shown near native size in a 16:9 panel — never stretched
+   full-screen, never cover-cropped. Headline lives in its own column. */
+.stage-grid{position:relative;z-index:2;height:100%;max-width:1680px;margin:0 auto;
+ display:grid;grid-template-columns:minmax(370px,4.2fr) 7.8fr;gap:clamp(2rem,4vw,4.5rem);
+ align-items:center;padding:6.2rem clamp(1.2rem,4.5vw,4.5rem) 3rem}
+.copy-stack{display:grid}
+.copy-stack .panel{position:relative;grid-area:1/1;top:auto;left:auto;right:auto;bottom:auto;
+ margin:0;max-width:580px;width:100%;align-self:center}
+.hero-copy{padding:0;background:none;border:0;backdrop-filter:none;max-width:580px}
+.hero-title{font-size:clamp(3rem,4.7vw,5rem);line-height:1.02;margin:1.1rem 0 1.2rem}
+.hero-title em{font-style:italic;color:var(--aqua)}
+.hero-copy p{margin:0 0 1.7rem;max-width:480px}
+.boom-copy{text-align:left;width:100%}
+.boom-copy .eyebrow{justify-content:flex-start}
+.layer-list{list-style:none;margin-top:1.5rem;display:grid;gap:.55rem}
+.layer-list li{display:flex;gap:1rem;align-items:baseline;padding:.62rem .95rem;border:1px solid rgba(153,246,228,.16);
+ border-radius:14px;background:rgba(4,40,44,.55)}
+.layer-list b{font-family:var(--font-disp),serif;font-size:1.08rem;white-space:nowrap}
+.layer-list b em{font-style:normal;color:var(--aqua);font-family:var(--font-body),sans-serif;
+ font-size:.72rem;font-weight:800;letter-spacing:.14em;margin-right:.5rem}
+.layer-list span{color:var(--muted);font-size:.85rem;line-height:1.4}
+.film-col{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:min(82svh,840px)}
+.seq-panel{position:relative;right:auto;top:auto;transform:none;width:min(1080px,100%);margin:0 auto;
+ aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#07272c;
+ border:1px solid rgba(153,246,228,.32);
+ box-shadow:0 50px 110px -35px rgba(0,0,0,.75),0 0 0 6px rgba(94,234,212,.05),0 0 90px -30px rgba(45,212,191,.45)}
+.seq-panel .seq-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;
+ filter:contrast(1.06) saturate(1.08)}
+.exploded-panel{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;will-change:transform,opacity}
+.exploded-panel img{height:min(80svh,780px);width:auto;max-width:94%;object-fit:contain;border-radius:24px;
+ border:1px solid rgba(153,246,228,.28);box-shadow:0 50px 110px -35px rgba(0,0,0,.75);
+ filter:contrast(1.05) saturate(1.06)}
+.film-caption{display:flex;justify-content:space-between;gap:1rem;width:min(1080px,100%);margin:1rem auto 0;
+ color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.scene-tag{display:none}
+@media(max-width:980px){
+ .stage-grid{grid-template-columns:1fr;align-content:start;gap:1.1rem;padding:5.4rem 1.1rem 2.2rem}
+ .copy-stack{min-height:348px}
+ .copy-stack .panel{align-self:start}
+ .hero-title{font-size:clamp(2.45rem,11vw,3.2rem);margin:.7rem 0 .8rem}
+ .hero-copy p{font-size:.95rem;margin-bottom:1.1rem}
+ .scroll-cue{display:none}
+ .panel h2{font-size:2rem}
+ .film-col{min-height:0}
+ .seq-panel{width:min(1080px,94vw);border-radius:20px}
+ .exploded-panel img{height:min(46svh,400px)}
+ .film-caption{width:94vw}
+ .layer-list{gap:.4rem;margin-top:1rem}
+ .layer-list li{padding:.45rem .7rem}
+ .layer-list span{display:none}
+ .counters{gap:1.1rem;margin-top:1.2rem}.counters b{font-size:1.7rem}
+}
+
+/* ===== Premium polish: typography, entrance, micro-interactions ===== */
+.hero-title{letter-spacing:-.018em;font-weight:560}
+.panel h2{letter-spacing:-.014em}
+.eyebrow{letter-spacing:.27em}
+.panel p,.hero-copy p{font-size:1.04rem;line-height:1.78;letter-spacing:.002em}
+@keyframes heroRise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes panelIn{from{opacity:0;transform:translateY(40px) scale(.975)}to{opacity:1;transform:none}}
+.hero-copy>*{animation:heroRise .95s cubic-bezier(.22,1,.36,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.09s}.hero-copy>*:nth-child(3){animation-delay:.18s}
+.hero-copy>*:nth-child(4){animation-delay:.27s}.hero-copy>*:nth-child(5){animation-delay:.36s}
+.film-col{animation:panelIn 1.1s cubic-bezier(.22,1,.36,1) .12s both}
+/* premium mat: whole 960x540 frame sits inside the panel, nothing touches/crops at edges */
+.seq-panel{padding:12px;background:linear-gradient(160deg,#0a3a40,#05262b)}
+.seq-panel .seq-canvas{position:relative;inset:auto;width:100%;height:100%;border-radius:15px}
+.seq-tag{left:26px;bottom:24px}
+.seq-panel{transition:box-shadow .6s cubic-bezier(.22,1,.36,1)}
+.seq-panel:hover{box-shadow:0 60px 130px -35px rgba(0,0,0,.8),0 0 0 6px rgba(94,234,212,.08),0 0 110px -28px rgba(45,212,191,.55)}
+.btn{position:relative;overflow:hidden;letter-spacing:.015em}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.38) 50%,transparent 68%);transform:translateX(-130%);transition:transform .8s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.btn:hover::after{transform:translateX(130%)}
+.btn:active{transform:translateY(0) scale(.985)}
+.card{transition:transform .55s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .55s}
+.card:hover{box-shadow:0 30px 60px -28px rgba(0,0,0,.65)}
+.nav-links a{letter-spacing:.04em}
+@media(max-width:980px){.seq-panel{padding:8px}.seq-panel .seq-canvas{border-radius:13px}.seq-tag{left:18px;bottom:16px}}
+.seq-poster{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;border-radius:15px;filter:contrast(1.06) saturate(1.08)}
+.seq-panel .seq-canvas{position:relative;z-index:1}
+.seq-tag{z-index:2}
+@media(max-width:980px){.seq-poster{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:13px}}

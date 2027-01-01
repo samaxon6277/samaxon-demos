@@ -23,8 +23,8 @@ export default function Film(){
  const [mobile,setMobile]=useState(false);
  useEffect(()=>{
   setMobile(matchMedia('(max-width:760px)').matches);
-  let v=0; const iv=setInterval(()=>{v=Math.min(100,v+Math.random()*16+7);setLoad(Math.floor(v));
-   if(v>=100){clearInterval(iv);setTimeout(()=>setReady(true),420);}},130);
+  let v=0; const iv=setInterval(()=>{v=Math.min(100,v+Math.random()*22+12);setLoad(Math.floor(v));
+   if(v>=100){clearInterval(iv);setTimeout(()=>setReady(true),240);}},105);
   return()=>clearInterval(iv);
  },[]);
  useEffect(()=>{

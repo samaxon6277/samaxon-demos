@@ -185,3 +185,99 @@ h1,h2{font-family:var(--serif),serif;line-height:1.05}
 }
 
 @media(max-height:760px){.note-card{padding:.65rem .9rem;margin-bottom:.5rem}.ov-notes h2{margin-bottom:.7rem}.note-swatch{width:40px;height:40px}}
+
+/* ===== FIX: framed cinematic panel (720p frames never stretched full-bleed) ===== */
+.film-sticky{display:flex;flex-direction:column;align-items:center;padding:92px 0 0}
+.film-bigtext{z-index:0;opacity:.15;justify-content:flex-start;padding-top:9vh}
+.film-bigtext span{font-size:clamp(3rem,9.5vw,8.5rem)}
+.film-canvas{position:relative;inset:auto;flex:none;z-index:2;width:min(1240px,94vw,calc((100svh - 336px)*16/9));aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid rgba(212,175,106,.55);box-shadow:0 44px 110px rgba(0,0,0,.66),0 0 0 6px rgba(212,175,106,.08),0 0 90px rgba(124,58,237,.22);background:#0a0510}
+.gown-poster{object-fit:contain}
+.gown-canvas,.gown-poster{filter:contrast(1.06) saturate(1.0)}
+.film-scrim{display:none}
+.film-captions{position:relative;z-index:3;flex:1;width:100%;min-height:0}
+.film-overlay{inset:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 24px 42px;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.ov-hero,.ov-orbit{left:0;right:0;top:0;bottom:0;text-align:center}
+.ov-hero h1{font-size:clamp(2rem,4.2vw,3.4rem);margin:.55rem 0}
+.ov-hero p{max-width:660px;margin:0 auto;color:var(--muted)}
+.ov-actions{justify-content:center;margin-top:1.15rem}
+.ov-orbit h2{font-size:clamp(1.9rem,3.8vw,3rem);margin:.55rem 0}
+.ov-orbit p{max-width:620px;margin:0 auto}
+.counters{justify-content:center;margin-top:1.15rem}
+.counters div{text-align:center}
+.ov-notes{left:0;right:0;top:0;bottom:0;width:auto;transform:none;flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;gap:.7rem}
+.ov-notes .eyebrow,.ov-notes h2{width:100%;text-align:center}
+.ov-notes h2{font-size:clamp(1.8rem,3.6vw,2.7rem);margin:.3rem 0 .5rem}
+.note-card{flex:0 1 272px;margin-bottom:0;text-align:left}
+.film-progress{z-index:4;bottom:16px}
+.scroll-hint{bottom:20px;z-index:4}
+@media(max-width:760px){
+  .film-sticky{padding-top:78px}
+  .film-canvas{width:min(94vw,calc((100svh - 404px)*2/3));aspect-ratio:2/3;border-radius:18px}
+  .film-bigtext{padding-top:12vh}
+  .film-overlay{padding:10px 18px 36px}
+  .ov-hero h1{font-size:2.05rem}
+  .ov-hero p,.ov-orbit p{font-size:.94rem;line-height:1.6}
+  .ov-actions{gap:.6rem;margin-top:.95rem}
+  .btn-primary,.btn-ghost{padding:.8rem 1.25rem;font-size:.9rem}
+  .ov-notes{gap:.5rem}
+  .note-card{flex:1 1 44%;padding:.6rem .75rem}
+  .note-swatch{width:34px;height:34px}
+  .note-card span{font-size:.78rem}
+}
+.ov-hero h1{font-size:clamp(1.9rem,3.6vw,3.05rem)}
+.note-card{flex-basis:252px}
+.note-swatch{width:44px;height:44px}
+@media(max-width:760px){
+  .film-canvas{width:min(94vw,calc((100svh - 468px)*2/3))}
+  .eyebrow{letter-spacing:.22em;font-size:.62rem}
+  .ov-hero h1{font-size:1.85rem}
+  .film-overlay{padding-bottom:30px}
+}
+
+/* ===== PREMIUM POLISH PASS (1 Jan 2027) — framed panel/captions preserved ===== */
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal;line-height:1.6}
+h1,h2{text-wrap:balance;letter-spacing:-.008em}
+p{text-wrap:pretty}
+.section{padding:clamp(5rem,10vw,8.5rem) clamp(1.2rem,6vw,5rem)}
+.section-head{margin-bottom:3.2rem}
+.section-head h2{line-height:1.08}
+.btn-primary:active,.btn-ghost:active{transform:translateY(0) scale(.98)}
+.card{transition:transform .55s cubic-bezier(.16,1,.3,1),border-color .5s,box-shadow .55s}
+.card:hover{box-shadow:0 34px 72px rgba(0,0,0,.5),0 18px 44px rgba(124,58,237,.22)}
+.note-card{transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .45s,background .45s}
+.note-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.config-panel,.form-card,.summary-card{box-shadow:0 34px 80px rgba(0,0,0,.42)}
+/* caption stack: grid guarantees true vertical centring, no dead space */
+.film-captions{display:grid}
+.film-overlay{position:relative;grid-area:1/1;justify-content:center;padding:20px 24px 58px}
+.film-canvas{width:min(1240px,94vw,calc((100svh - 400px)*16/9))}
+.ov-hero h1{font-size:clamp(2rem,3.9vw,3.3rem);line-height:1.1}
+.ov-hero p,.ov-orbit p{line-height:1.75}
+.eyebrow{line-height:1.5}
+@media(max-width:760px){
+  .film-overlay{padding:16px 20px 44px}
+  .eyebrow{letter-spacing:.17em;font-size:.6rem;white-space:nowrap}
+  .ov-hero h1{font-size:2rem;line-height:1.14}
+  .ov-actions{flex-wrap:nowrap}
+  .ov-actions .btn-primary,.ov-actions .btn-ghost{white-space:nowrap;padding:.85rem 1.15rem;font-size:.88rem}
+  .section{padding-top:4rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.note-card,.btn-primary,.btn-ghost{transition:none}
+  .card:hover,.note-card:hover{transform:none}
+  .scroll-hint i{animation:none}
+}
+.film-captions{grid-template-columns:minmax(0,1fr);width:100%}
+.film-overlay{min-width:0;max-width:100%}
+@media(max-width:760px){
+  .eyebrow{white-space:normal}
+  .ov-actions{width:100%;justify-content:center}
+  .ov-actions .btn-primary,.ov-actions .btn-ghost{flex:1 1 0;min-width:0;justify-content:center;padding:.85rem .6rem;font-size:.84rem}
+}
+@media(max-width:760px){
+  .film-canvas{width:min(94vw,calc((100svh - 468px)*2/3))}
+}
+@media(max-width:760px){
+  .film-canvas{width:min(94vw,calc((100svh - 502px)*2/3))}
+  .film-overlay{padding-bottom:34px}
+}

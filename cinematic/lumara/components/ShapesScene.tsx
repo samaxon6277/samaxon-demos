@@ -161,9 +161,9 @@ function Rig({progress,mobile}:{progress:React.RefObject<number>;mobile:boolean}
  </group>);
 }
 export default function ShapesScene({progress,mobile}:{progress:React.RefObject<number>;mobile:boolean}){
- return(<Canvas dpr={mobile?[1.25,2]:[1.25,2]} camera={{position:[0,0,9.2],fov:46,near:.1,far:60}}
+ return(<Canvas dpr={mobile?[1.25,1.75]:[1.25,2]} camera={{position:[0,0,9.2],fov:46,near:.1,far:60}}
   gl={{antialias:true,alpha:true,powerPreference:'high-performance',stencil:false}}
-  onCreated={({gl})=>{gl.toneMappingExposure=1.05;gl.transmissionResolutionScale=mobile?0.5:0.65;}}>
+  onCreated={({gl})=>{gl.toneMappingExposure=1.05;gl.transmissionResolutionScale=mobile?0.45:0.65;}}>
   <ambientLight intensity={.55}/><hemisphereLight args={['#ffffff','#9fd8c9',.75]}/>
   <directionalLight position={[6,8,6]} intensity={2.2} color="#fff4dd"/>
   <directionalLight position={[-7,-3,4]} intensity={1} color="#bfe6ff"/>

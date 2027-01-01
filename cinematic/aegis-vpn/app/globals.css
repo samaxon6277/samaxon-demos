@@ -408,3 +408,34 @@ h1,h2,h3,.display{font-family:var(--font-display),sans-serif}
 .dot-route{width:20px;height:11px;border-radius:99px;background:linear-gradient(90deg,transparent,#38bdf8,transparent);box-shadow:none}
 @keyframes userPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
 @media (max-width:700px){.map-legend{padding:11px 13px;gap:7px}.map-legend span{font-size:.78rem}}
+
+/* ===== PREMIUM POLISH PASS (1 Jan 2027) ===== */
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal}
+h1,h2,h3,.h2{text-wrap:balance;letter-spacing:-.012em}
+p{text-wrap:pretty}
+.lead{line-height:1.75}
+.kicker{line-height:1.6}
+.reveal{transform:translateY(34px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.feature,.dl-card,.step{transition:transform .55s cubic-bezier(.16,1,.3,1),border-color .5s,background .5s,box-shadow .55s}
+.feature:hover,.dl-card:hover{box-shadow:0 28px 60px rgba(2,20,60,.55),0 14px 36px rgba(14,165,233,.18)}
+.step:hover{transform:translateY(-5px);border-color:var(--line2)}
+.btn:active{transform:translateY(0) scale(.98)}
+.nav-links a{position:relative;padding:6px 0}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .45s cubic-bezier(.16,1,.3,1)}
+.nav-links a:not(.btn):hover::after,.nav-links a.active::after{width:100%}
+.scene-copy h2{line-height:1.05}
+.hero-sub,.scene-copy>p{line-height:1.72}
+@media(max-width:860px){
+  /* readable copy over the Earth: deeper scrim + soft shadow, tighter kicker */
+  .film-vignette{background:linear-gradient(180deg,rgba(1,4,18,.55),transparent 30%),linear-gradient(0deg,rgba(1,4,18,.88) 0%,rgba(1,4,18,.55) 46%,transparent 72%)}
+  .scene-copy{text-shadow:0 2px 18px rgba(1,4,18,.85)}
+  .kicker{letter-spacing:.2em;font-size:.64rem}
+  .aegis-letters{gap:.2em}
+  .tagline{margin-top:14px}
+  .map-legend{background:rgba(2,12,36,.72)}
+}
+@media(prefers-reduced-motion:reduce){
+  .feature:hover,.dl-card:hover,.step:hover,.btn:hover{transform:none}
+}
+.nav-links a{padding:6px 0}
+.nav-links a.btn{padding:11px 22px}
