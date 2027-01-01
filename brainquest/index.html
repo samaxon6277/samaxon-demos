@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>BrainQuest — Read • Play • Discover</title>
+<meta name="theme-color" content="#7c3aed">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Nunito',system-ui,sans-serif}
+:root{--p:#7c3aed;--pd:#5b21b6;--pl:#ede9fe;--ink:#1e1b4b;--mut:#6d6a8a;--gold:#f59e0b}
+html,body{height:100%;background:#ddd6fe}
+body{display:flex;justify-content:center}
+#phone{width:100%;max-width:430px;height:100dvh;background:linear-gradient(180deg,#f5f3ff,#fff 40%);position:relative;overflow:hidden;box-shadow:0 0 60px rgba(91,33,182,.35)}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:20px 20px 110px;opacity:0;pointer-events:none;transform:translateX(28px);transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1);scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{opacity:1;pointer-events:auto;transform:none}
+.screen.no-nav{padding-bottom:28px}
+h1{font-size:30px;font-weight:900;color:var(--ink);line-height:1.15}
+h2{font-size:22px;font-weight:900;color:var(--ink)}
+.sub{color:var(--mut);font-weight:700;margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:17px;border:none;border-radius:999px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(124,58,237,.4);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--pd);box-shadow:inset 0 0 0 2px var(--pl)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.back{width:42px;height:42px;border-radius:50%;border:none;background:#fff;box-shadow:0 4px 14px rgba(30,27,75,.12);font-size:20px;color:var(--ink);cursor:pointer;flex:none}
+.top h2{flex:1;text-align:center}
+.logo{font-size:26px;font-weight:900;color:var(--pd);display:flex;align-items:center;gap:8px}
+.logo .bk{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-radius:10px;padding:4px 8px;font-size:20px}
+.card{background:#fff;border-radius:24px;padding:16px;box-shadow:0 8px 24px rgba(30,27,75,.08);margin-bottom:14px}
+.row{display:flex;align-items:center;gap:14px}
+.grow{flex:1}.mut{color:var(--mut);font-weight:700;font-size:14px}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:900;color:#fff}
+.opt{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid #eeeafd;border-radius:22px;padding:16px;margin-bottom:14px;cursor:pointer;transition:.2s;width:100%;text-align:left}
+.opt.sel{border-color:var(--p);background:#f5f0ff;transform:scale(1.015)}
+.radio{width:26px;height:26px;border-radius:50%;border:3px solid #d6d0f5;flex:none;position:relative}
+.opt.sel .radio{border-color:var(--p)}
+.opt.sel .radio:after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--p)}
+.chip{padding:9px 18px;border-radius:999px;border:2px solid #e7e2fb;background:#fff;font-weight:900;color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip.sel{background:var(--p);color:#fff;border-color:var(--p)}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+#nav{position:absolute;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-radius:26px;box-shadow:0 14px 36px rgba(30,27,75,.2);display:flex;padding:8px;z-index:50;transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .3s}
+#nav.hide{transform:translateY(110px);opacity:0;pointer-events:none}
+#nav button{flex:1;border:none;background:none;padding:7px 0 5px;border-radius:18px;font-weight:900;font-size:12px;color:#8b87ad;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+#nav button svg{width:24px;height:24px}
+#nav button.sel{background:var(--pl);color:var(--pd)}
+.starbar{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:7px 14px;font-weight:900;color:var(--ink);box-shadow:0 4px 14px rgba(30,27,75,.1)}
+.heroimg{width:100%;border-radius:28px;display:block;box-shadow:0 16px 36px rgba(30,27,75,.18)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rise{animation:rise .55s cubic-bezier(.22,1,.36,1) both}
+.d1{animation-delay:.07s}.d2{animation-delay:.14s}.d3{animation-delay:.21s}.d4{animation-delay:.28s}
+.bar{height:12px;background:#e9e4fb;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#fbbf24,#f59e0b);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lvl{aspect-ratio:1;border-radius:20px;border:3px solid #eeeafd;background:#fff;font-size:24px;font-weight:900;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.lvl.sel{border-color:var(--p);background:#f5f0ff}
+.lvl.lock{color:#b9b4d6}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{aspect-ratio:.85;border-radius:16px;border:none;background:linear-gradient(145deg,#c4b5fd,#a78bfa);cursor:pointer;font-size:34px;display:flex;align-items:center;justify-content:center;transition:transform .3s;color:#fff}
+.mcard.open{background:#fff;box-shadow:inset 0 0 0 3px var(--pl);transform:rotateY(180deg)}
+.mcard.done{background:#dcfce7}
+input[type=text]{width:100%;padding:16px 18px;border-radius:18px;border:3px solid #eeeafd;font-size:17px;font-weight:800;color:var(--ink);outline:none;background:#fff}
+input[type=text]:focus{border-color:var(--p)}
+#toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-weight:900;opacity:0;pointer-events:none;transition:.35s;z-index:99;white-space:nowrap;max-width:92%}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-14px;width:10px;height:14px;border-radius:3px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105dvh) rotate(720deg);opacity:.2}}
+.mapwrap{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 16px 36px rgba(30,27,75,.25)}
+.mapwrap img{width:100%;display:block}
+.mlabel{position:absolute;transform:translate(-50%,-50%);border:none;cursor:pointer;background:rgba(91,33,182,.92);color:#fff;font-weight:900;font-size:13px;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:float 3.4s ease-in-out infinite}
+.mlabel small{display:block;color:#fde68a;font-size:11px}
+</style></head>
+<body><div id="phone"><div id="app"></div>
+<nav id="nav" class="hide"></nav><div id="toast"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const S=JSON.parse(localStorage.getItem('bq')||'{}');
+Object.assign(S,{stars:245,coins:120,name:'Omar Jr.',age:'7 – 9',lang:'English',missions:[true,false,false],owned:[],done:{},...S});
+const save=()=>localStorage.setItem('bq',JSON.stringify(S));
+let cur=new URLSearchParams(location.search).get('s')||'splash',stack=[];
+const NAV=[['home','Home','M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z'],['library','Read','M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z M4 17a3 3 0 0 1 3-3h13'],['brain','Brain','M12 3a5 5 0 0 1 5 5c2.5.5 4 2.6 4 5a5 5 0 0 1-4 5c-.6 1.8-2.3 3-5 3s-4.4-1.2-5-3a5 5 0 0 1-4-5c0-2.4 1.5-4.5 4-5a5 5 0 0 1 5-5z'],['rewards','Rewards','M8 21h8M12 17v4M6 3h12v5a6 6 0 0 1-12 0zM6 5H3a3 3 0 0 0 3 5M18 5h3a3 3 0 0 1-3 5'],['profile','Profile','M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM4 21c1-4 4.5-6 8-6s7 2 8 6']];
+const icon=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+$('#nav').innerHTML=NAV.map(n=>`<button data-nav="${n[0]}" onclick="go('${n[0]}',true)">${icon(n[2])}${n[1]}</button>`).join('');
+const NONAV=['splash','welcome','language','age','character','profile-create'];
+function go(id,root){if(cur!==id&&!root)stack.push(cur);if(root)stack=[];cur=id;render()}
+function back(){go(stack.pop()||'home',true)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function award(st,cn){S.stars+=st;S.coins+=cn;save();toast(`+${st} Stars earned!`)}
+const topbar=(t,r='')=>`<div class="top"><button class="back" onclick="back()">‹</button><h2>${t}</h2><div style="min-width:42px;text-align:right">${r}</div></div>`;
+const logo=`<div class="logo"><span class="bk">📖</span>BrainQuest</div>`;
+const starPill=`<span class="starbar">⭐ ${S.stars}</span>`;
+</script>
+<script src="assets.js"></script>
+<script src="screens.js"></script>
+</body></html>
