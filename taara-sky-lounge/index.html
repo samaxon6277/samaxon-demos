@@ -25,7 +25,7 @@ img{max-width:100%;display:block}
 button{font:inherit;cursor:pointer;min-height:44px}
 a{color:inherit}
 h1,h2,h3{font-family:"Marcellus",serif;font-weight:400;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1840px;margin:0 auto;padding:0 clamp(20px,2.3vw,44px)}
 .hand{font-family:"Caveat",cursive}
 
 /* ---------- NAV ---------- */
@@ -33,7 +33,7 @@ body>nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,
   border-bottom:1px solid var(--line);box-shadow:0 10px 34px rgba(52,42,140,.1);
   transition:transform .45s cubic-bezier(.32,.72,.24,1)}
 body>nav.nav-hidden{transform:translateY(-112%)}
-.nav-in{display:flex;align-items:center;gap:18px;padding:12px 20px;max-width:1240px;margin:0 auto}
+.nav-in{display:flex;align-items:center;gap:18px;padding:12px clamp(20px,2.3vw,44px);max-width:1840px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;text-align:left}
 .brand .mark{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center;flex:none;
   box-shadow:0 8px 20px rgba(81,70,214,.35)}
@@ -73,7 +73,7 @@ body>nav.nav-hidden{transform:translateY(-112%)}
 #heroStars{position:absolute;inset:0;z-index:1;pointer-events:none}
 #heroStars i{position:absolute;border-radius:50%;background:#fff;animation:twinkle 2.6s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
-.hero-in{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:130px 20px 140px;color:#fff}
+.hero-in{position:relative;z-index:2;width:100%;max-width:1840px;margin:0 auto;padding:130px clamp(20px,2.3vw,44px) 140px;color:#fff}
 .hero .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.13);
   border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;font-size:12.5px;
   font-weight:700;letter-spacing:.16em;text-transform:uppercase;backdrop-filter:blur(6px)}
@@ -87,7 +87,7 @@ body>nav.nav-hidden{transform:translateY(-112%)}
 .type-line .caret{display:inline-block;width:2px;height:18px;background:var(--gold2);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
-.hero-stats{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:26px;width:min(1240px,calc(100% - 40px));
+.hero-stats{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:26px;width:min(1752px,calc(100% - clamp(40px,4.6vw,88px)));
   display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);
   border-radius:20px;backdrop-filter:blur(14px);color:#fff;overflow:hidden}
 .hero-stats div{padding:18px 20px;text-align:center}
@@ -297,7 +297,7 @@ input[type=range]{width:100%;accent-color:var(--indigo);height:36px}
 .page-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%}
 .page-hero::after{content:"";position:absolute;inset:0;
   background:linear-gradient(92deg,rgba(16,12,52,.86),rgba(16,12,52,.5) 55%,rgba(16,12,52,.18))}
-.page-hero-in{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:132px 20px 58px}
+.page-hero-in{position:relative;z-index:2;max-width:1840px;margin:0 auto;padding:132px clamp(20px,2.3vw,44px) 58px}
 .crumb{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.13);
   border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 16px;font-size:12px;
   font-weight:800;letter-spacing:.18em;text-transform:uppercase;backdrop-filter:blur(6px)}
