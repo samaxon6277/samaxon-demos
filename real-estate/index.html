@@ -416,6 +416,7 @@ footer a:hover{color:var(--accent);transform:translateX(3px)}
   .rv{opacity:1;transform:none}
   .float-card{animation:none}
 }
+
 </style>
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <style id="sx-boot">html.sx-wait main{min-height:100svh}html.sx-wait footer{visibility:hidden}body::before{content:"";position:fixed;inset:0;background:var(--bg,#fff);z-index:9998;opacity:0;pointer-events:none;transition:opacity .45s ease}html.sx-wait body::before{opacity:1}body::after{content:"";position:fixed;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid rgba(0,0,0,.12);border-top-color:rgba(0,0,0,.55);z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s ease;animation:sxspin .8s linear infinite}html.sx-wait body::after{opacity:1}@keyframes sxspin{to{transform:rotate(360deg)}}</style>
@@ -646,6 +647,15 @@ nav,header#header{transition:transform .7s var(--sx-ease),background-color .55s 
  .hero .stat{padding:8px 4px}
 }
 @media(max-width:900px){.hero .sx-bhk{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.hero .sx-bhk::-webkit-scrollbar{display:none}.hero .sx-bhk button{flex:none}.hero .sx-bhk .lab{flex:none}}
+
+/* hero photo fix mobile: photo visible, badges do not bury it (checked on screen) */
+@media(max-width:900px){
+ .hero .main-img{height:min(21dvh,185px)!important}
+ .hero h1{font-size:clamp(30px,8.6vw,40px)!important}
+ .hero .lead{font-size:14px!important;line-height:1.48}
+ .float-card{padding:7px 10px}
+ .hero .search-strip{margin-top:10px!important}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
