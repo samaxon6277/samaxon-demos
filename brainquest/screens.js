@@ -3,7 +3,7 @@ let story=STORIES.find(s=>s.id===S.lastStory)||STORIES[0],page=S.lastPage||0,wor
 let curLevel=null,levelMistakes=0,gameMistakes=0;
 const ageTier=()=>S.age==='4 – 6'?0:S.age==='10 – 12'?2:1;
 const DIFF_NAMES=['Easy','Medium','Hard','Master'];
-const getDiff=()=>S.diff==null?Math.min(3,ageTier()+1):S.diff;
+const getDiff=()=>S.diff==null?ageTier():S.diff;
 function diffParams(game){
 const d=getDiff();
 const T={
