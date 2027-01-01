@@ -96,6 +96,16 @@ input[type=text]::placeholder{color:#b9b4d6}
 #modal.show{display:flex}
 #modal .box{background:#fff;border-radius:28px;padding:26px;width:100%;text-align:center;animation:pop .35s both}
 .shapebtn{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:40px}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .35s}
+.diffbadge{display:inline-flex;align-items:center;gap:6px;background:var(--pl);color:var(--pd);font-weight:900;border-radius:999px;padding:7px 16px;font-size:14px}
+.teachcard{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid #fde68a}
+.bigq{font-size:44px;font-weight:900;color:var(--ink);text-align:center;letter-spacing:2px}
+.mem.c5{grid-template-columns:repeat(5,1fr)}
+.mem.c3{grid-template-columns:repeat(3,1fr)}
+.lvlgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.lvlgrid .lvl{font-size:19px;border-radius:16px}
+.whybox{background:#f0fdf4;border:2px solid #bbf7d0;border-radius:18px;padding:14px 16px;margin-bottom:14px;color:#166534;font-weight:800}
 </style></head>
 <body><div id="phone"><div id="app"></div>
 <nav id="nav" class="hide"></nav><div id="toast"></div>
@@ -106,7 +116,7 @@ const S=JSON.parse(localStorage.getItem('bq')||'{}');
 Object.assign(S,{stars:245,coins:120,name:'Omar Jr.',age:'7 – 9',lang:'English',missions:[true,false,false],
 owned:[],done:{},scarf:'#7c3aed',outfit:'coat',loves:['Reading'],level:1,levelStars:{},storiesRead:18,
 weekStories:12,playMins:200,gamesWon:0,quizzesDone:0,lastStory:'rabbit',lastPage:0,textSize:23,sound:true,
-equipped:'',bookmarks:[],favWorlds:[],missionDate:'',...S});
+equipped:'',bookmarks:[],favWorlds:[],missionDate:'',diff:null,mathWon:0,thinkWon:0,lastWin:null,...S});
 const today=new Date().toDateString();
 if(S.missionDate&&S.missionDate!==today)S.missions=[false,false,false];
 S.missionDate=today;
@@ -153,6 +163,10 @@ restart:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4.5h-4.5"/>',
 home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>',
 user:'<circle cx="12" cy="8" r="4.5"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',
 target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>',
+medal:'<circle cx="12" cy="14" r="6"/><path d="m12 11 1 2 2.2.3-1.6 1.6.4 2.2-2-1-2 1 .4-2.2L9 13.3 11.2 13z" fill="currentColor" stroke="none"/><path d="M8.5 8.5 5 3h5l2 4 2-4h5l-3.5 5.5"/>',
+gem:'<path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18M12 21 8.5 9 12 3l3.5 6z"/>',
+abc:'<path d="M4 20 9 5l5 15M6 14h6M16 20v-9a3.5 3.5 0 0 1 7 0v9M16 16h7"/>',
+flag:'<path d="M5 21V4"/><path d="M5 4h13l-3 4 3 4H5" fill="currentColor" fill-opacity=".25"/>',
 wand:'<path d="m5 19 9.5-9.5M15 4l.9 2.1L18 7l-2.1.9L15 10l-.9-2.1L12 7l2.1-.9zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6zM7 3l.6 1.4L9 5l-1.4.6L7 7l-.6-1.4L5 5l1.4-.6z"/>'};
 const ICOL={book:'#7c3aed',brain:'#ec4899',trophy:'#f59e0b',puzzle:'#0ea5e9',map:'#16a34a',search:'#7c3aed',
 clock:'#0ea5e9',backpack:'#f97316',rocket:'#ef4444',flask:'#22c55e',bell:'#f59e0b',lock:'#8b87ad',
@@ -160,7 +174,7 @@ calendar:'#7c3aed',gift:'#ec4899',chart:'#7c3aed',bulb:'#f59e0b',heart:'#ef4444'
 gear:'#6d6a8a',mountain:'#16a34a',shield:'#0ea5e9',crown:'#f59e0b',glasses:'#1e1b4b',mail:'#7c3aed',
 gamepad:'#7c3aed',soccer:'#16a34a',paw:'#f97316',shirt:'#0ea5e9',coat:'#7c3aed',cape:'#7c3aed',
 check:'currentColor',chevL:'currentColor',chevR:'currentColor',play:'currentColor',restart:'#7c3aed',
-home:'currentColor',user:'currentColor',target:'#ef4444',wand:'#ec4899'};
+home:'currentColor',user:'currentColor',target:'#ef4444',wand:'#ec4899',medal:'#f59e0b',gem:'#0ea5e9',abc:'#22c55e',flag:'#ef4444'};
 function ic(n,col){const c=col||ICOL[n]||'currentColor';
 if(n==='star')return `<svg class="ic" viewBox="0 0 24 24" style="color:${col||'#f59e0b'}"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="currentColor" stroke="#d97706" stroke-width="1" stroke-linejoin="round"/></svg>`;
 if(n==='coin')return `<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#fbbf24" stroke="#d97706" stroke-width="1.6"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff7ed" stroke-width="1.8"/><path d="m12 8.6 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3L8.7 11l2.3-.3z" fill="#fff7ed"/></svg>`;
@@ -175,7 +189,15 @@ banana:'<path d="M5 4c.6 8.5 6 14.6 15 15.6-1.2 1.3-3 2-5 1.8C7.4 20.6 2.8 14.4 
 grapes:'<path d="M12 7c.2-2.2 1.6-3.8 3.8-4.2.1 2.4-1.4 4-3.8 4.2z" fill="#22c55e"/><g fill="#8b5cf6"><circle cx="8.5" cy="10" r="3"/><circle cx="15.5" cy="10" r="3"/><circle cx="12" cy="13.5" r="3.2"/><circle cx="8.8" cy="16.8" r="2.8"/><circle cx="15.2" cy="16.8" r="2.8"/><circle cx="12" cy="20" r="2.6"/></g>',
 strawberry:'<path d="M12 21.5S4.5 16 4.5 10.8C4.5 7.6 7.8 6 12 6s7.5 1.6 7.5 4.8c0 5.2-7.5 10.7-7.5 10.7z" fill="#f43f5e"/><path d="M12 6c-1-2-3-3-5-2.6C8 5.4 10 6.4 12 6c2 .4 4-.6 5-2.6C15 3 13 4 12 6z" fill="#22c55e"/><g fill="#ffe4e6"><circle cx="9" cy="11" r="1"/><circle cx="15" cy="11" r="1"/><circle cx="12" cy="14.5" r="1"/><circle cx="9.5" cy="16.5" r=".9"/><circle cx="14.5" cy="16.5" r=".9"/></g>',
 orange:'<circle cx="12" cy="13.5" r="8" fill="#fb923c"/><path d="M12 6c.2-2.2 1.6-3.8 3.8-4.2.1 2.4-1.4 4-3.8 4.2z" fill="#22c55e"/><circle cx="9" cy="11" r="1.1" fill="#fdba74"/><circle cx="15" cy="15" r="1.1" fill="#fdba74"/><circle cx="10.5" cy="17" r=".9" fill="#fdba74"/>',
-pear:'<path d="M12 7.5c3.8 1 6 4.2 6 8a6 6 0 0 1-12 0c0-3.8 2.2-7 6-8z" fill="#a3e635"/><path d="M12 7.5V4.5" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/><path d="M12 5.5c.4-2 1.8-3.2 3.8-3.4 0 2.2-1.5 3.6-3.8 3.4z" fill="#22c55e"/>'};
+pear:'<path d="M12 7.5c3.8 1 6 4.2 6 8a6 6 0 0 1-12 0c0-3.8 2.2-7 6-8z" fill="#a3e635"/><path d="M12 7.5V4.5" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/><path d="M12 5.5c.4-2 1.8-3.2 3.8-3.4 0 2.2-1.5 3.6-3.8 3.4z" fill="#22c55e"/>',
+mango:'<path d="M15 4c4 1 6 5 5 9.5C19 18.5 15 21 11 20.5 6.5 20 3.5 16.5 4 12 4.5 7.5 9 3.5 15 4z" fill="#f59e0b"/><path d="M15 4c.4-1.6 1.8-2.6 3.6-2.8.1 2-1.2 3.2-3.6 2.8z" fill="#22c55e"/><ellipse cx="9" cy="10" rx="3" ry="4.5" fill="#fbbf24" opacity=".7"/>',
+kiwi:'<ellipse cx="12" cy="12" rx="9" ry="8" fill="#65a30d"/><ellipse cx="12" cy="12" rx="6.5" ry="5.5" fill="#a3e635"/><ellipse cx="12" cy="12" rx="2.6" ry="2.2" fill="#ecfccb"/><g fill="#365314"><circle cx="12" cy="7.6" r=".7"/><circle cx="16" cy="9.5" r=".7"/><circle cx="16.5" cy="14" r=".7"/><circle cx="12" cy="16.4" r=".7"/><circle cx="7.5" cy="14" r=".7"/><circle cx="8" cy="9.5" r=".7"/></g>',
+lemon:'<ellipse cx="12" cy="12" rx="9.5" ry="7" fill="#facc15" transform="rotate(-25 12 12)"/><path d="M17 5.5c.6-1.8 2.2-2.8 4-2.8-.2 2-1.8 3.2-4 2.8z" fill="#22c55e"/><ellipse cx="9" cy="10" rx="3.4" ry="2" fill="#fde68a" transform="rotate(-25 9 10)"/>',
+peach:'<path d="M12 7C9 4.5 4.5 6.5 4.5 11.5 4.5 17 8 21 12 21s7.5-4 7.5-9.5C19.5 6.5 15 4.5 12 7z" fill="#fb923c"/><path d="M12 7c-.8 4-.8 9 0 14" stroke="#ea580c" stroke-width="1.6" fill="none"/><path d="M12 6c.4-2 1.8-3.2 3.8-3.4 0 2.2-1.5 3.6-3.8 3.4z" fill="#22c55e"/>',
+cherry:'<path d="M9 21a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z" fill="#e11d48"/><path d="M17.5 21a4 4 0 1 1 0-8 4 4 0 0 1 0 8z" fill="#f43f5e"/><path d="M9 12.5C10 8 13 5 17 3.5M17.5 13.5C17 9.5 17 6 17 3.5" stroke="#65a30d" stroke-width="1.7" fill="none"/><path d="M17 3.5c1.8-1.2 3.8-.8 5 .6-1.6 1.4-3.8 1.2-5-.6z" fill="#22c55e"/>',
+melon:'<path d="M3 9a10 10 0 0 0 18 0z" fill="#22c55e"/><path d="M5.5 9a8 8 0 0 0 13 0z" fill="#f43f5e"/><g fill="#1e1b4b"><ellipse cx="9" cy="12.5" rx=".8" ry="1.2"/><ellipse cx="12" cy="14" rx=".8" ry="1.2"/><ellipse cx="15" cy="12.5" rx=".8" ry="1.2"/></g>',
+plum:'<circle cx="12" cy="13.5" r="7.5" fill="#7c3aed"/><path d="M12 6.5c-1 4-1 9 0 14" stroke="#5b21b6" stroke-width="1.6" fill="none"/><path d="M12 6c.4-2 1.8-3.2 3.8-3.4 0 2.2-1.5 3.6-3.8 3.4z" fill="#22c55e"/><ellipse cx="9" cy="11" rx="2" ry="3" fill="#a78bfa" opacity=".8"/>',
+fig:'<path d="M12 21C8 18 6 14.5 6 11a6 6 0 0 1 12 0c0 3.5-2 7-6 10z" fill="#6d28d9"/><path d="M12 21C9.5 18 8.5 14.5 9 11a4.5 4.5 0 0 1 6 0c.5 3.5-.5 7-3 10z" fill="#f9a8d4"/><path d="M12 5V3" stroke="#65a30d" stroke-width="1.8" stroke-linecap="round"/>'};
 const fruit=n=>`<svg class="ic" viewBox="0 0 24 24">${FRUIT[n]}</svg>`;
 function shape(n){const c={circleP:'#8b5cf6',circleR:'#ef4444',circleB:'#0ea5e9',circleG:'#22c55e',circleY:'#facc15'}[n];
 if(c)return `<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="${c}"/><circle cx="9" cy="9" r="2.4" fill="#fff" opacity=".45"/></svg>`;
@@ -253,7 +275,18 @@ const AR={'Home':'الرئيسية','Read':'اقرأ','Brain':'العقل','Rewa
 'Watch the pattern':'شاهد النمط','Your turn!':'دورك!','Round':'الجولة','of':'من',
 'A story about courage':'قصة عن الشجاعة','Never give up!':'لا تستسلم أبداً!','Explore the universe':'استكشف الكون',
 'The Brave Rabbit':'الأرنب الشجاع','The Little Turtle':'السلحفاة الصغيرة','Journey to Space':'رحلة إلى الفضاء',
-'years':'سنوات','Age:':'العمر:'};
+'years':'سنوات','Age:':'العمر:','Adventure Levels':'مستويات المغامرة','Level':'المستوى',
+'Today you will learn':'اليوم ستتعلم','Start Level':'ابدأ المستوى','Math Quest':'مهمة الرياضيات',
+'Number Mountain':'جبل الأرقام','Word Forest':'غابة الكلمات','Space Station':'محطة الفضاء',
+'Game Difficulty':'صعوبة اللعبة','Master':'خبير','Climb with maths':'تسلق بالرياضيات',
+'Grow your vocabulary':'نمِّ مفرداتك','Journey beyond the stars':'رحلة ما وراء النجوم',
+'Next Level':'المستوى التالي','Complete!':'اكتمل!','Memorise the cards!':'احفظ البطاقات!',
+'Find the matching pairs':'ابحث عن الأزواج المتطابقة','Moves:':'الحركات:','Mistakes:':'الأخطاء:',
+'Hint':'تلميح','Hear the word':'استمع إلى الكلمة','Question':'السؤال','Think before you tap!':'فكّر قبل أن تلمس!',
+'Correct!':'صحيح!','Good try!':'محاولة جيدة!','Credits':'الشكر','Six worlds to explore!':'ستة عوالم للاستكشاف!',
+'24 stories with voice narration!':'٢٤ قصة مع تعليق صوتي!','New missions every day. Complete all three for bonus coins!':'مهام جديدة كل يوم. أكمل الثلاث لتحصل على عملات إضافية!',
+'One step at a time, like stairs. Each level teaches you something new!':'خطوة بخطوة، كالدرج. كل مستوى يعلمك شيئاً جديداً!',
+'How stars work':'كيف تعمل النجوم','Difficulty for age':'الصعوبة لعمر','Harder = more stars!':'الأصعب = نجوم أكثر!'};
 const isAR=()=>S.lang==='العربية';
 function tr(s){if(!isAR())return s;let out=s.split('BrainQuest').join('\u0001');
 Object.keys(AR).sort((a,b)=>b.length-a.length).forEach(k=>{out=out.split(k).join(AR[k])});
@@ -270,7 +303,7 @@ function pop(f=620){if(!S.sound)return;try{AC=AC||new(window.AudioContext||windo
 const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;
 g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.16);
 o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.17)}catch(e){}}
-document.addEventListener('click',e=>{if(e.target.closest('button'))pop()},true);
+document.addEventListener('click',e=>{if(e.target.closest('button')&&typeof sfx==='function')sfx('tap')},true);
 
 const NAV=[['home','Home','home'],['library','Read','book'],['brain','Brain','brain'],['rewards','Rewards','trophy'],['profile','Profile','user']];
 function renderNav(){$('#nav').innerHTML=NAV.map(n=>`<button data-nav="${n[0]}" onclick="go('${n[0]}',true)">${ic(n[2],'currentColor')}${tr(n[1])}</button>`).join('')}
@@ -281,12 +314,12 @@ let toastT=null;
 function toast(m){const t=$('#toast');t.textContent=tr(m);t.classList.add('show');
 clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2300)}
 function award(st,cn,label){S.stars+=st;S.coins+=cn;S.lastWin={st,brain:Math.round(st/2),label:label||''};save();
-pop(880);setTimeout(()=>pop(1174),120);toast(`+${st} Stars earned!`)}
+if(typeof sfx==='function'){sfx('star');setTimeout(()=>sfx('coin'),180)}toast(`+${st} Stars earned!`)}
 const topbar=(t,r='')=>`<div class="top"><button class="back" onclick="back()" aria-label="Back"><span class="flip" style="display:flex">${ic('chevL')}</span></button><h2>${tr(t)}</h2><div style="min-width:42px;text-align:right;font-size:24px">${r}</div></div>`;
 const logo=`<button class="logo" dir="ltr" onclick="go('home',true)"><span class="bk">${ic('book','#fff')}</span>BrainQuest</button>`;
 const starPill=()=>`<button class="starbar" onclick="cur==='rewards'?go('achievements'):go('rewards')">${ic('star')} ${S.stars}</button>`;
 const coinPill=()=>`<button class="starbar" onclick="cur==='shop'?toast('You have '+S.coins+' coins'):go('shop')">${ic('coin')} ${S.coins}</button>`;
-function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}if(typeof narrAudio!=='undefined'&&narrAudio){try{narrAudio.pause()}catch(e){}narrAudio=null}
 if(window.BQAndroid&&BQAndroid.stopSpeak)try{BQAndroid.stopSpeak()}catch(e){}}
 function speak(text){stopSpeak();
 if(window.BQAndroid&&BQAndroid.speak){BQAndroid.speak(text,isAR()?'ar':'en');return}
@@ -298,7 +331,23 @@ else toast('Report ready to share!')}
 function showModal(html){$('#modalbox').innerHTML=html;$('#modal').classList.add('show')}
 function hideModal(){$('#modal').classList.remove('show')}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')hideModal()});
+/* Image keys -> files (web build overrides IMG with data URIs in assets.js) */
+const IMG={hero:'assets/fox-hero.webp',read:'assets/fox-read.webp',map:'assets/map.webp','fox-hero':'assets/fox-hero.webp',rabbit:'assets/rabbit.webp'};
+['lion','owl','whale','robot','elephant','star','train','bee','penguin','garden','dragon','foxmoon','kite','bear','boat','clock','monkey','castle','farm','rainbow'].forEach(k=>IMG['cover-'+k]='assets/covers/cover-'+k+'.webp');
+const imgSrc=k=>IMG[k]||k;
+/* Sound effects player (Kenney CC0, packed in sfx.js) */
+let sfxCache={};
+function sfx(name){if(!S.sound||typeof SFX==='undefined'||!SFX[name])return;
+try{const a=sfxCache[name]||(sfxCache[name]=new Audio(SFX[name]));a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
+/* Offline narration (APK) with TTS fallback (web) */
+let narrAudio=null;
+function narrate(file,text){stopSpeak();
+try{narrAudio=new Audio('audio/'+file);
+narrAudio.onerror=()=>{narrAudio=null;speak(text)};
+narrAudio.play().catch(()=>{narrAudio=null;speak(text)})}catch(e){speak(text)}}
 </script>
 <script src="assets.js"></script>
+<script src="sfx.js"></script>
+<script src="content.js"></script>
 <script src="screens.js"></script>
 </body></html>
