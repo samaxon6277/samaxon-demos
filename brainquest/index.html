@@ -8,7 +8,12 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Nunito',system-ui,sans-serif}
 :root{--p:#7c3aed;--pd:#5b21b6;--pl:#ede9fe;--ink:#1e1b4b;--mut:#6d6a8a;--gold:#f59e0b}
 html,body{height:100%;background:#ddd6fe}
-body{display:flex;justify-content:center}
+body{display:flex;justify-content:center;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+button:focus-visible,input:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}
+::selection{background:#ddd6fe;color:var(--pd)}
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.13em;flex:none}
+.icwrap{display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
 #phone{width:100%;max-width:430px;height:100dvh;background:linear-gradient(180deg,#f5f3ff,#fff 40%);position:relative;overflow:hidden;box-shadow:0 0 60px rgba(91,33,182,.35)}
 .screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:20px 20px 110px;opacity:0;pointer-events:none;transform:translateX(28px);transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1);scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
@@ -20,17 +25,22 @@ h2{font-size:22px;font-weight:900;color:var(--ink)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:17px;border:none;border-radius:999px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(124,58,237,.4);transition:transform .15s}
 .btn:active{transform:scale(.97)}
 .btn.ghost{background:#fff;color:var(--pd);box-shadow:inset 0 0 0 2px var(--pl)}
+.btn .ic{font-size:20px}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.back{width:42px;height:42px;border-radius:50%;border:none;background:#fff;box-shadow:0 4px 14px rgba(30,27,75,.12);font-size:20px;color:var(--ink);cursor:pointer;flex:none}
+.back{width:42px;height:42px;border-radius:50%;border:none;background:#fff;box-shadow:0 4px 14px rgba(30,27,75,.12);font-size:21px;color:var(--ink);cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+[dir=rtl] .back .flip{transform:scaleX(-1)}
 .top h2{flex:1;text-align:center}
-.logo{font-size:26px;font-weight:900;color:var(--pd);display:flex;align-items:center;gap:8px}
-.logo .bk{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-radius:10px;padding:4px 8px;font-size:20px}
+.logo{font-size:26px;font-weight:900;color:var(--pd);display:flex;align-items:center;gap:8px;cursor:pointer}
+.logo .bk{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-radius:10px;padding:5px 7px;font-size:20px;display:flex}
 .card{background:#fff;border-radius:24px;padding:16px;box-shadow:0 8px 24px rgba(30,27,75,.08);margin-bottom:14px}
 .row{display:flex;align-items:center;gap:14px}
 .grow{flex:1}.mut{color:var(--mut);font-weight:700;font-size:14px}
 .pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:900;color:#fff}
 .opt{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid #eeeafd;border-radius:22px;padding:16px;margin-bottom:14px;cursor:pointer;transition:.2s;width:100%;text-align:left}
+[dir=rtl] .opt{text-align:right}
 .opt.sel{border-color:var(--p);background:#f5f0ff;transform:scale(1.015)}
+.opt.right{border-color:#22c55e;background:#f0fdf4}
+.opt.wrong{border-color:#ef4444;background:#fef2f2}
 .radio{width:26px;height:26px;border-radius:50%;border:3px solid #d6d0f5;flex:none;position:relative}
 .opt.sel .radio{border-color:var(--p)}
 .opt.sel .radio:after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--p)}
@@ -42,7 +52,8 @@ h2{font-size:22px;font-weight:900;color:var(--ink)}
 #nav button{flex:1;border:none;background:none;padding:7px 0 5px;border-radius:18px;font-weight:900;font-size:12px;color:#8b87ad;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 #nav button svg{width:24px;height:24px}
 #nav button.sel{background:var(--pl);color:var(--pd)}
-.starbar{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:7px 14px;font-weight:900;color:var(--ink);box-shadow:0 4px 14px rgba(30,27,75,.1)}
+.starbar{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:7px 14px;font-weight:900;color:var(--ink);box-shadow:0 4px 14px rgba(30,27,75,.1);font-size:16px}
+.starbar .ic{font-size:19px}
 .heroimg{width:100%;border-radius:28px;display:block;box-shadow:0 16px 36px rgba(30,27,75,.18)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
@@ -55,12 +66,15 @@ h2{font-size:22px;font-weight:900;color:var(--ink)}
 .lvl{aspect-ratio:1;border-radius:20px;border:3px solid #eeeafd;background:#fff;font-size:24px;font-weight:900;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .lvl.sel{border-color:var(--p);background:#f5f0ff}
 .lvl.lock{color:#b9b4d6}
+.lvl .stars{font-size:14px;display:flex;gap:1px}
 .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.mcard{aspect-ratio:.85;border-radius:16px;border:none;background:linear-gradient(145deg,#c4b5fd,#a78bfa);cursor:pointer;font-size:34px;display:flex;align-items:center;justify-content:center;transition:transform .3s;color:#fff}
+.mcard{aspect-ratio:.85;border-radius:16px;border:none;background:linear-gradient(145deg,#c4b5fd,#a78bfa);cursor:pointer;font-size:38px;display:flex;align-items:center;justify-content:center;transition:transform .3s,background .3s;color:#fff}
 .mcard.open{background:#fff;box-shadow:inset 0 0 0 3px var(--pl);transform:rotateY(180deg)}
+.mcard.open .ic{transform:rotateY(180deg)}
 .mcard.done{background:#dcfce7}
-input[type=text]{width:100%;padding:16px 18px;border-radius:18px;border:3px solid #eeeafd;font-size:17px;font-weight:800;color:var(--ink);outline:none;background:#fff}
+input[type=text]{width:100%;padding:16px 18px;border-radius:18px;border:3px solid #eeeafd;font-size:17px;font-weight:800;color:var(--ink);outline:none;background:#fff;-webkit-appearance:none;appearance:none;caret-color:var(--p)}
 input[type=text]:focus{border-color:var(--p)}
+input[type=text]::placeholder{color:#b9b4d6}
 #toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-weight:900;opacity:0;pointer-events:none;transition:.35s;z-index:99;white-space:nowrap;max-width:92%}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:60}
@@ -68,28 +82,222 @@ input[type=text]:focus{border-color:var(--p)}
 @keyframes fall{to{transform:translateY(105dvh) rotate(720deg);opacity:.2}}
 .mapwrap{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 16px 36px rgba(30,27,75,.25)}
 .mapwrap img{width:100%;display:block}
-.mlabel{position:absolute;transform:translate(-50%,-50%);border:none;cursor:pointer;background:rgba(91,33,182,.92);color:#fff;font-weight:900;font-size:13px;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:float 3.4s ease-in-out infinite}
-.mlabel small{display:block;color:#fde68a;font-size:11px}
+.mlabel{position:absolute;transform:translate(-50%,-50%);border:none;cursor:pointer;background:rgba(91,33,182,.92);color:#fff;font-weight:900;font-size:13px;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:float 3.4s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;gap:1px}
+.mlabel .t{display:flex;align-items:center;gap:5px}
+.mlabel small{color:#fde68a;font-size:11px;display:flex;align-items:center;gap:3px}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:16px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#d6d0f5}
+.dots i.on{background:var(--p);width:26px;border-radius:99px}
+.switch{width:58px;height:32px;border-radius:999px;background:#e9e4fb;position:relative;flex:none;transition:.25s}
+.switch:after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:.25s}
+.switch.on{background:var(--p)}
+.switch.on:after{left:30px}
+#modal{position:absolute;inset:0;background:rgba(30,27,75,.55);z-index:90;display:none;align-items:center;justify-content:center;padding:26px}
+#modal.show{display:flex}
+#modal .box{background:#fff;border-radius:28px;padding:26px;width:100%;text-align:center;animation:pop .35s both}
+.shapebtn{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:40px}
 </style></head>
 <body><div id="phone"><div id="app"></div>
-<nav id="nav" class="hide"></nav><div id="toast"></div></div>
+<nav id="nav" class="hide"></nav><div id="toast"></div>
+<div id="modal"><div class="box" id="modalbox"></div></div></div>
 <script>
 const $=s=>document.querySelector(s);
 const S=JSON.parse(localStorage.getItem('bq')||'{}');
-Object.assign(S,{stars:245,coins:120,name:'Omar Jr.',age:'7 – 9',lang:'English',missions:[true,false,false],owned:[],done:{},...S});
-const save=()=>localStorage.setItem('bq',JSON.stringify(S));
+Object.assign(S,{stars:245,coins:120,name:'Omar Jr.',age:'7 – 9',lang:'English',missions:[true,false,false],
+owned:[],done:{},scarf:'#7c3aed',outfit:'coat',loves:['Reading'],level:1,levelStars:{},storiesRead:18,
+weekStories:12,playMins:200,gamesWon:0,quizzesDone:0,lastStory:'rabbit',lastPage:0,textSize:23,sound:true,
+equipped:'',bookmarks:[],favWorlds:[],missionDate:'',...S});
+const today=new Date().toDateString();
+if(S.missionDate&&S.missionDate!==today)S.missions=[false,false,false];
+S.missionDate=today;
+const save=()=>localStorage.setItem('bq',JSON.stringify(S));save();
 let cur=new URLSearchParams(location.search).get('s')||'splash',stack=[];
-const NAV=[['home','Home','M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z'],['library','Read','M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z M4 17a3 3 0 0 1 3-3h13'],['brain','Brain','M12 3a5 5 0 0 1 5 5c2.5.5 4 2.6 4 5a5 5 0 0 1-4 5c-.6 1.8-2.3 3-5 3s-4.4-1.2-5-3a5 5 0 0 1-4-5c0-2.4 1.5-4.5 4-5a5 5 0 0 1 5-5z'],['rewards','Rewards','M8 21h8M12 17v4M6 3h12v5a6 6 0 0 1-12 0zM6 5H3a3 3 0 0 0 3 5M18 5h3a3 3 0 0 1-3 5'],['profile','Profile','M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM4 21c1-4 4.5-6 8-6s7 2 8 6']];
-const icon=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
-$('#nav').innerHTML=NAV.map(n=>`<button data-nav="${n[0]}" onclick="go('${n[0]}',true)">${icon(n[2])}${n[1]}</button>`).join('');
+
+/* ---------- Premium SVG icon set (no emoji, no default icons) ---------- */
+const P={
+book:'<path d="M12 6c-1.8-1.6-4.2-2.3-7-2.3v14.6c2.8 0 5.2.7 7 2.3 1.8-1.6 4.2-2.3 7-2.3V3.7c-2.8 0-5.2.7-7 2.3z"/><path d="M12 6v14.6"/>',
+brain:'<path d="M9.5 4.5A3.5 3.5 0 0 1 13 6a4 4 0 0 1 5.5 3.6A4.2 4.2 0 0 1 20 14a4.5 4.5 0 0 1-4.5 4.5c-.8 1.3-2.2 2-3.5 2s-2.7-.7-3.5-2A4.5 4.5 0 0 1 4 14a4.2 4.2 0 0 1 1.5-4.4A4 4 0 0 1 11 6a3.5 3.5 0 0 1-1.5-1.5z" transform="translate(-1 0)"/><path d="M12 6v13.5M8.5 10c1 .8 2.2.8 3.5 0M12 13.5c1.3.8 2.5.8 3.5 0"/>',
+trophy:'<path d="M8 21h8M12 17v4M6 3h12v5a6 6 0 0 1-12 0zM6 5H3a3 3 0 0 0 3 5M18 5h3a3 3 0 0 1-3 5"/>',
+puzzle:'<path d="M10 4a2.2 2.2 0 1 1 4.4 0H20v5.6a2.2 2.2 0 1 0 0 4.4V20h-5.6a2.2 2.2 0 1 1-4.4 0H4v-5.6a2.2 2.2 0 1 0 0-4.4V4z"/>',
+map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+backpack:'<path d="M6 21v-9a6 6 0 0 1 12 0v9z"/><path d="M9 21v-5h6v5M9 7a3 3 0 0 1 6 0"/>',
+rocket:'<path d="M12 15c5-3 7-8 7-12-4 0-9 2-12 7l-3 7 7-3z"/><circle cx="14.5" cy="9.5" r="2"/><path d="M5 15c-1.5.5-2.5 2-3 5 3-.5 4.5-1.5 5-3"/>',
+flask:'<path d="M10 3h4M10 3v6l-5.2 9.4A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.6L14 9V3"/><path d="M7.5 15h9"/>',
+bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1.3" fill="currentColor" stroke="none"/>',
+gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.6C7.5 3 12 3.4 12 8zM12 8s4.5.2 4.5-2.6C16.5 3 12 3.4 12 8z"/>',
+chart:'<path d="M4 4v16h16"/><path d="M8 16v-5M12 16V8M16 16v-8" stroke-width="3"/>',
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1.1 2.1H9.6c-.1-.9-.4-1.6-1.1-2.1A6 6 0 0 1 12 3z"/>',
+heart:'<path d="M12 20.5S4 15.5 4 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.6c0 5.9-8 10.9-8 10.9z"/>',
+speaker:'<path d="M4 9v6h4l6 5V4L8 9z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/>',
+gear:'<circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+mountain:'<path d="M3 20 9.5 7l4 6 2.5-3.5L21 20z"/><path d="M9.5 7 8 10h3z" fill="currentColor" stroke="none"/>',
+shield:'<path d="M12 3l7 2.5V11c0 5-3 8.4-7 10-4-1.6-7-5-7-10V5.5z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/>',
+crown:'<path d="M3 18h18M4 18 3 8l5.5 4L12 5l3.5 7L21 8l-1 10z" fill="currentColor" fill-opacity=".25"/>',
+glasses:'<rect x="2.5" y="10" width="8" height="6.5" rx="3"/><rect x="13.5" y="10" width="8" height="6.5" rx="3"/><path d="M10.5 12.5c.8-.8 2.2-.8 3 0M2.5 11 1.5 6.5M21.5 11l1-4.5"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+gamepad:'<path d="M7 8h10a5 5 0 0 1 5 5c0 2.8-2.2 5-5 5-1.7 0-3-.8-4-2h-2c-1 1.2-2.3 2-4 2-2.8 0-5-2.2-5-5a5 5 0 0 1 5-5z"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="11.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="18.5" cy="14" r="1.2" fill="currentColor" stroke="none"/>',
+soccer:'<circle cx="12" cy="12" r="9"/><path d="M12 8l3 2.2-1.1 3.6h-3.8L9 10.2z" fill="currentColor" stroke="none"/><path d="M12 3v5M18.5 7 15 10.2M20 15l-6.1-1.2M15.5 20l-1.6-6.2M8.5 20l1.6-6.2M4 15l6.1-1.2M5.5 7 9 10.2"/>',
+paw:'<ellipse cx="12" cy="16" rx="4.6" ry="3.8" fill="currentColor" stroke="none"/><circle cx="5.6" cy="11" r="2" fill="currentColor" stroke="none"/><circle cx="9.3" cy="7.6" r="2.1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="7.6" r="2.1" fill="currentColor" stroke="none"/><circle cx="18.4" cy="11" r="2" fill="currentColor" stroke="none"/>',
+shirt:'<path d="M9 4 4 7l2 4 2-1v10h8V10l2 1 2-4-5-3a3 3 0 0 1-6 0z"/>',
+coat:'<path d="M9 3 5 6l-1.5 14h6V8M15 3l4 3 1.5 14h-6V8M9 3a3 3 0 0 0 6 0M9.5 20h5"/>',
+cape:'<path d="M12 4c-4.5 1.2-7 4.6-7 9.5 0 3.4 2.8 5.6 7 7 4.2-1.4 7-3.6 7-7C19 8.6 16.5 5.2 12 4z" fill="currentColor" fill-opacity=".22"/><path d="m12 8 1.2 2.5 2.8.4-2 2 .5 2.8L12 14.4l-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="currentColor" stroke="none"/>',
+check:'<path d="m4.5 12.5 5 5L19.5 7"/>',
+chevL:'<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>',
+chevR:'<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
+play:'<path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/>',
+restart:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4.5h-4.5"/>',
+home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>',
+user:'<circle cx="12" cy="8" r="4.5"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>',
+wand:'<path d="m5 19 9.5-9.5M15 4l.9 2.1L18 7l-2.1.9L15 10l-.9-2.1L12 7l2.1-.9zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6zM7 3l.6 1.4L9 5l-1.4.6L7 7l-.6-1.4L5 5l1.4-.6z"/>'};
+const ICOL={book:'#7c3aed',brain:'#ec4899',trophy:'#f59e0b',puzzle:'#0ea5e9',map:'#16a34a',search:'#7c3aed',
+clock:'#0ea5e9',backpack:'#f97316',rocket:'#ef4444',flask:'#22c55e',bell:'#f59e0b',lock:'#8b87ad',
+calendar:'#7c3aed',gift:'#ec4899',chart:'#7c3aed',bulb:'#f59e0b',heart:'#ef4444',speaker:'#7c3aed',
+gear:'#6d6a8a',mountain:'#16a34a',shield:'#0ea5e9',crown:'#f59e0b',glasses:'#1e1b4b',mail:'#7c3aed',
+gamepad:'#7c3aed',soccer:'#16a34a',paw:'#f97316',shirt:'#0ea5e9',coat:'#7c3aed',cape:'#7c3aed',
+check:'currentColor',chevL:'currentColor',chevR:'currentColor',play:'currentColor',restart:'#7c3aed',
+home:'currentColor',user:'currentColor',target:'#ef4444',wand:'#ec4899'};
+function ic(n,col){const c=col||ICOL[n]||'currentColor';
+if(n==='star')return `<svg class="ic" viewBox="0 0 24 24" style="color:${col||'#f59e0b'}"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="currentColor" stroke="#d97706" stroke-width="1" stroke-linejoin="round"/></svg>`;
+if(n==='coin')return `<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#fbbf24" stroke="#d97706" stroke-width="1.6"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff7ed" stroke-width="1.8"/><path d="m12 8.6 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3L8.7 11l2.3-.3z" fill="#fff7ed"/></svg>`;
+if(n==='flagAE')return `<svg class="ic" viewBox="0 0 24 24" style="width:1.5em"><clipPath id="fae"><rect x="1" y="4" width="22" height="16" rx="3"/></clipPath><g clip-path="url(#fae)"><rect x="1" y="4" width="22" height="5.4" fill="#00732f"/><rect x="1" y="9.4" width="22" height="5.3" fill="#fff"/><rect x="1" y="14.7" width="22" height="5.3" fill="#000"/><path d="M1 4h7l-2.5 8L8 20H1z" fill="#e30613"/></g><rect x="1" y="4" width="22" height="16" rx="3" fill="none" stroke="#e7e2fb"/></svg>`;
+if(n==='flagGB')return `<svg class="ic" viewBox="0 0 24 24" style="width:1.5em"><clipPath id="fgb"><rect x="1" y="4" width="22" height="16" rx="3"/></clipPath><g clip-path="url(#fgb)"><rect x="1" y="4" width="22" height="16" fill="#012169"/><path d="M1 4l22 16M23 4L1 20" stroke="#fff" stroke-width="3.4"/><path d="M1 4l22 16M23 4L1 20" stroke="#C8102E" stroke-width="1.4"/><path d="M12 4v16M1 12h22" stroke="#fff" stroke-width="5.4"/><path d="M12 4v16M1 12h22" stroke="#C8102E" stroke-width="3.2"/></g><rect x="1" y="4" width="22" height="16" rx="3" fill="none" stroke="#e7e2fb"/></svg>`;
+if(n.startsWith('kid')){const v={kid1:['#f59e0b','#7c3aed'],kid2:['#3b2f2f','#ec4899'],kid3:['#1e1b4b','#0ea5e9']}[n];
+return `<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.4" fill="#ffd9b3"/><path d="M6.6 9a5.4 5.4 0 0 1 10.8 0c-1.8-2.2-3.6-3-5.4-3s-3.6.8-5.4 3z" fill="${v[0]}"/><circle cx="10" cy="9.6" r=".9" fill="#1e1b4b"/><circle cx="14" cy="9.6" r=".9" fill="#1e1b4b"/><path d="M9.8 12.2a2.6 2.6 0 0 0 4.4 0" fill="none" stroke="#b45309" stroke-width="1.4" stroke-linecap="round"/><path d="M4.5 21c.8-3.6 3.8-5.4 7.5-5.4s6.7 1.8 7.5 5.4z" fill="${v[1]}"/></svg>`}
+return `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`}
+const FRUIT={
+apple:'<path d="M12 8c-4.5-2.6-9 .6-9 5.4C3 18.6 7 21.5 9.2 21.5c1 0 1.7-.5 2.8-.5s1.8.5 2.8.5C17 21.5 21 18.6 21 13.4c0-4.8-4.5-8-9-5.4z" fill="#ef4444"/><path d="M12 8c0-2.4 1.4-4.2 3.8-4.8.2 2.6-1.4 4.4-3.8 4.8z" fill="#22c55e"/><path d="M12 8V5" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/>',
+banana:'<path d="M5 4c.6 8.5 6 14.6 15 15.6-1.2 1.3-3 2-5 1.8C7.4 20.6 2.8 14.4 3.4 5.6 3.5 4.4 4.2 3.8 5 4z" fill="#facc15"/><path d="M5 4c.6 8.5 6 14.6 15 15.6" fill="none" stroke="#eab308" stroke-width="1.6"/>',
+grapes:'<path d="M12 7c.2-2.2 1.6-3.8 3.8-4.2.1 2.4-1.4 4-3.8 4.2z" fill="#22c55e"/><g fill="#8b5cf6"><circle cx="8.5" cy="10" r="3"/><circle cx="15.5" cy="10" r="3"/><circle cx="12" cy="13.5" r="3.2"/><circle cx="8.8" cy="16.8" r="2.8"/><circle cx="15.2" cy="16.8" r="2.8"/><circle cx="12" cy="20" r="2.6"/></g>',
+strawberry:'<path d="M12 21.5S4.5 16 4.5 10.8C4.5 7.6 7.8 6 12 6s7.5 1.6 7.5 4.8c0 5.2-7.5 10.7-7.5 10.7z" fill="#f43f5e"/><path d="M12 6c-1-2-3-3-5-2.6C8 5.4 10 6.4 12 6c2 .4 4-.6 5-2.6C15 3 13 4 12 6z" fill="#22c55e"/><g fill="#ffe4e6"><circle cx="9" cy="11" r="1"/><circle cx="15" cy="11" r="1"/><circle cx="12" cy="14.5" r="1"/><circle cx="9.5" cy="16.5" r=".9"/><circle cx="14.5" cy="16.5" r=".9"/></g>',
+orange:'<circle cx="12" cy="13.5" r="8" fill="#fb923c"/><path d="M12 6c.2-2.2 1.6-3.8 3.8-4.2.1 2.4-1.4 4-3.8 4.2z" fill="#22c55e"/><circle cx="9" cy="11" r="1.1" fill="#fdba74"/><circle cx="15" cy="15" r="1.1" fill="#fdba74"/><circle cx="10.5" cy="17" r=".9" fill="#fdba74"/>',
+pear:'<path d="M12 7.5c3.8 1 6 4.2 6 8a6 6 0 0 1-12 0c0-3.8 2.2-7 6-8z" fill="#a3e635"/><path d="M12 7.5V4.5" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/><path d="M12 5.5c.4-2 1.8-3.2 3.8-3.4 0 2.2-1.5 3.6-3.8 3.4z" fill="#22c55e"/>'};
+const fruit=n=>`<svg class="ic" viewBox="0 0 24 24">${FRUIT[n]}</svg>`;
+function shape(n){const c={circleP:'#8b5cf6',circleR:'#ef4444',circleB:'#0ea5e9',circleG:'#22c55e',circleY:'#facc15'}[n];
+if(c)return `<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="${c}"/><circle cx="9" cy="9" r="2.4" fill="#fff" opacity=".45"/></svg>`;
+if(n==='star')return ic('star');
+if(n==='triangle')return `<svg class="ic" viewBox="0 0 24 24"><path d="M12 4 21 20H3z" fill="#f43f5e" stroke="#e11d48" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+if(n==='square')return `<svg class="ic" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5" fill="#8b5cf6"/><rect x="7.5" y="7.5" width="5" height="5" rx="2" fill="#fff" opacity=".4"/></svg>`;
+if(n==='moon')return `<svg class="ic" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 1 1 8.5 4a7 7 0 0 0 11.5 11.5z" fill="#fbbf24" stroke="#d97706" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+if(n==='sun')return `<svg class="ic" viewBox="0 0 24 24"><g stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></g><circle cx="12" cy="12" r="4.6" fill="#fbbf24"/></svg>`;
+return ic(n)}
+
+/* ---------- Arabic UI translation ---------- */
+const AR={'Home':'الرئيسية','Read':'اقرأ','Brain':'العقل','Rewards':'المكافآت','Profile':'الملف',
+'Start Adventure':'ابدأ المغامرة','Skip':'تخطي','Welcome to':'مرحباً بك في',
+'A magical adventure where reading and thinking help you grow!':'مغامرة سحرية تساعدك فيها القراءة والتفكير على النمو!',
+'Read Stories':'اقرأ القصص','Train Your Brain':'درّب عقلك','Earn Rewards':'اكسب المكافآت',
+'Choose Your':'اختر','Language':'اللغة','Select your preferred language to continue':'اختر لغتك المفضلة للمتابعة',
+'Continue':'متابعة','Age':'العمر','Help us make the game just right for you':'ساعدنا لنجعل اللعبة مناسبة لك',
+'Little Explorer':'المستكشف الصغير','Brave Reader':'القارئ الشجاع','Smart Thinker':'المفكر الذكي','Next':'التالي',
+'Create Your':'أنشئ','Character':'شخصيتك','Choose a look for your avatar':'اختر مظهر شخصيتك',
+'Scarf Colour':'لون الوشاح','Outfit':'الملابس','Create Your Profile':'أنشئ ملفك','Let’s make it yours!':'لنجعله خاصاً بك!',
+"Let's make it yours!":'لنجعله خاصاً بك!','Your name':'اسمك','What do you love?':'ماذا تحب؟',
+'Reading':'القراءة','Games':'الألعاب','Space':'الفضاء','Sports':'الرياضة','Animals':'الحيوانات','Science':'العلوم',
+"Let's Start":'لنبدأ','Hello':'مرحباً','Let’s continue your adventure':'لنُكمل مغامرتك',
+"Let's continue your adventure":'لنُكمل مغامرتك','Continue Reading':'أكمل القراءة',
+'Daily Missions':'المهام اليومية','See all':'عرض الكل','Read a Story':'اقرأ قصة','Solve a Puzzle':'حل لغزاً',
+'Earn 1 Star':'اكسب نجمة','Adventure Map':'خريطة المغامرة','Story Kingdom':'مملكة القصص',
+'Discovery Island':'جزيرة الاكتشاف','Brain Kingdom':'مملكة العقل','Hero Adventures':'مغامرات الأبطال',
+'Unlock at Level 5':'يُفتح في المستوى ٥','Explore all worlds, earn stars and unlock new adventures!':'استكشف كل العوالم واكسب النجوم وافتح مغامرات جديدة!',
+'Today’s Missions':'مهام اليوم',"Today's Missions":'مهام اليوم','Complete all tasks to get a special reward!':'أكمل كل المهام لتحصل على مكافأة خاصة!',
+'Read any story':'اقرأ أي قصة','Complete a brain game':'أكمل لعبة عقلية','Finish a level':'أنهِ مستوى',
+'View Rewards':'عرض المكافآت','Choose a World':'اختر عالماً','Pick your favorite adventure!':'اختر مغامرتك المفضلة!',
+'Read amazing stories':'اقرأ قصصاً مذهلة','Think and solve':'فكّر وحلّ','Explore and learn':'استكشف وتعلّم',
+'Logic':'المنطق','See Adventure Map':'شاهد خريطة المغامرة','World Details':'تفاصيل العالم','Levels':'المستويات',
+'Difficulty':'الصعوبة','Easy':'سهل','Medium':'متوسط','Hard':'صعب','Time':'الوقت',
+'What you’ll learn?':'ماذا ستتعلم؟',"What you'll learn?":'ماذا ستتعلم؟','Reading comprehension':'فهم القراءة',
+'New vocabulary':'مفردات جديدة','Creative thinking':'التفكير الإبداعي','Numbers and patterns':'الأرقام والأنماط',
+'Problem solving':'حل المشكلات','Focus and memory':'التركيز والذاكرة','How our world works':'كيف يعمل عالمنا',
+'Curious questions':'أسئلة فضولية','Discovering nature':'اكتشاف الطبيعة',
+'Select Level':'اختر المستوى','Are you ready for a new adventure?':'هل أنت مستعد لمغامرة جديدة؟',
+'Complete previous levels to unlock more!':'أكمل المستويات السابقة لفتح المزيد!','Story Library':'مكتبة القصص',
+'Discover amazing stories!':'اكتشف قصصاً مذهلة!','All':'الكل','Adventure':'المغامرة',
+'Listen':'استمع','Story Quiz':'اختبار القصة','Answer the question!':'أجب عن السؤال!','Submit':'إرسال',
+'Great Job!':'أحسنت!','You completed the challenge!':'لقد أكملت التحدي!','Stars':'النجوم',
+'Brain Points':'نقاط العقل','Correct':'صحيح','Next Challenge':'التحدي التالي','Back to Home':'عودة إلى الرئيسية',
+'Story Challenges':'تحديات القصص','Show what you’ve learned!':'أظهر ما تعلمته!',"Show what you've learned!":'أظهر ما تعلمته!',
+'Answer questions about the story':'أجب عن أسئلة القصة','5 Questions':'٥ أسئلة','Word Adventure':'مغامرة الكلمات',
+'Find the correct words':'ابحث عن الكلمات الصحيحة','Think & Choose':'فكّر واختر','Pick the best answer':'اختر أفضل إجابة',
+'Brain Games':'ألعاب العقل','Train your brain and have fun!':'درّب عقلك واستمتع!','Memory Challenge':'تحدي الذاكرة',
+'Remember & match':'تذكّر وطابق','5 Levels':'٥ مستويات','Logic Puzzle':'لغز المنطق','Solve & think':'حلّ وفكّر',
+'Pattern Builder':'بانِي الأنماط','Complete the pattern':'أكمل النمط','Memory Game':'لعبة الذاكرة',
+'Find the matching pairs':'ابحث عن الأزواج المتطابقة','Restart':'إعادة','Check':'تحقق',
+'Rewards Center':'مركز المكافآت','Collect stars, unlock rewards!':'اجمع النجوم وافتح المكافآت!',
+'Achievements':'الإنجازات','View your badges!':'شاهد شاراتك!','6 badges':'٦ شارات','Rewards Shop':'متجر المكافآت',
+'Get cool items!':'احصل على أشياء رائعة!','Shop':'المتجر','Character Gifts':'هدايا الشخصية',
+'Customize your hero!':'خصّص بطلك!','Gifts':'الهدايا','Little Explorer':'المستكشف الصغير',
+'Reader':'القارئ','Thinker':'المفكر','Discoverer':'المكتشف','Star Learner':'متعلم النجوم',
+'Adventure Seeker':'باحث المغامرة','Challenge Master':'بطل التحديات','Your Next Achievement':'إنجازك التالي',
+'Read 25 Stories':'اقرأ ٢٥ قصة','Exchange your coins for amazing rewards!':'استبدل عملاتك بمكافآت مذهلة!',
+'Super Cape':'العباءة الخارقة','Royal Crown':'التاج الملكي','Cool Glasses':'النظارات الرائعة',
+'Explorer Backpack':'حقيبة المستكشف','Get':'احصل','Owned':'مملوك','Equip':'ارتدِ','Equipped':'مُرتَدى',
+'Parent Dashboard':'لوحة الوالدين','Track your child’s progress':'تابع تقدم طفلك',
+"Track your child's progress":'تابع تقدم طفلك','Overall Progress':'التقدم العام','Total Stars':'مجموع النجوم',
+'Stories Read':'قصص مقروءة','Quick Insights':'رؤى سريعة','Brain Skills':'مهارات العقل','Challenges':'التحديات',
+'Learning Progress':'تقدم التعلم','This Week':'هذا الأسبوع','This Month':'هذا الشهر','All Time':'كل الوقت',
+'Skills Progress':'تقدم المهارات','Memory':'الذاكرة','Focus':'التركيز','Activity Chart':'رسم النشاط',
+'Nice progress!':'تقدم جميل!','is learning and growing!':'يتعلم وينمو!','Weekly Report':'التقرير الأسبوعي',
+'Summary':'الملخص','Play Time':'وقت اللعب','Top Activities':'أفضل الأنشطة','stories':'قصص',
+'Recommendations':'التوصيات','Try more activities in Brain Games to improve focus!':'جرّب المزيد من ألعاب العقل لتحسين التركيز!',
+'Share Report':'مشاركة التقرير','Search':'بحث','Search stories, worlds, games':'ابحث في القصص والعوالم والألعاب',
+'Notifications':'الإشعارات','Settings':'الإعدادات','Sound':'الصوت','Text Size':'حجم النص',
+'Reset Progress':'إعادة التقدم','Save':'حفظ','Cancel':'إلغاء','Reset':'إعادة',
+'Are you sure? Your stars and progress will start again.':'هل أنت متأكد؟ ستبدأ نجومك وتقدمك من جديد.',
+'Word Game':'لعبة الكلمات','Which word is correct?':'ما الكلمة الصحيحة؟','Focus Challenge':'تحدي التركيز',
+'Tap the different one!':'المس المختلف!','Tap the shapes in the same order':'المس الأشكال بنفس الترتيب',
+'Watch the pattern':'شاهد النمط','Your turn!':'دورك!','Round':'الجولة','of':'من',
+'A story about courage':'قصة عن الشجاعة','Never give up!':'لا تستسلم أبداً!','Explore the universe':'استكشف الكون',
+'The Brave Rabbit':'الأرنب الشجاع','The Little Turtle':'السلحفاة الصغيرة','Journey to Space':'رحلة إلى الفضاء',
+'years':'سنوات','Age:':'العمر:'};
+const isAR=()=>S.lang==='العربية';
+function tr(s){if(!isAR())return s;let out=s.split('BrainQuest').join('\u0001');
+Object.keys(AR).sort((a,b)=>b.length-a.length).forEach(k=>{out=out.split(k).join(AR[k])});
+return out.split('\u0001').join('BrainQuest')}
+function translateDOM(root){if(!isAR())return;
+const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];
+while(w.nextNode())nodes.push(w.currentNode);
+nodes.forEach(n=>{if(n.parentElement&&!['SCRIPT','STYLE'].includes(n.parentElement.tagName))n.nodeValue=tr(n.nodeValue)});
+root.querySelectorAll('[placeholder]').forEach(e=>e.placeholder=tr(e.placeholder))}
+
+/* ---------- Sound (gentle, custom, mutable) ---------- */
+let AC=null;
+function pop(f=620){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;
+g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.16);
+o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.17)}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('button'))pop()},true);
+
+const NAV=[['home','Home','home'],['library','Read','book'],['brain','Brain','brain'],['rewards','Rewards','trophy'],['profile','Profile','user']];
+function renderNav(){$('#nav').innerHTML=NAV.map(n=>`<button data-nav="${n[0]}" onclick="go('${n[0]}',true)">${ic(n[2],'currentColor')}${tr(n[1])}</button>`).join('')}
 const NONAV=['splash','welcome','language','age','character','profile-create'];
-function go(id,root){if(cur!==id&&!root)stack.push(cur);if(root)stack=[];cur=id;render()}
-function back(){go(stack.pop()||'home',true)}
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-function award(st,cn){S.stars+=st;S.coins+=cn;save();toast(`+${st} Stars earned!`)}
-const topbar=(t,r='')=>`<div class="top"><button class="back" onclick="back()">‹</button><h2>${t}</h2><div style="min-width:42px;text-align:right">${r}</div></div>`;
-const logo=`<div class="logo"><span class="bk">📖</span>BrainQuest</div>`;
-const starPill=`<span class="starbar">⭐ ${S.stars}</span>`;
+function go(id,root){stopSpeak();if(cur!==id&&!root)stack.push(cur);if(root)stack=[];cur=id;render()}
+function back(){stopSpeak();go(stack.pop()||'home',true)}
+let toastT=null;
+function toast(m){const t=$('#toast');t.textContent=tr(m);t.classList.add('show');
+clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2300)}
+function award(st,cn,label){S.stars+=st;S.coins+=cn;S.lastWin={st,brain:Math.round(st/2),label:label||''};save();
+pop(880);setTimeout(()=>pop(1174),120);toast(`+${st} Stars earned!`)}
+const topbar=(t,r='')=>`<div class="top"><button class="back" onclick="back()" aria-label="Back"><span class="flip" style="display:flex">${ic('chevL')}</span></button><h2>${tr(t)}</h2><div style="min-width:42px;text-align:right;font-size:24px">${r}</div></div>`;
+const logo=`<button class="logo" dir="ltr" onclick="go('home',true)"><span class="bk">${ic('book','#fff')}</span>BrainQuest</button>`;
+const starPill=()=>`<button class="starbar" onclick="cur==='rewards'?go('achievements'):go('rewards')">${ic('star')} ${S.stars}</button>`;
+const coinPill=()=>`<button class="starbar" onclick="cur==='shop'?toast('You have '+S.coins+' coins'):go('shop')">${ic('coin')} ${S.coins}</button>`;
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}
+if(window.BQAndroid&&BQAndroid.stopSpeak)try{BQAndroid.stopSpeak()}catch(e){}}
+function speak(text){stopSpeak();
+if(window.BQAndroid&&BQAndroid.speak){BQAndroid.speak(text,isAR()?'ar':'en');return}
+try{const u=new SpeechSynthesisUtterance(text);u.rate=.85;u.lang=isAR()?'ar-SA':'en-US';speechSynthesis.speak(u)}catch(e){}}
+function shareText(text){if(window.BQAndroid&&BQAndroid.share){BQAndroid.share(text);return}
+if(navigator.share){navigator.share({title:'BrainQuest',text}).catch(()=>{})}
+else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>toast('Report copied!')).catch(()=>toast('Report ready to share!'))}
+else toast('Report ready to share!')}
+function showModal(html){$('#modalbox').innerHTML=html;$('#modal').classList.add('show')}
+function hideModal(){$('#modal').classList.remove('show')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')hideModal()});
 </script>
 <script src="assets.js"></script>
 <script src="screens.js"></script>
