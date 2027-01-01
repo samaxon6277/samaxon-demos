@@ -1,0 +1,22 @@
+export const GRADES = [
+ { id:'aero', name:'Lumara Aero', tag:'Feather-light foam', desc:'A glassy bio-foam that floats like a cloud yet carries real load. Built for packaging, interiors and anything that must travel light.', color:'#7fd4e8', density:'0.42 g/cm³', recycled:'92%', strength:'38 MPa', co2:'−71%' },
+ { id:'terra', name:'Lumara Terra', tag:'Warm mineral composite', desc:'Mineral-rich panels with a sun-warmed finish. Terra turns agricultural residue into calm, tactile surfaces for homes and hotels.', color:'#e9b44c', density:'0.88 g/cm³', recycled:'84%', strength:'54 MPa', co2:'−63%' },
+ { id:'coral', name:'Lumara Coral', tag:'Flexible ribbon polymer', desc:'A bendable ribbon polymer that springs back after every fold — made for wearables, straps, seals and soft robotics skins.', color:'#f2604c', density:'0.61 g/cm³', recycled:'88%', strength:'47 MPa', co2:'−67%' },
+ { id:'violet', name:'Lumara Violet', tag:'Optical-grade clarity', desc:'Crystal-clear sheets with a violet shimmer. Violet replaces virgin acrylic in displays, lighting and greenhouse glazing.', color:'#7b6cf0', density:'0.74 g/cm³', recycled:'95%', strength:'61 MPa', co2:'−78%' },
+];
+export const SWATCHES = [
+ {name:'Sky Glass', hex:'#7fd4e8'},{name:'Lagoon', hex:'#12a5a0'},{name:'Meadow', hex:'#57c98b'},
+ {name:'Sun Gold', hex:'#e9b44c'},{name:'Coral Ribbon', hex:'#f2604c'},{name:'Violet Orb', hex:'#7b6cf0'},
+ {name:'Blossom', hex:'#f2a7c3'},{name:'Pearl', hex:'#eef4f6'},
+];
+export const APPS = [
+ { id:1, cat:'Architecture', name:'Breathing Facades', desc:'Perforated Lumara panels shade buildings while letting air move — cooler rooms, softer light.', detail:'Aero and Violet panels are CNC-cut into breathing screens. In our demo pavilion the indoor temperature stayed 4°C lower at noon with no air-conditioning. Panels unclip for repair and return to the loop at end of life.', grad:'linear-gradient(140deg,#12a5a0,#57c98b)' },
+ { id:2, cat:'Architecture', name:'Greenhouse Glazing', desc:'Violet clarity sheets diffuse sunlight evenly so seedlings grow without scorch marks.', detail:'Optical Violet diffuses 82% of direct sun into even glow. Demo growers reported faster, more uniform germination and sheets that survive hail better than thin glass.', grad:'linear-gradient(140deg,#7b6cf0,#7fd4e8)' },
+ { id:3, cat:'Packaging', name:'Cloud-Cushion Boxes', desc:'Aero foam cradles fragile goods, then dissolves into compost instead of landfill.', detail:'Moulded Aero inserts replace polystyrene. Drop tests in this demo protected glass from 1.2 m, and the insert composts in about 90 days in industrial conditions.', grad:'linear-gradient(140deg,#7fd4e8,#12a5a0)' },
+ { id:4, cat:'Packaging', name:'Returnable Crates', desc:'Terra crates survive hundreds of trips and stack like building blocks.', detail:'Terra crates are rated for 300+ return cycles in demo testing. A QR-etched skin tracks each crate so nothing quietly becomes waste.', grad:'linear-gradient(140deg,#e9b44c,#f2604c)' },
+ { id:5, cat:'Mobility', name:'Feather EV Interiors', desc:'Door cards and dashboards that cut vehicle weight without cutting comfort.', detail:'Every kilogram saved extends range. Lumara interior panels are 40% lighter than the demo baseline trim while matching its stiffness and soft-touch feel.', grad:'linear-gradient(140deg,#0e7c86,#7b6cf0)' },
+ { id:6, cat:'Mobility', name:'Flexible Seals & Straps', desc:'Coral ribbon seals flex through winter and summer without cracking.', detail:'Coral stays elastic from −30°C to 90°C in demo lab cycles. It is used for door seals, cargo straps and wearable bands that must bend a million times.', grad:'linear-gradient(140deg,#f2604c,#f2a7c3)' },
+ { id:7, cat:'Everyday', name:'Homeware That Lasts', desc:'Trays, lamps and stools with a glassy glow — designed to be repaired, not replaced.', detail:'Terra and Violet homeware ships with spare-part promise: any piece can be re-melted into a new one through the Lumara take-back programme.', grad:'linear-gradient(140deg,#57c98b,#e9b44c)' },
+ { id:8, cat:'Everyday', name:'Playground Surfaces', desc:'Springy Coral tiles cushion falls and shrug off monsoon rain.', detail:'Interlocking Coral tiles absorb impact, drain fast and stay cool underfoot. Demo tiles passed 10,000 flex cycles with no visible wear.', grad:'linear-gradient(140deg,#f2a7c3,#7b6cf0)' },
+];
+export const CATS = ['All','Architecture','Packaging','Mobility','Everyday'];
