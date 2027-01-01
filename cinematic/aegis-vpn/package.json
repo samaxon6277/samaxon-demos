@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "@react-three/fiber": "^9.0.0",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.18",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.172.0",
+    "typescript": "^5.7.0"
+  },
+  "name": "aegis-vpn",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/unpack-assets.mjs && next build",
+    "dev": "node scripts/unpack-assets.mjs && next dev",
+    "start": "next start"
+  },
+  "version": "1.0.0"
+}
