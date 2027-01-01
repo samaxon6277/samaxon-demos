@@ -18,7 +18,7 @@ export default function Technology(){
  return(<div className="page">
   <header className="page-hero"><span className="eyebrow">Technology</span>
    <h1>Five layers.<br/><em>Pull them apart.</em></h1>
-   <p>Drag the slider — smart cap, sensor ring, carbon filter, inner chamber and outer body khul kar alag ho jate hain, har hisse ka naam saath me. Then turn the temperature and watch the label obey.</p></header>
+   <p>Drag the slider — the smart cap, sensor ring, carbon filter, inner chamber and outer body separate and pull apart, each part named as it goes. Then turn the temperature and watch the label obey.</p></header>
   <section className="explode-stage">
    <div className="explode-bottle">
     <div style={{position:'absolute',inset:0,opacity:1-Math.max(0,(ex-55)/45),transition:'opacity .25s linear'}}><BottleCanvas color={color} temp={temp} explodeRef={explode}/></div>
@@ -37,7 +37,7 @@ export default function Technology(){
      <li className={ex>74?'on':''}><b>04 · Inner steel chamber</b><span>Food-grade steel that holds the water.</span></li>
      <li className={ex>88?'on':''}><b>05 · Outer steel body</b><span>Double-wall matte shell, 750 ml.</span></li>
     </ul>
-    <p className="demo-note">Slider ke aakhir me AI-generated exploded photo dikhti hai — har hissa alag, naam ke saath. Demo concept, figures illustrative.</p>
+    <p className="demo-note">At the end of the slider, an AI-generated exploded photograph appears — every part separate, with its name. Demo concept, figures illustrative.</p>
    </div>
   </section>
   <section className="section flush">

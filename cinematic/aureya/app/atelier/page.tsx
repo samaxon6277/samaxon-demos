@@ -3,7 +3,7 @@ import Reveal from "@/components/Reveal";
 
 const STEPS = [
   { n: "01", t: "Sketch", d: "Every piece begins as a pencil line — the curve of a band, the height a stone should sit above the hand." },
-  { n: "02", t: "Wax", d: "A karigar carves the design in wax at true scale. If it does not feel right in wax, it never meets gold." },
+  { n: "02", t: "Wax", d: "An artisan carves the design in wax at true scale. If it does not feel right in wax, it never meets gold." },
   { n: "03", t: "Gold", d: "Champagne gold is cast, filed and polished by hand until the surface holds a reflection like still water." },
   { n: "04", t: "Stone", d: "The centre stone is set in soft claws — held firmly, touched gently — so light enters from every side." },
   { n: "05", t: "Light", d: "Final polish under the atelier lamp. If the piece does not glow in ordinary light, it goes back to the bench." },
@@ -15,12 +15,12 @@ export default function AtelierPage() {
       <section className="page-hero">
         <span className="eyebrow">The Atelier</span>
         <h1>Where hands<br />make light</h1>
-        <p>Fourteen karigar, twenty-seven saal, one rule — no piece is hurried. (Demo story and figures)</p>
+        <p>Fourteen artisans, twenty-seven years, one rule — no piece is hurried. (Demo story and figures)</p>
       </section>
       <section className="section tight">
         <div className="stat-band">
-          <div><b>27</b><span>saal of the house*</span></div>
-          <div><b>14</b><span>karigar at the bench*</span></div>
+          <div><b>27</b><span>years of the house*</span></div>
+          <div><b>14</b><span>artisans at the bench*</span></div>
           <div><b>5</b><span>hands touch every ring*</span></div>
           <div><b>18</b><span>days, sketch to light*</span></div>
         </div>

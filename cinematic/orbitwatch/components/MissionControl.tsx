@@ -23,7 +23,7 @@ const BANDS = [
 const STATUS_COLOR: Record<Sat["status"], string> = { Active: "#3ddc84", Watch: "#ffb020", Critical: "#ff2a1e" };
 
 function RiskGauge({ value }: { value: number }) {
-  // Semicircle gauge, needle sweeps smoothly (CSS transition, no jhatka).
+  // Semicircle gauge; the needle sweeps smoothly (CSS transition, no jerk).
   const angle = -90 + (value / 100) * 180;
   const label = value < 35 ? "LOW" : value < 65 ? "ELEVATED" : value < 85 ? "HIGH" : "SEVERE";
   return (

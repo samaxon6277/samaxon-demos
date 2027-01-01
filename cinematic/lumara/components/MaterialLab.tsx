@@ -53,8 +53,10 @@ export default function MaterialLab(){
  /* springy bend: eases toward the target every frame, soft release */
  const driveBend=()=>{
   cancelAnimationFrame(bendRaf.current);
-  const tick=()=>{
-   bendVal.current+=(bendTarget.current-bendVal.current)*.14;
+  let last=performance.now();
+  const tick=(now:number)=>{
+   const dt=Math.min((now-last)/1000,.05);last=now;
+   bendVal.current+=(bendTarget.current-bendVal.current)*(1-Math.exp(-9*dt));
    if(Math.abs(bendTarget.current-bendVal.current)<.002)bendVal.current=bendTarget.current;
    setBend(bendVal.current);
    if(bendVal.current!==bendTarget.current)bendRaf.current=requestAnimationFrame(tick);

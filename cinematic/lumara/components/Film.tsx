@@ -19,13 +19,13 @@ const Icon=({d,bg}:{d:string;bg:string})=>(<span className="ic" style={{backgrou
 
 export default function Film(){
  const progress=useRef(0); const wrap=useRef<HTMLDivElement>(null);
- const [p,setP]=useState(0); const [ready,setReady]=useState(false); const [load,setLoad]=useState(0);
+ const [p,setP]=useState(0); const [ready,setReady]=useState(false);
  const [mobile,setMobile]=useState(false);
  useEffect(()=>{
-  setMobile(matchMedia('(max-width:760px)').matches);
-  let v=0; const iv=setInterval(()=>{v=Math.min(100,v+Math.random()*22+12);setLoad(Math.floor(v));
-   if(v>=100){clearInterval(iv);setTimeout(()=>setReady(true),240);}},105);
-  return()=>clearInterval(iv);
+  setMobile(matchMedia('(max-width:900px)').matches); /* Portrait tablets too: the shapes sit below the copy. */
+  /* No blocking preloader: copy paints immediately, words rise on mount. */
+  const raf=requestAnimationFrame(()=>requestAnimationFrame(()=>setReady(true)));
+  return()=>cancelAnimationFrame(raf);
  },[]);
  useEffect(()=>{
   gsap.registerPlugin(ScrollTrigger);
@@ -34,10 +34,18 @@ export default function Film(){
   const syncNative=()=>{if(Math.abs(scrollY-lenis.scroll)>240)lenis.scrollTo(scrollY,{immediate:true});};
   addEventListener('scroll',syncNative,{passive:true});
   const raf=(t:number)=>lenis.raf(t*1000);
-  gsap.ticker.add(raf); gsap.ticker.lagSmoothing(0);
+  gsap.ticker.add(raf); /* Default lag smoothing: no jump when returning to the tab. */
+  /* Update React state only when the phase or counter changes — re-rendering
+     the whole hero on every scroll frame was the main source of stutter.
+     The 3D scene reads progress smoothly from the ref on every frame. */
+  let lastKey='';
   const st=ScrollTrigger.create({trigger:wrap.current,start:'top top',end:'bottom bottom',scrub:true,
-   onUpdate:self=>{progress.current=self.progress;setP(prev=>Math.abs(prev-self.progress)>.004?self.progress:prev);}});
-  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.18});
+   onUpdate:self=>{progress.current=self.progress;const q=self.progress;
+    const ph=q<.14?0:q<.38?1:q<.62?2:q<.85?3:4;
+    const c=Math.round(71*Math.min(1,Math.max(0,(q-.36)/.14)));
+    const key=ph+':'+c;
+    if(key!==lastKey){lastKey=key;setP(q);}}});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   return()=>{st.kill();io.disconnect();removeEventListener('scroll',syncNative);gsap.ticker.remove(raf);lenis.destroy();};
  },[]);
@@ -45,10 +53,6 @@ export default function Film(){
  const cnt=(from:number,to:number,a:number,b:number)=>Math.round(from+(to-from)*Math.min(1,Math.max(0,(p-a)/(b-a))));
  const words=['Innovative','material','for','a','sustainable','future'];
  return(<>
-  <div className={`loader${ready?' done':''}`} aria-hidden={ready}>
-   <div><div className="brand">{'LUMARA'.split('').map((c,i)=><span key={i} style={{animationDelay:`${i*.09}s`}}>{c}</span>)}</div>
-   <div className="bar"><i style={{width:`${load}%`}}/></div><p>{load}% · GROWING THE MATERIAL</p></div>
-  </div>
   <div className={`film${ready?' ready':''}`} ref={wrap}>
    <div className="film-sticky">
     <div className="cloud" style={{width:520,height:300,left:'-6%',top:'6%'}}/>

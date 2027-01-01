@@ -1,16 +1,7 @@
-// Shared mutable film state: GSAP ScrollTrigger writes `target`,
-// the image-sequence canvas damps toward it every frame.
-export const film = { target: 0, current: 0, ready: false };
-
-type LenisLike = { stop: () => void; start: () => void };
+// Scroll lock helper (drawer / modal). The hero film itself is a plain
+// full-screen <video> now — no frame-sequence state lives here anymore.
 export function lockScroll(lock: boolean) {
-  if (typeof window === "undefined") return;
-  const lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
-  if (lock) {
-    lenis?.stop();
-    document.body.style.overflow = "hidden";
-  } else {
-    lenis?.start();
-    document.body.style.overflow = "";
-  }
+  if (typeof document === "undefined") return;
+  document.documentElement.style.overflow = lock ? "hidden" : "";
+  document.body.style.overflow = lock ? "hidden" : "";
 }

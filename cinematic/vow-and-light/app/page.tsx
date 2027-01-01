@@ -1,117 +1,109 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { ArtFrame, Reveal, WORKS } from "@/components/ui";
-import SeqCanvas from "@/components/SeqCanvas";
+import HeroVideo from "@/components/HeroVideo";
 
-
-function Counter({ to, suffix, run }: { to: number; suffix: string; run: boolean }) {
+function Counter({ to, suffix }: { to: number; suffix: string }) {
+  const ref = useRef<HTMLElement>(null);
   const [v, setV] = useState(0);
   useEffect(() => {
-    if (!run) return;
-    const obj = { n: 0 };
-    const tween = gsap.to(obj, { n: to, duration: 1.9, ease: "power3.out", onUpdate: () => setV(Math.round(obj.n)) });
-    return () => { tween.kill(); };
-  }, [run, to]);
-  return <>{v.toLocaleString("en-IN")}{suffix}</>;
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / 1800);
+        setV(Math.round(to * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [to]);
+  return <b ref={ref}>{v.toLocaleString("en-IN")}{suffix}</b>;
 }
 
 export default function Home() {
-    const seqRef = useRef(0);
-  const filmRef = useRef<HTMLElement>(null);
-  const [stage, setStage] = useState(0);
   const stripRef = useRef<HTMLDivElement>(null);
   const strip = useRef({ x: 0, tx: 0, down: false, startX: 0, startTx: 0 });
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-    lenis.on("scroll", ScrollTrigger.update);
-    const raf = (t: number) => lenis.raf(t * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-    const st = ScrollTrigger.create({
-      trigger: filmRef.current, start: "top top", end: "bottom bottom", scrub: 0.6,
-      onUpdate: self => {
-        seqRef.current = self.progress;
-        const s = self.progress < 0.3 ? 0 : self.progress < 0.58 ? 1 : self.progress < 0.84 ? 2 : 3;
-        setStage(prev => (prev === s ? prev : s));
-      },
-    });
-    // strip inertia loop
-    let rafId = 0;
-    const loop = () => {
+    let raf = 0;
+    const loop = (t: number) => {
+      lenis.raf(t);
       const s = strip.current;
       s.x += (s.tx - s.x) * 0.085;
-      if (stripRef.current) {
-        const max = Math.max(0, stripRef.current.scrollWidth - stripRef.current.parentElement!.clientWidth + 44);
+      if (stripRef.current && stripRef.current.parentElement) {
+        const max = Math.max(0, stripRef.current.scrollWidth - stripRef.current.parentElement.clientWidth + 44);
         s.tx = Math.max(-max, Math.min(0, s.tx));
         const tilt = Math.max(-9, Math.min(9, (s.tx - s.x) * 0.06));
         stripRef.current.style.transform = `translate3d(${s.x}px,0,0) rotateY(${tilt}deg)`;
       }
-      rafId = requestAnimationFrame(loop);
+      raf = requestAnimationFrame(loop);
     };
-    loop();
-    return () => { st.kill(); gsap.ticker.remove(raf); lenis.destroy(); cancelAnimationFrame(rafId); };
+    raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); lenis.destroy(); };
   }, []);
 
   const stripBy = (dir: number) => { strip.current.tx += dir * 356; };
 
   return (
     <>
-      <section className="film" ref={filmRef} aria-label="Cinematic wedding film">
-        <div className="film-sticky">
-          <div className="film-grid">
-            <div className="film-copy">
-              <div className={`stage ${stage === 0 ? "on" : ""}`}>
-                <p className="kicker">Vow &amp; Light · Wedding Photography</p>
-                <h1>Where light<br /><em>keeps the vow.</em></h1>
-                <p>Elegant destination wedding photography aur film — safed gown, sunehri roshni, safed phool. Scroll karein, ye film aage badhegi. Neeche gallery me Indian celebrations bhi hain — mandap, haldi, reception.</p>
-                <div className="row">
-                  <Link href="/contact" className="btn btn-maroon">Check Your Date</Link>
-                  <Link href="/portfolio" className="btn btn-ghost">Portfolio Dekhein</Link>
-                </div>
-              </div>
-              <div className={`stage ${stage === 1 ? "on" : ""}`}>
-                <p className="kicker">Scene 02 · Golden Hour</p>
-                <h2>Har pal, <em>film jaisa.</em></h2>
-                <p>Arched windows se aati shaam ki roshni, haath me haath — hum pose nahi, asal pal pakadte hain. Roshni, rang aur ehsaas, teeno saath.</p>
-              </div>
-              <div className={`stage ${stage === 2 ? "on" : ""}`}>
-                <p className="kicker">Scene 03 · Demo Numbers</p>
-                <h2>Waadon ka <em>hisaab</em></h2>
-                <div className="counters">
-                  <div className="counter"><b><Counter to={480} suffix="+" run={stage >= 2} /></b><span>Weddings · Demo</span></div>
-                  <div className="counter"><b><Counter to={9} suffix="" run={stage >= 2} /></b><span>Saal · Demo</span></div>
-                  <div className="counter"><b><Counter to={26} suffix="" run={stage >= 2} /></b><span>Sheher · Demo</span></div>
-                </div>
-                <p style={{ marginTop: 18 }}>Ye numbers demo ke liye hain — asal studio apne sachche numbers yahan lagayega.</p>
-              </div>
-              <div className={`stage ${stage === 3 ? "on" : ""}`}>
-                <p className="kicker">Scene 04 · Frames</p>
-                <h2>Aapki kahani,<br /><em>agle frame me.</em></h2>
-                <p>Film ke har frame ki tarah, aapki shaadi ki har tasveer ek kahani banegi.</p>
-                <div className="row">
-                  <Link href="/packages" className="btn btn-gold">Packages Dekhein</Link>
-                  <Link href="/stories" className="btn btn-ghost">Stories Padhein</Link>
-                </div>
-              </div>
-            </div>
-            <div className="film-col">
-              <div className="seq-panel">
-                <SeqCanvas progress={seqRef} range={[0, 0.88]} label="Destination wedding film — bride in white gown and groom in tuxedo holding hands in golden light, scroll to play" />
-                <span className="seq-tag">Scroll — film chalegi</span>
-              </div>
-              <div className="film-caption">
-                <span>Destination wedding film · Scene 0{stage + 1} / 04</span>
-                <span className="demo-tag">Demo Studio · Sample Content</span>
-              </div>
-            </div>
+      <section className="fs-hero" aria-label="Destination wedding film">
+        <HeroVideo label="Destination wedding film — bride in white gown and groom in tuxedo, holding hands in golden light" />
+        <div className="fs-copy">
+          <p className="kicker fs-kicker">Vow &amp; Light · Wedding Photography</p>
+          <h1 className="fs-title">Where light<br /><em>keeps the vow.</em></h1>
+          <p className="fs-sub">Elegant destination wedding photography and film — a white gown, golden light, white flowers. Below, the gallery also holds Indian celebrations — mandap, haldi and reception.</p>
+          <div className="row fs-row">
+            <Link href="/contact" className="btn btn-maroon">Check Your Date</Link>
+            <Link href="/portfolio" className="btn btn-ghost fs-ghost">View Portfolio</Link>
           </div>
-          <div className="film-progress" aria-hidden>{[0, 1, 2, 3].map(i => <b key={i} className={stage === i ? "on" : ""} />)}</div>
+        </div>
+        <div className="fs-meta" aria-hidden="true">Destination wedding film · Demo studio</div>
+        <div className="fs-scrollcue" aria-hidden="true"><i />Scroll</div>
+      </section>
+
+      <div className="page-body">
+      <section className="section">
+        <div className="wrap story-split">
+          <Reveal>
+            <p className="kicker">Golden Hour</p>
+            <h2 className="story-h">Every moment, <em>like a film.</em></h2>
+            <p className="lead" style={{ marginTop: 18 }}>Evening light through arched windows, hand in hand — we do not chase poses, we capture real moments. Light, colour and feeling, all together.</p>
+            <div className="counters">
+              <div className="counter"><Counter to={480} suffix="+" /><span>Weddings · Demo</span></div>
+              <div className="counter"><Counter to={9} suffix="" /><span>Years · Demo</span></div>
+              <div className="counter"><Counter to={26} suffix="" /><span>Cities · Demo</span></div>
+            </div>
+            <p className="muted" style={{ marginTop: 16, fontSize: 14 }}>These numbers are for the demo — a real studio would place its own true figures here.</p>
+          </Reveal>
+          <Reveal>
+            <figure className="story-fig">
+              <img src="/wedding-hero.webp" alt="Bride and groom in golden light at a destination wedding — demo photograph" />
+              <figcaption>Golden hour · demo photo</figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section frames-band">
+        <div className="wrap" style={{ textAlign: "center" }}>
+          <Reveal>
+            <p className="kicker" style={{ display: "inline-block" }}>Frames</p>
+            <h2 className="story-h">Your story, <em>in the next frame.</em></h2>
+            <p className="lead" style={{ margin: "18px auto 30px" }}>Like every frame of a film, every photograph of your wedding will become a story.</p>
+            <div className="row" style={{ display: "flex", gap: 13, flexWrap: "wrap", justifyContent: "center" }}>
+              <Link href="/packages" className="btn btn-gold">View Packages</Link>
+              <Link href="/stories" className="btn btn-ghost">Read Stories</Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -120,8 +112,8 @@ export default function Home() {
           <Reveal>
             <div className="sec-head">
               <p className="kicker">Gallery Film</p>
-              <h2>Frames jo <em>udte hain,</em> pal jo rukte hain</h2>
-              <p className="lead">Drag karke gallery ghumayein. Ye frames Indian celebrations ke hain — lakeside mandap, haldi ki subah, dulhan ka joda aur reception ka pehla dance. Demo photos AI-generated hain.</p>
+              <h2>Frames that <em>float,</em> moments that stay</h2>
+              <p className="lead">Drag to move through the gallery. These frames are from Indian celebrations — a lakeside mandap, a haldi morning, the bridal outfit and the first dance at the reception. Demo photos are AI-generated.</p>
             </div>
           </Reveal>
         </div>
@@ -144,18 +136,18 @@ export default function Home() {
         <div className="wrap strip-nav">
           <button className="arrow-btn" aria-label="Previous frames" onClick={() => stripBy(1)}><svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
           <button className="arrow-btn" aria-label="Next frames" onClick={() => stripBy(-1)}><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
-          <Link href="/portfolio" className="btn btn-ghost btn-sm">Poora Portfolio</Link>
+          <Link href="/portfolio" className="btn btn-ghost btn-sm">Full Portfolio</Link>
         </div>
       </section>
 
       <section className="section dark">
         <div className="wrap split">
           <Reveal>
-            <p className="kicker">Studio Ka Vaada</p>
-            <h2 className="serif" style={{ fontSize: "clamp(34px,5vw,56px)" }}>Hum tasveer nahi,<br /><em style={{ color: "var(--gold2)" }}>ehsaas</em> le jaate hain</h2>
-            <p className="lead" style={{ marginTop: 18 }}>Do photographers, ek cinematographer aur ek hi usool — aap apna din jiyein, hum use hamesha ke liye sambhal lenge.</p>
+            <p className="kicker">The Studio Promise</p>
+            <h2 className="serif" style={{ fontSize: "clamp(34px,5vw,56px)" }}>We take home more than photographs —<br /><em style={{ color: "var(--gold2)" }}>feelings</em> that stay with you</h2>
+            <p className="lead" style={{ marginTop: 18 }}>Two photographers, one cinematographer and a single principle — you live your day, and we preserve it forever.</p>
             <div className="row" style={{ display: "flex", gap: 13, flexWrap: "wrap", marginTop: 26 }}>
-              <Link href="/about" className="btn btn-gold">Studio Se Milein</Link>
+              <Link href="/about" className="btn btn-gold">Meet the Studio</Link>
               <Link href="/reviews" className="btn btn-ghost" style={{ color: "#ffeedd", borderColor: "rgba(255,238,221,.45)", background: "transparent" }}>Sample Reviews</Link>
             </div>
           </Reveal>
@@ -173,12 +165,13 @@ export default function Home() {
         <div className="wrap" style={{ textAlign: "center" }}>
           <Reveal>
             <p className="kicker" style={{ display: "inline-block" }}>Date Enquiry</p>
-            <h2 className="serif" style={{ fontSize: "clamp(36px,5.6vw,64px)", color: "var(--maroon2)" }}>Aapki date <em style={{ color: "var(--maroon)" }}>khaali hai?</em></h2>
-            <p className="lead" style={{ margin: "18px auto 30px" }}>Popular dates pehle book hoti hain. Calendar me apni date chunein aur enquiry bhejein — demo form, koi asal booking nahi.</p>
-            <Link href="/contact" className="btn btn-maroon">Calendar Kholein</Link>
+            <h2 className="serif" style={{ fontSize: "clamp(36px,5.6vw,64px)", color: "var(--maroon2)" }}>Is your date <em style={{ color: "var(--maroon)" }}>still free?</em></h2>
+            <p className="lead" style={{ margin: "18px auto 30px" }}>Popular dates book first. Choose your date in the calendar and send an enquiry — demo form, no real booking.</p>
+            <Link href="/contact" className="btn btn-maroon">Open the Calendar</Link>
           </Reveal>
         </div>
       </section>
+      </div>
     </>
   );
 }

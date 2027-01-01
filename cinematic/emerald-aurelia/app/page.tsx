@@ -1,110 +1,50 @@
 'use client';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useRef } from 'react';
 import { rooms, dining, experiences, testimonials, inr } from '@/lib/data';
 import { ArtScene, Tilt, Reveal, Icon, icons } from '@/components/ui';
-
-const FilmSequence = dynamic(()=>import('@/components/FilmSequence'), { ssr:false });
-
-const fade=(p:number,a:number,b:number,c:number,d:number)=>{
-  if(p<a||p>d) return 0;
-  if(p<b) return (p-a)/(b-a);
-  if(p>c) return 1-(p-c)/(d-c);
-  return 1;
-};
+import HeroVideo from '@/components/HeroVideo';
 
 export default function Home(){
-  const progress=useRef(0);
-  const filmRef=useRef<HTMLElement>(null);
-  const s1=useRef<HTMLDivElement>(null), s2=useRef<HTMLDivElement>(null), s3=useRef<HTMLDivElement>(null), s4=useRef<HTMLDivElement>(null);
-  const barRef=useRef<HTMLElement>(null);
-  const hintRef=useRef<HTMLDivElement>(null);
   const cRooms=useRef<HTMLElement>(null), cAcres=useRef<HTMLElement>(null), cRating=useRef<HTMLElement>(null);
-  const [filmActive,setFilmActive]=useState(true);
   useEffect(()=>{
-    const el=filmRef.current; if(!el) return;
-    const io=new IntersectionObserver(([e])=>setFilmActive(e.isIntersecting),{rootMargin:'80px'});
-    io.observe(el); return ()=>io.disconnect();
-  },[]);
-
-  useEffect(()=>{
-    gsap.registerPlugin(ScrollTrigger);
-    const apply=(p:number)=>{
-      progress.current=p;
-      const set=(el:HTMLDivElement|null,o:number,y=0)=>{ if(el){ el.style.opacity=String(o); el.style.transform=`translateY(${y}px)`; el.style.pointerEvents=o>0.6?'auto':'none'; } };
-      set(s1.current, fade(p,-0.01,0.0,0.09,0.15), (1-fade(p,-0.01,0,0.09,0.15))*-24);
-      set(s2.current, fade(p,0.17,0.22,0.30,0.35), (1-fade(p,0.17,0.22,0.30,0.35))*28);
-      set(s3.current, fade(p,0.39,0.45,0.62,0.68), (1-fade(p,0.39,0.45,0.62,0.68))*28);
-      set(s4.current, fade(p,0.74,0.82,1.01,1.02), (1-fade(p,0.74,0.82,1.01,1.02))*28);
-      if(barRef.current) barRef.current.style.height=`${p*100}%`;
-      if(hintRef.current) hintRef.current.style.opacity=p>0.04?'0':'1';
-      const cp=Math.min(1,Math.max(0,(p-0.43)/0.09));
-      const e=1-Math.pow(1-cp,3);
+    // gentle count-up once, on arrival — no scroll scrubbing
+    const t0=performance.now(), dur=1900;
+    let raf=0;
+    const tick=(t:number)=>{
+      const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
       if(cRooms.current) cRooms.current.textContent=String(Math.round(128*e));
       if(cAcres.current) cAcres.current.textContent=String(Math.round(40*e));
       if(cRating.current) cRating.current.textContent=(4.9*e).toFixed(1);
+      if(p<1) raf=requestAnimationFrame(tick);
     };
-    apply(0);
-    const st=ScrollTrigger.create({
-      trigger:filmRef.current, start:'top top', end:'bottom bottom', scrub:0.6,
-      onUpdate:self=>apply(self.progress),
-    });
-    return ()=>st.kill();
+    raf=requestAnimationFrame(tick);
+    return ()=>cancelAnimationFrame(raf);
   },[]);
 
   return (
     <>
-      {/* ===== THE FILM ===== */}
-      <section className="film" ref={filmRef} aria-label="Emerald Aurelia cinematic resort film">
-        <div className="film-sticky">
-          <div className="film-canvas"><FilmSequence progress={progress} active={filmActive}/></div>
-          <div className="film-captions">
-
-          <div className="film-scene" ref={s1}>
-            <p className="kicker">Luxury Hotel &amp; Resort · Demo</p>
-            <h1>Step inside a palace of <em>light</em></h1>
-            <p>A five-star luxury hotel walkthrough. Scroll — and walk with the camera from the grand chandelier lobby, down the marble corridor, into a sea-view suite.</p>
-            <div className="film-cta">
-              <Link href="/reserve" className="btn btn-gold">Reserve Your Stay <Icon d={icons.arrow} size={16}/></Link>
-              <Link href="/rooms" className="btn btn-ghost">Explore Rooms</Link>
-            </div>
+      {/* ===== FULL-SCREEN FILM HERO ===== */}
+      <section className="hero" aria-label="Emerald Aurelia luxury hotel film">
+        <HeroVideo label="Walking through the Emerald Aurelia grand lobby to a sea-view suite" />
+        <div className="hero-copy" data-hero-fade>
+          <p className="kicker hero-in" style={{animationDelay:'.15s'}}>Luxury Hotel &amp; Resort · Demo</p>
+          <h1 className="hero-in" style={{animationDelay:'.3s'}}>Step inside a palace of <em>light</em></h1>
+          <p className="hero-sub hero-in" style={{animationDelay:'.5s'}}>A five-star walkthrough — from the grand chandelier lobby, down the marble corridor, into a sea-view suite.</p>
+          <div className="film-cta hero-in" style={{animationDelay:'.68s'}}>
+            <Link href="/reserve" className="btn btn-gold">Reserve Your Stay <Icon d={icons.arrow} size={16}/></Link>
+            <Link href="/rooms" className="btn btn-ghost">Explore Rooms</Link>
           </div>
-
-          <div className="film-scene" ref={s2}>
-            <p className="kicker">Scene Two · The Grand Lobby</p>
-            <h2>Marble, gold &amp; <em>chandeliers</em></h2>
-            <p>Through the glass doors and across polished marble, under cascading chandeliers, past the concierge desk. Scroll back and the walk rewinds, frame for frame.</p>
-          </div>
-
-          <div className="film-scene" ref={s3}>
-            <p className="kicker">Scene Three · The Marble Corridor <span className="demo-tag">Demo Values</span></p>
-            <h2>Down the corridor, <em>grand yet personal</em></h2>
-            <div className="film-counters">
-              <div className="counter"><b ref={cRooms}>0</b><span>Rooms &amp; Suites</span></div>
-              <div className="counter"><b ref={cAcres}>0</b><span>Acres of Gardens</span></div>
-              <div className="counter"><b ref={cRating}>0.0</b><span>Guest Rating · Demo</span></div>
-            </div>
-          </div>
-
-          <div className="film-scene" ref={s4}>
-            <p className="kicker">Scene Four · The Sea-View Suite</p>
-            <h2>Your suite faces the <em>sea</em></h2>
-            <p>Down the carpeted corridor, through the suite doors — a king bed, a chandelier, and the ocean filling the window wall.</p>
-            <div className="film-cta">
-              <Link href="/reserve" className="btn btn-gold">Check Availability <Icon d={icons.arrow} size={16}/></Link>
-              <Link href="/experiences" className="btn btn-ghost">See Experiences</Link>
-            </div>
-          </div>
-
-          </div>
-          <div className="scroll-hint" ref={hintRef}>Scroll the film</div>
-          <div className="film-progress"><i ref={barRef} style={{height:'0%'}}/></div>
         </div>
+        <div className="hero-stats" data-hero-fade>
+          <div className="counter"><b ref={cRooms}>0</b><span>Rooms &amp; Suites</span></div>
+          <div className="counter"><b ref={cAcres}>0</b><span>Acres of Gardens</span></div>
+          <div className="counter"><b ref={cRating}>0.0</b><span>Guest Rating · Demo</span></div>
+        </div>
+        <div className="scroll-hint">Scroll</div>
       </section>
 
+      <div className="page-body">
       {/* ===== SUITE DIORAMA ===== */}
       <section className="dark-band">
         <div className="section">
@@ -112,10 +52,10 @@ export default function Home(){
             <div className="section-head">
               <p className="kicker">Inside the Suite</p>
               <h2>The walk ends <em style={{color:'var(--gold2)'}}>at the ocean</em></h2>
-              <p>The final frame of the hotel film — the sea-view suite exactly as the camera finds it at the end of the corridor.</p>
+              <p>The sea-view suite exactly as the camera finds it at the end of the corridor.</p>
             </div>
           </Reveal>
-          <Reveal delay={120}><figure className="suite-still"><picture><source media="(max-width: 768px)" srcSet="/film/mobile/048.webp" /><img src="/film/desktop/096.webp" alt="Emerald Aurelia sea-view luxury suite with king bed and ocean window" loading="lazy" /></picture><figcaption>Sea-view suite · final frame of the walkthrough film · demo</figcaption></figure></Reveal>
+          <Reveal delay={120}><figure className="suite-still"><img src="/film/still-7.6.jpg" alt="Emerald Aurelia sea-view luxury suite with king bed and ocean window" loading="lazy" /><figcaption>Sea-view suite · from the walkthrough film · demo</figcaption></figure></Reveal>
           <div className="suite-points">
             {[
               ['Ocean window wall','Floor-to-ceiling glass frames the sea; evenings arrive in amber, mornings in ivory.'],
@@ -127,14 +67,14 @@ export default function Home(){
           </div>
           <div className="showcase-strip">
             {[
-              [18,'Chandelier Hall','Cascading crystal over marble'],
-              [30,'Lobby Lounge','Designer armchairs, brass & stone'],
-              [52,'The Corridor','Patterned carpet, warm sconces'],
-              [90,'King Suite','Ocean light, tailored bedding'],
+              ['/film/still-1.6.jpg','Chandelier Hall','Cascading crystal over marble'],
+              ['/film/still-2.8.jpg','Lobby Lounge','Designer armchairs, brass & stone'],
+              ['/film/still-4.0.jpg','The Corridor','Patterned carpet, warm sconces'],
+              ['/film/still-6.4.jpg','King Suite','Ocean light, tailored bedding'],
             ].map(([f,t2,d2],i)=>(
-              <Reveal key={t2 as string} delay={i*110}>
+              <Reveal key={t2} delay={i*110}>
                 <figure className="showcase-card">
-                  <picture><source media="(max-width: 768px)" srcSet={`/film/mobile/${String(Math.ceil((f as number)/2)).padStart(3,'0')}.webp`} /><img src={`/film/desktop/${String(f).padStart(3,'0')}.webp`} alt={`${t2} — Emerald Aurelia luxury hotel interior`} loading="lazy" /></picture>
+                  <img src={f} alt={`${t2} — Emerald Aurelia luxury hotel interior`} loading="lazy" />
                   <figcaption><b>{t2}</b><span>{d2}</span></figcaption>
                 </figure>
               </Reveal>
@@ -244,6 +184,7 @@ export default function Home(){
           </div>
         </Reveal>
       </section>
+      </div>
     </>
   );
 }

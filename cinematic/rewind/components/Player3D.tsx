@@ -1,6 +1,6 @@
 "use client";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { RoundedBox, ContactShadows, Float } from "@react-three/drei";
+import { RoundedBox, ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
 import { useMemo, useRef, useState, useEffect } from "react";
 
@@ -17,7 +17,7 @@ type Phys = {
 const newPhys = (): Phys => ({ offsetY: 0, targetY: 0, offsetX: 0, targetX: 0, velY: 0, velX: 0, dragging: false, resetting: false, grab: 0 });
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 /* Soft limit for vertical tilt: free up to ±0.55 rad, then rubber-bands
-   instead of stopping with a hard jhatka. */
+   instead of stopping with a hard jerk. */
 const softTilt = (raw: number) => {
   const a = Math.abs(raw);
   return a <= 0.55 ? raw : Math.sign(raw) * (0.55 + 0.16 * Math.tanh((a - 0.55) / 0.16));
@@ -38,11 +38,12 @@ function labelTexture() {
 
 function Reel({ pos, speed, playing, phys }: { pos: [number, number, number]; speed: number; playing: boolean; phys: React.MutableRefObject<Phys> }) {
   const ref = useRef<THREE.Group>(null);
-  useFrame((_, d) => {
+  useFrame((_, rawD) => {
     if (!ref.current) return;
+    const d = Math.min(rawD, 0.05); /* No reel jump when returning to the tab. */
     /* Reels spin up a little with the drag/fling speed, then settle back. */
     const boost = Math.min(Math.abs(phys.current.velY), 6) * 0.5 + phys.current.grab * 0.6;
-    ref.current.rotation.z -= Math.min(d, 0.1) * ((playing ? speed : speed * 0.12) + boost);
+    ref.current.rotation.z -= d * ((playing ? speed : speed * 0.12) + boost);
   });
   return (
     <group position={pos} ref={ref}>
@@ -71,31 +72,33 @@ function Model({ s, phys, boxRef }: { s: React.MutableRefObject<PlayerState>; ph
   const pcb = useRef<THREE.Group>(null); const back = useRef<THREE.Group>(null); const top = useRef<THREE.Group>(null);
   const [tex, setTex] = useState<THREE.Texture | null>(null);
   const [shell, setShell] = useState("#cfe0c4"); const [cassette, setCassette] = useState("#4d7c4f");
+  const time = useRef(0);
   useEffect(() => { setTex(labelTexture()); }, []);
   useFrame((state, rawD) => {
-    const v = s.current; const t = state.clock.elapsedTime;
-    const d = Math.min(rawD, 0.1); /* tab-switch / hiccup kabhi jump na mare, slow device par slow-motion bhi nahi */
+    const v = s.current;
+    const d = Math.min(rawD, 0.05); /* A tab switch or hiccup must never cause a jump. */
+    time.current += d; const t = time.current;
     const p = phys.current;
     if (p.dragging) {
-      /* Pointer ke saath tight tracking: sirf ek frame ki micro-smoothing,
-         taaki angle bilkul wahi rahe jahan ungli/cursor ne ghumaya. */
-      p.offsetY = THREE.MathUtils.damp(p.offsetY, p.targetY, 55, d);
-      p.offsetX = THREE.MathUtils.damp(p.offsetX, p.targetX, 42, d);
+      /* Tight tracking with the pointer: only one frame of micro-smoothing,
+         so the angle stays exactly where the finger or cursor turned it. */
+      p.offsetY = THREE.MathUtils.damp(p.offsetY, p.targetY, 72, d);
+      p.offsetX = THREE.MathUtils.damp(p.offsetX, p.targetX, 56, d);
     } else if (p.resetting) {
       p.offsetY = THREE.MathUtils.damp(p.offsetY, p.targetY, 4.2, d);
       p.offsetX = THREE.MathUtils.damp(p.offsetX, 0, 4.2, d);
       p.targetX = p.offsetX;
       if (Math.abs(p.targetY - p.offsetY) < 0.001 && Math.abs(p.offsetX) < 0.001) { p.offsetY = p.targetY; p.offsetX = 0; p.resetting = false; }
     } else {
-      /* Inertia: chhodne ke baad velocity se aage ghoomta hai, friction
-         se naram hote-hote rukta hai — achanak band kabhi nahi. */
+      /* Inertia: after release it keeps turning with its velocity, then
+         friction eases it to a stop — it never halts abruptly. */
       if (p.velY !== 0) {
         p.offsetY += p.velY * d;
         p.velY *= Math.exp(-2.05 * d);
         if (Math.abs(p.velY) < 0.03) p.velY = 0;
         p.targetY = p.offsetY;
       }
-      /* Tilt spring se designed angle par wapas aata hai (critically damped). */
+      /* A spring returns the tilt to its designed angle (critically damped). */
       if (p.offsetX !== 0 || p.velX !== 0) {
         p.velX += (-16 * p.offsetX - 7.6 * p.velX) * d;
         p.offsetX += p.velX * d;
@@ -110,11 +113,12 @@ function Model({ s, phys, boxRef }: { s: React.MutableRefObject<PlayerState>; ph
       boxRef.current.dataset.vel = p.velY.toFixed(3);
     }
     if (root.current) {
-      /* Scroll rotation (GSAP scrub se already smooth) + drag angle, seedha
-         jod — purani damp-lag wali rubber feeling khatam. */
+      /* Scroll rotation (already smooth from the GSAP scrub) plus the drag
+         angle, added directly — the old damp-lag rubbery feeling is gone. */
       root.current.rotation.y = v.rotate + p.offsetY;
       root.current.rotation.x = v.tilt + p.offsetX + Math.sin(t * 0.7) * 0.025 * (1 - p.grab);
-      root.current.position.y = Math.sin(t * 1.1) * 0.05 * (1 - p.grab * 0.55);
+      root.current.position.y = Math.sin(t * 1.1) * 0.07 * (1 - p.grab * 0.55);
+      root.current.rotation.z = Math.sin(t * 0.55) * 0.018 * (1 - p.grab);
       const sc = 1 + p.grab * 0.016;
       root.current.scale.set(sc, sc, sc);
     }
@@ -130,8 +134,7 @@ function Model({ s, phys, boxRef }: { s: React.MutableRefObject<PlayerState>; ph
   const glass = useMemo(() => new THREE.MeshPhysicalMaterial({ color: shell, transparent: true, opacity: 0.2, roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, side: THREE.DoubleSide }), [shell]);
   const playing = s.current.playing;
   return (
-    <Float speed={1.2} rotationIntensity={0.06} floatIntensity={0.25}>
-      <group ref={root} rotation={[0.08, -0.35, 0]}>
+    <group ref={root} rotation={[0.08, -0.35, 0]}>
         {/* back shell */}
         <group ref={back}>
           <RoundedBox args={[3.55, 2.35, 0.16]} radius={0.16} position={[0, 0, -0.34]} material={glass} />
@@ -182,15 +185,27 @@ function Model({ s, phys, boxRef }: { s: React.MutableRefObject<PlayerState>; ph
           <mesh position={[1.38, -0.82, 0.58]}><sphereGeometry args={[0.055, 20, 20]} /><meshStandardMaterial color="#ff5a00" emissive="#ff5a00" emissiveIntensity={playing ? 3 : 0.7} /></mesh>
           
         </group>
-      </group>
-    </Float>
+    </group>
   );
 }
 
 export default function Player3D({ state, height = "100%" }: { state: React.MutableRefObject<PlayerState>; height?: string }) {
   const phys = useRef<Phys>(newPhys());
   const boxRef = useRef<HTMLDivElement>(null);
-  /* Ek hi active pointer; doosri ungli drag ko bigaad nahi sakti. */
+  /* Tab hidden or canvas off screen: rendering stops, so two 3D scenes
+     never consume the GPU at the same time. */
+  const [live, setLive] = useState(true);
+  const [mobile] = useState(() => typeof window !== "undefined" && matchMedia("(max-width:760px)").matches);
+  useEffect(() => {
+    let vis = !document.hidden, near = true;
+    const apply = () => setLive(vis && near);
+    const onVis = () => { vis = !document.hidden; apply(); };
+    document.addEventListener("visibilitychange", onVis);
+    const io = new IntersectionObserver(es => { near = es[0].isIntersecting; apply(); }, { rootMargin: "160px" });
+    if (boxRef.current) io.observe(boxRef.current);
+    return () => { document.removeEventListener("visibilitychange", onVis); io.disconnect(); };
+  }, []);
+  /* Only one active pointer; a second finger cannot spoil the drag. */
   const ptr = useRef<{
     id: number; x: number; y: number; startX: number; startY: number;
     intent: "pending" | "drag" | "scroll"; radPerPx: number; rawTilt: number;
@@ -210,21 +225,21 @@ export default function Player3D({ state, height = "100%" }: { state: React.Muta
     const p = phys.current; const a = ptr.current;
     p.dragging = false;
     if (fling && a && a.intent === "drag") {
-      /* Sirf aakhri ~110ms ki raftaar — purani tez movement ka asar nahi,
-         aur pakad kar roka ho to release par koi uchhaal nahi. */
+      /* Only the speed of the last ~110ms counts — earlier fast movement has
+         no effect, and holding it still means no fling on release. */
       const s = a.samples;
       const last = s[s.length - 1];
       const first = s.find(q => last.t - q.t <= 120) || last;
       const dt = (last.t - first.t) / 1000;
       const gap = releaseT - last.t;
       if (dt > 0.02 && gap < 260) {
-        /* Pakad kar roka ho to raftaar naram padti jati hai — achanak
-           cutoff bhi nahi, purani movement ka uchhaal bhi nahi. */
+        /* While held still, the speed eases down gradually — no sudden
+           cutoff and no fling from earlier movement. */
         const decay = Math.exp(-Math.max(0, gap - 40) / 90);
         p.velY = clamp((last.y - first.y) / dt, -8, 8) * decay;
         p.velX = clamp((last.x - first.x) / dt, -3, 3) * decay;
       } else { p.velY = 0; p.velX = 0; }
-      /* Micro-smoothing ka bacha hua gap bhi inertia me ghul jaye, jump nahi. */
+      /* The remaining micro-smoothing gap melts into the inertia too — no jump. */
       p.velY = clamp(p.velY + (p.targetY - p.offsetY) * 14, -8.5, 8.5);
     } else { p.velY = 0; p.velX = 0; p.targetY = p.offsetY; p.targetX = p.offsetX; }
     ptr.current = null;
@@ -240,12 +255,12 @@ export default function Player3D({ state, height = "100%" }: { state: React.Muta
         if (ptr.current) return;
         if (e.pointerType === "mouse" && e.button !== 0) return;
         const p = phys.current;
-        /* Chalti inertia ko pakadna: velocity wahin rukti hai, angle jump nahi karta. */
+        /* Catching moving inertia: the velocity stops right there, the angle does not jump. */
         p.velY = 0; p.velX = 0; p.resetting = false; p.dragging = true;
         p.targetY = p.offsetY; p.targetX = p.offsetX;
         const w = boxRef.current?.clientWidth || window.innerWidth;
-        /* Angle mapping screen size ke hisaab se: phone par pura turn ~520px
-           drag me, badi screen par ~900px me — har device par wahi feel. */
+        /* Angle mapping scaled to screen size: a full turn takes ~520px of
+           drag on a phone and ~900px on a large screen — the same feel everywhere. */
         const radPerPx = (Math.PI * 2) / clamp(w * 0.85, 520, 900);
         ptr.current = {
           id: e.pointerId, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY,
@@ -253,12 +268,12 @@ export default function Player3D({ state, height = "100%" }: { state: React.Muta
           radPerPx, rawTilt: p.offsetX,
           samples: [{ t: performance.now(), y: p.targetY, x: p.targetX }],
         };
-        try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* capture na mile to bhi drag chalega */ }
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* The drag still works even without pointer capture. */ }
       }}
       onPointerMove={e => {
         const a = ptr.current;
         if (!a || e.pointerId !== a.id || a.intent === "scroll") return;
-        /* High-refresh mouse ke beech wale points bhi lo — koi movement miss nahi. */
+        /* Take the intermediate points from a high-refresh mouse too — no movement is missed. */
         const coalesced = e.nativeEvent.getCoalescedEvents?.();
         const events = coalesced && coalesced.length ? coalesced : [e.nativeEvent];
         for (const ev of events) {
@@ -267,11 +282,11 @@ export default function Player3D({ state, height = "100%" }: { state: React.Muta
           if (a.intent === "pending") {
             const tx = ev.clientX - a.startX; const ty = ev.clientY - a.startY;
             if (Math.hypot(tx, ty) < 4) continue;
-            /* Ungli zyada upar-neeche ja rahi hai = page scroll hai, rotation
-               nahi. Browser scroll le lega; hum beech me nahi aayenge. */
+            /* A finger moving mostly up and down means page scrolling, not
+               rotation. The browser takes the scroll; we stay out of the way. */
             if (Math.abs(ty) > Math.abs(tx) * 1.35) { a.intent = "scroll"; phys.current.dragging = false; return; }
             a.intent = "drag";
-            applyDelta(tx, ty, ev.timeStamp); /* shuru ke px bhi ginne jayenge, angle exact rahega */
+            applyDelta(tx, ty, ev.timeStamp); /* The opening pixels count too, so the angle stays exact. */
           } else {
             applyDelta(dx, dy, ev.timeStamp);
           }
@@ -294,13 +309,13 @@ export default function Player3D({ state, height = "100%" }: { state: React.Muta
         else if (e.key === "ArrowDown") { p.velX = clamp(p.velX + 1.6, -3, 3); e.preventDefault(); }
         else if (e.key === "ArrowUp") { p.velX = clamp(p.velX - 1.6, -3, 3); e.preventDefault(); }
       }}>
-      <Canvas dpr={[1, 1.8]} camera={{ position: [0, 0.4, 8.4], fov: 38 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
+      <Canvas frameloop={live ? "always" : "never"} dpr={mobile ? [1, 1.5] : [1, 2]} camera={{ position: [0, 0.4, 8.4], fov: 38 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance", stencil: false }}>
         <ambientLight intensity={0.85} />
         <directionalLight position={[4, 6, 6]} intensity={2.4} />
         <directionalLight position={[-6, 2, -3]} intensity={1.1} color="#ffb37a" />
         <pointLight position={[0, -3, 4]} intensity={12} color="#ff5a00" />
         <Model s={state} phys={phys} boxRef={boxRef} />
-        <ContactShadows position={[0, -1.75, 0]} opacity={0.42} scale={9} blur={2.6} far={3} />
+        <ContactShadows position={[0, -1.75, 0]} opacity={0.42} scale={9} blur={2.6} far={3} resolution={512} />
       </Canvas>
     </div>
   );

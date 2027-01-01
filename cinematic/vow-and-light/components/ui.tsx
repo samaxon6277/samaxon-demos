@@ -87,13 +87,13 @@ export function Chrome({ children }: { children: React.ReactNode }) {
         <div className="wrap foot-grid">
           <div>
             <p className="foot-brand">VOW <i>&amp;</i> LIGHT</p>
-            <p className="muted">Wedding photography studio — demo website. Shaadi ki roshni, waade ki kahani.</p>
+            <p className="muted">Wedding photography studio — demo website. The light of the wedding, the story of the vow.</p>
           </div>
           <div><h4>Explore</h4>{NAV.slice(1, 5).map(([, l, h]) => <Link key={h} href={h}>{l}</Link>)}</div>
           <div><h4>Studio</h4>{NAV.slice(5).map(([, l, h]) => <Link key={h} href={h}>{l}</Link>)}</div>
           <div>
             <h4>Begin</h4>
-            <p className="muted">Apni date pehle check karein — popular wedding dates jaldi book hoti hain.</p>
+            <p className="muted">Check your date first — popular wedding dates book quickly.</p>
             <Link href="/contact" className="btn btn-gold btn-sm">Date Enquiry</Link>
           </div>
         </div>
@@ -112,18 +112,18 @@ export function Chrome({ children }: { children: React.ReactNode }) {
 /* ---------- AI wedding photo frames ---------- */
 export type Work = { id: number; title: string; cat: string; city: string; hue: number; note: string };
 export const WORKS: Work[] = [
-  { id: 1, title: "Golden Hour Vows", cat: "Wedding", city: "Udaipur", hue: 24, note: "Jheel kinare mandap ke neeche shaam ki aakhri roshni — bina pose, sirf pal." },
-  { id: 2, title: "Haldi ki Subah", cat: "Haldi", city: "Jaipur", hue: 46, note: "Genda phool, hasi aur peeli roshni ka tyohar." },
-  { id: 3, title: "Reception ka Pehla Dance", cat: "Reception", city: "Mumbai", hue: 350, note: "Chandeliers ke neeche pehla dance, sabki nazrein aap par." },
-  { id: 4, title: "Lakeside Mandap", cat: "Wedding", city: "Udaipur", hue: 18, note: "Phoolon se saja mandap aur peeche jheel ka kinara." },
-  { id: 5, title: "Chandelier Reception", cat: "Reception", city: "Mumbai", hue: 330, note: "Sunehri roshni me ghira reception hall." },
-  { id: 6, title: "Bride Portrait", cat: "Portrait", city: "Indore", hue: 8, note: "Laal joda, sunehri kinari, aur khamosh muskurahat." },
-  { id: 7, title: "Haldi ki Hasi", cat: "Haldi", city: "Jaipur", hue: 36, note: "Chehre par haldi, aankhon me hasi — sabse sachcha pal." },
-  { id: 8, title: "Mandap ke Phool", cat: "Wedding", city: "Udaipur", hue: 90, note: "Gulab aur gende se saja mandap, golden hour me." },
-  { id: 9, title: "Reception Lights", cat: "Reception", city: "Mumbai", hue: 200, note: "Hazaaron chhoti roshniyon ke beech ek waada." },
-  { id: 10, title: "Dulhan ka Joda", cat: "Portrait", city: "Indore", hue: 280, note: "Haath ki kadhai, purani haveli ki roshni." },
-  { id: 11, title: "Haldi ke Rang", cat: "Haldi", city: "Jaipur", hue: 210, note: "Peela joda, gende ke phool aur parivaar ka shor." },
-  { id: 12, title: "Shaam ki Roshni", cat: "Wedding", city: "Udaipur", hue: 300, note: "Suraj doobne se pehle mandap me ek khamosh pal." },
+  { id: 1, title: "Golden Hour Vows", cat: "Wedding", city: "Udaipur", hue: 24, note: "The last light of evening beneath a lakeside mandap — no poses, only the moment." },
+  { id: 2, title: "Haldi Morning", cat: "Haldi", city: "Jaipur", hue: 46, note: "Marigolds, laughter and a festival of golden-yellow light." },
+  { id: 3, title: "The First Dance", cat: "Reception", city: "Mumbai", hue: 350, note: "The first dance beneath the chandeliers, every eye on you." },
+  { id: 4, title: "Lakeside Mandap", cat: "Wedding", city: "Udaipur", hue: 18, note: "A mandap dressed in flowers, the lake shore behind it." },
+  { id: 5, title: "Chandelier Reception", cat: "Reception", city: "Mumbai", hue: 330, note: "A reception hall wrapped in golden light." },
+  { id: 6, title: "Bride Portrait", cat: "Portrait", city: "Indore", hue: 8, note: "A red bridal outfit, a golden border, and a quiet smile." },
+  { id: 7, title: "Laughter in Haldi", cat: "Haldi", city: "Jaipur", hue: 36, note: "Haldi on the face, laughter in the eyes — the truest moment of all." },
+  { id: 8, title: "Flowers of the Mandap", cat: "Wedding", city: "Udaipur", hue: 90, note: "A mandap dressed in roses and marigolds, in the golden hour." },
+  { id: 9, title: "Reception Lights", cat: "Reception", city: "Mumbai", hue: 200, note: "One vow amid thousands of tiny lights." },
+  { id: 10, title: "The Bridal Outfit", cat: "Portrait", city: "Indore", hue: 280, note: "Hand embroidery in the light of an old haveli." },
+  { id: 11, title: "Colours of Haldi", cat: "Haldi", city: "Jaipur", hue: 210, note: "A yellow outfit, marigold flowers and the joyful noise of family." },
+  { id: 12, title: "Evening Light", cat: "Wedding", city: "Udaipur", hue: 300, note: "A quiet moment in the mandap before the sun sets." },
 ];
 export const CATS = ["All", "Wedding", "Haldi", "Reception", "Portrait"];
 
@@ -170,7 +170,7 @@ export function CustomSelect({ label, value, options, onChange, error }: {
     <div className="field" ref={ref}>
       <label>{label}</label>
       <button type="button" className={`select-btn ${open ? "open" : ""} ${error ? "err" : ""}`} onClick={() => setOpen(o => !o)} aria-haspopup="listbox" aria-expanded={open}>
-        <span className={value ? "" : "ph"}>{value || "Chunein…"}</span>
+        <span className={value ? "" : "ph"}>{value || "Choose…"}</span>
         <svg viewBox="0 0 24 24" aria-hidden><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
       </button>
       {open && (

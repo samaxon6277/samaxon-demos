@@ -107,7 +107,7 @@ h1,h2,h3,.display{font-family:var(--font-display),sans-serif}
 .film-canvas:active{cursor:grabbing}
 .film-vignette{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 42%,transparent 52%,rgba(1,4,18,.72) 100%),
-             linear-gradient(90deg,rgba(2,6,23,.78),transparent 46%)}
+             linear-gradient(90deg,rgba(2,6,23,.82) 0%,rgba(2,6,23,.55) 26%,rgba(2,6,23,.22) 48%,rgba(2,6,23,0) 72%)}
 .scene-copy{position:absolute;z-index:3;left:clamp(20px,6vw,96px);top:50%;transform:translateY(-46%) translateY(34px);
   max-width:min(560px,88vw);opacity:0;pointer-events:none;transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
 .scene-copy.show{opacity:1;transform:translateY(-50%);pointer-events:none}
@@ -439,3 +439,18 @@ p{text-wrap:pretty}
 }
 .nav-links a{padding:6px 0}
 .nav-links a.btn{padding:11px 22px}
+
+/* ===== FULL-SCREEN HERO PASS ===== */
+html{overscroll-behavior-y:none}
+.film-canvas canvas{width:100%!important;height:100%!important}
+/* Legend without a framed panel — part of the website, not a box. */
+.map-legend{border:0;background:none;backdrop-filter:none;padding:2px 0;max-width:480px}
+.map-legend span{text-shadow:0 2px 14px rgba(1,4,18,.9)}
+.scroll-hint i{flex:none}
+.scroll-hint span{white-space:nowrap}
+@media(max-width:860px){
+  .map-legend{background:none;padding:2px 0;gap:6px}
+  .hero-copy{bottom:78px}
+  .scroll-hint{margin-top:20px;font-size:.72rem;letter-spacing:.16em}
+  .hero-sub{font-size:.97rem}
+}

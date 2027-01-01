@@ -9,7 +9,6 @@ import { CITIES, PLANS, FAQS } from "@/lib/data";
 import { ShieldMark } from "@/components/Chrome";
 
 type SceneComp = React.ComponentType;
-const CHECKS = ["Shield geometry", "Digital Earth map", "Server cities placed", "First frame rendered", "Typography loaded"];
 const fmtTime = (s: number) => [s / 3600, (s / 60) % 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, "0")).join(":");
 
 /* ---------------- Working phone mockup ---------------- */
@@ -210,8 +209,6 @@ const FEATURES = [
 
 export default function Home() {
   const [Scene, setScene] = useState<SceneComp | null>(null);
-  const [checks, setChecks] = useState<boolean[]>(CHECKS.map(() => false));
-  const [loaded, setLoaded] = useState(false);
   const [chapter, setChapter] = useState(0);
   const filmRef = useRef<HTMLElement>(null);
   const railRef = useRef<HTMLElement>(null);
@@ -219,32 +216,20 @@ export default function Home() {
   const countriesRef = useRef<HTMLSpanElement>(null);
   const chapterRef = useRef(0);
 
+  /* No blocking preloader: copy paints on first frame, Earth fades in
+     behind it as soon as its texture is ready. */
   useEffect(() => {
     let alive = true;
-    const mark = (i: number) => alive && setChecks((c) => { const n = [...c]; n[i] = true; return n; });
-    mark(0); mark(1); mark(2);
     import("@/components/AegisScene").then((m) => { if (alive) setScene(() => m.default); });
-    document.fonts.ready.then(() => mark(4));
-    const iv = setInterval(() => { if (film.firstFrame) { mark(3); clearInterval(iv); } }, 90);
-    const safety = setTimeout(() => { mark(3); mark(4); }, 3500);
-    return () => { alive = false; clearInterval(iv); clearTimeout(safety); };
+    return () => { alive = false; };
   }, []);
-
-  const doneCount = checks.filter(Boolean).length;
-  useEffect(() => {
-    if (doneCount === CHECKS.length) { const t = setTimeout(() => setLoaded(true), 380); return () => clearTimeout(t); }
-  }, [doneCount]);
-  useEffect(() => {
-    document.body.style.overflow = loaded ? "" : "hidden";
-    return () => { document.body.style.overflow = ""; };
-  }, [loaded]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0);
+    gsap.ticker.add(tick); /* Default lag smoothing: no jump when returning to the tab. */
     const st = ScrollTrigger.create({
       trigger: filmRef.current, start: "top top", end: "bottom bottom", scrub: true,
       onUpdate: (self) => {
@@ -261,21 +246,11 @@ export default function Home() {
     return () => { st.kill(); io.disconnect(); gsap.ticker.remove(tick); lenis.destroy(); film.progress = 0; };
   }, []);
 
-  const pct = Math.round((doneCount / CHECKS.length) * 100);
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   return (
     <>
-      <div className={`loader${loaded ? " done" : ""}`} role="status" aria-label="Loading Aegis VPN">
-        <div className="loader-box">
-          <ShieldMark size={52} />
-          <div className="loader-letters">{"AEGIS".split("").map((l, i) => <span key={i} style={{ animationDelay: `${i * 0.12}s` }}>{l}</span>)}</div>
-          <div className="loader-bar"><i style={{ width: `${pct}%` }} /></div>
-          <p>{CHECKS[Math.min(doneCount, CHECKS.length - 1)]} · {pct}%</p>
-        </div>
-      </div>
-
-      <section className="film" ref={filmRef} aria-label="Aegis VPN scroll story">
+      <section className={`film${Scene ? " ready" : ""}`} ref={filmRef} aria-label="Aegis VPN scroll story">
         <div className="film-sticky">
           <div className="film-canvas">{Scene && <Scene />}</div>
           <div className="film-vignette" />
@@ -286,15 +261,15 @@ export default function Home() {
             <p className="tagline">Fast. <span>Reliable.</span> Safe.</p>
             <p className="hero-sub">That is the real Earth, with Aegis server cities on it. One tap wraps everything you do online in an encrypted shield — no logs, no drama, no settings maze.</p>
             <div className="map-legend" aria-label="How to read the demo map">
-              <span><i className="dot dot-server" />Server city — Mumbai, Singapore, Frankfurt and 9 more, placed by real latitude and longitude</span>
-              <span><i className="dot dot-user" />Gold pulse — people using Aegis there right now (demo activity)</span>
-              <span><i className="dot dot-route" />Blue arc — an encrypted route carrying their traffic</span>
+              <span><i className="dot dot-server" />Server city — 12 cities at real latitude &amp; longitude</span>
+              <span><i className="dot dot-user" />Gold pulse — active users there now (demo)</span>
+              <span><i className="dot dot-route" />Blue arc — encrypted route (demo)</span>
             </div>
             <div className="cta-row">
               <button className="btn btn-primary" onClick={() => scrollTo("phone")}>Try the live demo</button>
               <button className="btn btn-ghost" onClick={() => scrollTo("pricing")}>See pricing</button>
             </div>
-            <p className="scroll-hint"><i /> Scroll — watch a route go anonymous · drag the Earth to spin it</p>
+            <p className="scroll-hint"><i /><span>Scroll — route goes anonymous<span className="hide-m"> · drag the Earth to spin it</span></span></p>
           </div>
 
           <div className={`scene-copy${chapter === 1 ? " show" : chapter > 1 ? " gone" : ""}`}>

@@ -75,7 +75,7 @@ export default function AppointmentPage() {
       <section className="page-hero">
         <span className="eyebrow">Appointment</span>
         <h1>A private<br />viewing</h1>
-        <p>One guest, one karigar, the pieces you are dreaming of — laid out in daylight. Demo booking; no real appointment is created.</p>
+        <p>One guest, one artisan, the pieces you are dreaming of — laid out in daylight. Demo booking; no real appointment is created.</p>
       </section>
       <section className="section tight narrow">
         {done ? (

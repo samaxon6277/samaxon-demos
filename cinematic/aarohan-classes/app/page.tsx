@@ -1,108 +1,75 @@
-'use client';
+"use client";
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CtaBand, I, Reveal } from '../components/ui';
 import { COURSES, GalleryArt } from '../components/pages';
-import SeqCanvas from '../components/SeqCanvas';
+import HeroVideo from '../components/HeroVideo';
 
 const LabCanvas = dynamic(() => import('../components/Scene3D').then(m => m.LabCanvas), { ssr: false });
 
-const CHAPTERS = [
-  { at: 0, eyebrow: 'Aarohan Classes — Demo Website', title: <>Har seedhi,<br /><span className="grad">manzil ke kareeb.</span></>, body: 'JEE, NEET, Boards aur Foundation ke liye teacher-led premium classroom aur personal mentorship — chhote batches, roz practice, har doubt ka jawab. Scroll karo, seedhiyan chadho.' },
-  { at: 0.24, eyebrow: 'Step 01 — Foundation', title: <>Neev mazboot,<br />toh imarat unchi.</>, body: 'Class 8–10 me Maths aur Science ke concept itne saaf ki aage ki har class aasan lage. Ratta nahi — samajh.' },
-  { at: 0.48, eyebrow: 'Step 02 — JEE & NEET', title: <>Mentor saath,<br />focus manzil par.</>, body: 'Physics, Chemistry, Maths, Biology — har chapter ke formula cards, roz DPP aur hafte me do test. Teacher har galti pakadta hai, sudhaarta hai, aage badhata hai.' },
-  { at: 0.72, eyebrow: 'Step 03 — Boards', title: <>Answer-writing hi<br />number laati hai.</>, body: 'Class 10 aur 12 ke liye board pattern ki practice, sample papers aur teen daur revision — exam hall me koi ghabrahat nahi.' },
-  { at: 0.9, eyebrow: 'Manzil — Aarohan', title: <>Upar se nazara<br />kuch aur hi hai.</>, body: 'Neeche ke number demo sample hain — asal institute apne verified aankde yahan dikhayega. Pehli seedhi muft hai: ek free demo class.' },
+const STEPS = [
+  { eyebrow: 'Step 01 — Foundation', title: 'Strong foundations, taller buildings.', body: 'In Classes 8–10, Maths and Science concepts are taught so clearly that every class ahead feels easier. Understanding, not rote learning.' },
+  { eyebrow: 'Step 02 — JEE & NEET', title: 'A mentor beside you, eyes on the goal.', body: 'Physics, Chemistry, Maths and Biology — formula cards for every chapter, daily practice sheets and two tests a week. Your teacher catches every mistake, corrects it and moves you forward.' },
+  { eyebrow: 'Step 03 — Boards', title: 'Answer-writing is what scores marks.', body: 'Board-pattern practice, sample papers and three rounds of revision for Classes 10 and 12 — so there is no nervousness in the exam hall.' },
+  { eyebrow: 'The Summit — Aarohan', title: 'The view from the top is different.', body: 'The numbers below are demo samples — a real institute would show its own verified figures here. The first step is free: one free demo class.' },
 ];
 
-function Film() {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef(0);
-  const [chapter, setChapter] = useState(0);
-  const [counts, setCounts] = useState([0, 0, 0]);
-  const [hint, setHint] = useState(true);
-
+function Count({ to, suffix = '' }: { to: number; suffix?: string }) {
+  const ref = useRef<HTMLElement>(null);
+  const [v, setV] = useState(0);
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const st = ScrollTrigger.create({
-      trigger: wrapRef.current, start: 'top top', end: 'bottom bottom', scrub: 0.6,
-      onUpdate: self => {
-        progressRef.current = self.progress;
-        let ch = 0;
-        CHAPTERS.forEach((c, i) => { if (self.progress >= c.at - 0.04) ch = i; });
-        setChapter(prev => (prev === ch ? prev : ch));
-        setHint(self.progress < 0.03);
-        const t = Math.min(1, Math.max(0, (self.progress - 0.84) / 0.1));
-        const e = 1 - Math.pow(1 - t, 3);
-        setCounts([Math.round(1200 * e), Math.round(12 * e), Math.round(28 * e)]);
-      },
-    });
-    return () => st.kill();
-  }, []);
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / 1700);
+        setV(Math.round(to * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [to]);
+  return <b ref={ref}>{v.toLocaleString('en-IN')}{suffix}</b>;
+}
 
+function Steps() {
   return (
-    <section className="film" ref={wrapRef} aria-label="Aarohan classroom film">
-      <div className="film-sticky">
-        <div className="film-layout">
-        <div className="chapter-col">
-        {CHAPTERS.map((c, i) => (
-          <div key={i} className={`chapter${chapter === i ? ' show' : ''}`} aria-hidden={chapter !== i}>
-            <div className="chapter-in">
-              <div className="chapter-card">
+    <section className="section steps-section">
+      <div className="wrap">
+        <Reveal>
+          <div className="section-head">
+            <span className="eyebrow">Step by Step</span>
+            <h2>From foundation to the summit,<br />every step is clear.</h2>
+          </div>
+        </Reveal>
+        <div className="steps-grid">
+          {STEPS.map((c, i) => (
+            <Reveal key={c.eyebrow} delay={i * 110}>
+              <article className="step-card">
+                <span className="step-num">0{i + 1}</span>
                 <span className="eyebrow">{c.eyebrow}</span>
-                {i === 0 ? <h1>{c.title}</h1> : <h2>{c.title}</h2>}
+                <h3>{c.title}</h3>
                 <p>{c.body}</p>
-                {i === 0 && (
-                  <>
-                    <div className="hero-ctas">
-                      <Link href="/admission" className="btn btn-primary">Free Demo Class {I.arrow}</Link>
-                      <Link href="/courses" className="btn btn-ghost">Courses Dekho</Link>
-                    </div>
-                    <div className="hero-stats">
-                      <div><b>1,200+</b><span>Students*</span></div>
-                      <div><b>12 saal</b><span>Tajurba*</span></div>
-                      <div><b>28</b><span>Chalte batches*</span></div>
-                    </div>
-                    <p className="demo-note">*Demo sample figures — asal institute apne verified aankde dikhayega.</p>
-                  </>
-                )}
-                {i === CHAPTERS.length - 1 && (
-                  <>
-                    <div className="counters">
-                      <div className="counter"><b>{counts[0].toLocaleString('en-IN')}+</b><span>Students (demo sample)</span></div>
-                      <div className="counter"><b>{counts[1]} saal</b><span>Padhane ka tajurba (demo)</span></div>
-                      <div className="counter"><b>{counts[2]}</b><span>Chalte batches (demo)</span></div>
-                    </div>
-                    <div className="hero-ctas">
-                      <Link href="/admission" className="btn btn-amber">Pehli Seedhi Muft — Demo Lo {I.arrow}</Link>
-                    </div>
-                  </>
-                )}
-              </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal>
+          <div className="steps-band">
+            <div className="counters2">
+              <div className="counter2"><Count to={1200} suffix="+" /><span>Students (demo sample)</span></div>
+              <div className="counter2"><Count to={12} suffix=" yrs" /><span>Teaching experience (demo)</span></div>
+              <div className="counter2"><Count to={28} /><span>Running batches (demo)</span></div>
             </div>
+            <Link href="/admission" className="btn btn-amber">First Step Free — Book a Demo {I.arrow}</Link>
           </div>
-        ))}
-        </div>
-        <div className="film-mediacol">
-          <div className="film-panel">
-            <SeqCanvas progress={progressRef} range={[0, 0.92]} label="Demo classroom film — teacher-led lesson, scroll to play" />
-            <span className="panel-caption">Teacher-led premium classroom<small>Demo film · scroll karke lesson aage badhao</small></span>
-          </div>
-          <div className="course-strip" aria-label="Courses">
-            <span><b>JEE</b>Main + Advanced</span>
-            <span><b>NEET</b>NEET-UG</span>
-            <span><b>Boards</b>Class 10 &amp; 12</span>
-            <span><b>Foundation</b>Class 8–10</span>
-          </div>
-        </div>
-        </div>
-        <div className="film-rail" aria-hidden>
-          {CHAPTERS.map((_, i) => <i key={i} className={chapter === i ? 'on' : ''} />)}
-        </div>
-        <div className="scroll-hint" style={{ opacity: hint ? 1 : 0 }}><i />SCROLL KARO</div>
+        </Reveal>
       </div>
     </section>
   );
@@ -113,9 +80,9 @@ function Lab() {
   const rotRef = useRef({ x: 0.08, y: 0.4, vx: 0, vy: 0 });
   const drag = useRef<{ on: boolean; lx: number; ly: number }>({ on: false, lx: 0, ly: 0 });
   const modes: [string, string, string][] = [
-    ['globe', 'Globe', 'Duniya ghumao — Geography se lekar sapno tak, har manzil pehle nazar me aani chahiye.'],
-    ['atom', 'Atom', 'Physics aur Chemistry ka dil — chhoti si cheez, lekin poori duniya isi se bani hai.'],
-    ['book', 'Khuli Kitaab', 'Har page ek nayi seedhi. Kitaab kholo, atom jagao, manzil khud kareeb aayegi.'],
+    ['globe', 'Globe', 'Spin the world — from Geography to your dreams, every goal should first come into view.'],
+    ['atom', 'Atom', 'The heart of Physics and Chemistry — a tiny thing, yet the whole world is built from it.'],
+    ['book', 'Open Book', 'Every page is a new step. Open the book, wake the atom, and the goal draws closer on its own.'],
   ];
   const active = modes.find(m => m[0] === mode)!;
   return (
@@ -127,24 +94,24 @@ function Lab() {
               <div>
                 <span className="eyebrow" style={{ color: '#FCD34D' }}>Knowledge Lab — 3D</span>
                 <div className="section-head" style={{ marginBottom: 24 }}>
-                  <h2>Pakdo, ghumao,<br />khud explore karo.</h2>
-                  <p>{active[2]} Neeche se chuno aur model ko ungli ya mouse se drag karke ghumao.</p>
+                  <h2>Hold it, spin it,<br />explore it yourself.</h2>
+                  <p>{active[2]} Choose below and drag the model with your finger or mouse to spin it.</p>
                 </div>
-                <div className="seg" role="tablist" aria-label="3D model chuno">
+                <div className="seg" role="tablist" aria-label="Choose a 3D model">
                   {modes.map(([id, label]) => (
                     <button key={id} role="tab" aria-selected={mode === id} className={mode === id ? 'on' : ''} onClick={() => setMode(id)}>{label}</button>
                   ))}
                 </div>
                 <ul className="lab-points">
-                  <li><span className="dot">{I.check}</span>Asal 3D model — photo ya video nahi, browser me live banta hai.</li>
-                  <li><span className="dot">{I.check}</span>Drag karne par ghumta hai, chhodne par apni raftaar se rukta hai.</li>
-                  <li><span className="dot">{I.check}</span>Globe, Atom aur Kitaab — teeno Aarohan ki pehchan hain.</li>
+                  <li><span className="dot">{I.check}</span>A real 3D model — not a photo or video; it is built live in your browser.</li>
+                  <li><span className="dot">{I.check}</span>It spins as you drag, and settles with its own momentum when you let go.</li>
+                  <li><span className="dot">{I.check}</span>The Globe, the Atom and the Book — the three symbols of Aarohan.</li>
                 </ul>
               </div>
               <div
                 className="lab-canvas"
                 role="application"
-                aria-label="3D model — drag karke ghumao"
+                aria-label="3D model — drag to spin"
                 onPointerDown={e => { drag.current = { on: true, lx: e.clientX, ly: e.clientY }; (e.target as HTMLElement).setPointerCapture?.(e.pointerId); }}
                 onPointerMove={e => {
                   if (!drag.current.on) return;
@@ -159,7 +126,7 @@ function Lab() {
                 onPointerCancel={() => { drag.current.on = false; }}
               >
                 <LabCanvas mode={mode} rotRef={rotRef} />
-                <span className="lab-hint">DRAG KARKE GHUMAO</span>
+                <span className="lab-hint">DRAG TO SPIN</span>
               </div>
             </div>
           </div>
@@ -172,14 +139,41 @@ function Lab() {
 export default function Home() {
   return (
     <>
-      <Film />
+      <section className="fs-hero" aria-label="Aarohan classroom film">
+        <HeroVideo label="Demo classroom film — teacher-led premium lesson, students learning at their desks" />
+        <div className="fs-copy">
+          <span className="eyebrow fs-eyebrow">Aarohan Classes — Demo Website</span>
+          <h1 className="fs-title">Every step,<br /><span className="grad">closer to the goal.</span></h1>
+          <p className="fs-sub">A teacher-led premium classroom and personal mentorship for JEE, NEET, Boards and Foundation — small batches, daily practice, and an answer to every doubt.</p>
+          <div className="hero-ctas">
+            <Link href="/admission" className="btn btn-amber">Free Demo Class {I.arrow}</Link>
+            <Link href="/courses" className="btn btn-ghost fs-ghost">Explore Courses</Link>
+          </div>
+          <div className="fs-stats" aria-label="Highlights, demo figures">
+            <div><b>1,200+</b><span>Students*</span></div>
+            <div><b>12 yrs</b><span>Experience*</span></div>
+            <div><b>28</b><span>Running batches*</span></div>
+          </div>
+          <p className="fs-note">*Demo sample figures — a real institute would show its own verified numbers.</p>
+        </div>
+        <div className="fs-courses" aria-label="Courses">
+          <span><b>JEE</b>Main + Advanced</span>
+          <span><b>NEET</b>NEET-UG</span>
+          <span><b>Boards</b>Class 10 &amp; 12</span>
+          <span><b>Foundation</b>Class 8–10</span>
+        </div>
+        <div className="fs-scrollcue" aria-hidden="true"><i />Scroll</div>
+      </section>
+
+      <div className="page-body">
+      <Steps />
       <Lab />
       <section className="section" style={{ paddingTop: 30 }}>
         <div className="wrap">
           <div className="section-head">
             <span className="eyebrow">Courses</span>
-            <h2>Apni manzil chuno,<br />seedhi hum banayenge.</h2>
-            <p>Har course me chhota batch, roz practice aur test ke baad sudhaar. Timings aur fees demo sample hain.</p>
+            <h2>Choose your goal,<br />we will build the steps.</h2>
+            <p>Every course has a small batch, daily practice and correction after every test. Timings and fees are demo samples.</p>
           </div>
           <div className="grid2">
             {COURSES.map((c, i) => (
@@ -193,7 +187,7 @@ export default function Home() {
                     {c.batches.map(([b, t]) => <span key={b} className="teal">{b}: {t}</span>)}
                   </div>
                   <Link href="/courses" style={{ display: 'inline-flex', gap: 8, alignItems: 'center', marginTop: 20, color: 'var(--indigo)', fontWeight: 800 }}>
-                    Poori jaankari {I.arrow}
+                    Full details {I.arrow}
                   </Link>
                 </div>
               </Reveal>
@@ -205,31 +199,31 @@ export default function Home() {
       <section className="section" style={{ paddingTop: 20 }}>
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow">Campus jhalak</span>
-            <h2>Rang, roshni aur<br />roz ki mehnat.</h2>
-            <p>Neeche ki tasveerein demo art hain. Poori gallery me bada karke dekho.</p>
+            <span className="eyebrow">Campus Glimpse</span>
+            <h2>Colour, light and<br />daily hard work.</h2>
+            <p>The images below are demo art. Open the full gallery to see them larger.</p>
           </div>
           <div className="gal-grid">
-            {[['Seedhiyon wali subah', 0], ['Atom lab', 1], ['Khuli kitaab', 2]].map(([t, kind]: any, i) => (
+            {[['Morning on the steps', 0], ['Atom lab', 1], ['Open book', 2]].map(([t, kind]: any, i) => (
               <Reveal key={t} delay={i * 100}>
-                <Link href="/gallery" className="gal-tile" style={{ display: 'block' }} aria-label="Gallery kholo">
+                <Link href="/gallery" className="gal-tile" style={{ display: 'block' }} aria-label="Open gallery">
                   <span className="art"><GalleryArt kind={kind} seed={i} /></span>
-                  <span className="gal-cap"><b>{t}</b><span>Demo art — gallery me dekho</span></span>
+                  <span className="gal-cap"><b>{t}</b><span>Demo art — view in gallery</span></span>
                 </Link>
               </Reveal>
             ))}
           </div>
           <div className="grid3" style={{ marginTop: 26 }}>
             {[
-              [I.users, 'linear-gradient(140deg,#6C60EB,#4F46E5)', 'Faculty se milo', 'Demo profiles ke saath teachers ka tareeka samjho.', '/faculty'],
-              [I.trophy, 'linear-gradient(140deg,#FBBF24,#F59E0B)', 'Results — saaf baat', 'Demo sample, koi nakli topper ya rank ka daava nahi.', '/results'],
-              [I.target, 'linear-gradient(140deg,#14B8A6,#0D9488)', 'Fees & Scholarships', 'Demo fees aur scholarship ke niyam saaf shabdon me.', '/fees'],
+              [I.users, 'linear-gradient(140deg,#6C60EB,#4F46E5)', 'Meet the faculty', 'See how our teachers teach, through demo profiles.', '/faculty'],
+              [I.trophy, 'linear-gradient(140deg,#FBBF24,#F59E0B)', 'Results — stated plainly', 'Demo samples — no fake topper or rank claims.', '/results'],
+              [I.target, 'linear-gradient(140deg,#14B8A6,#0D9488)', 'Fees & Scholarships', 'Demo fees and scholarship rules, in plain words.', '/fees'],
             ].map(([icon, bg, t, d, href]: any, i) => (
               <Reveal key={t} delay={i * 110}>
                 <Link href={href} className="card" style={{ display: 'block', height: '100%' }}>
                   <div className="ic" style={{ background: bg }}>{icon}</div>
                   <h3>{t}</h3><p>{d}</p>
-                  <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center', marginTop: 16, color: 'var(--indigo)', fontWeight: 800 }}>Kholo {I.arrow}</span>
+                  <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center', marginTop: 16, color: 'var(--indigo)', fontWeight: 800 }}>Open {I.arrow}</span>
                 </Link>
               </Reveal>
             ))}
@@ -237,6 +231,7 @@ export default function Home() {
         </div>
       </section>
       <CtaBand />
+      </div>
     </>
   );
 }

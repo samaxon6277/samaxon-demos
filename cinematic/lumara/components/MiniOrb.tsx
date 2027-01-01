@@ -1,6 +1,6 @@
 'use client';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
@@ -23,14 +23,14 @@ const SATS=[
 ];
 function Orb({color,temp}:{color:string;temp?:number}){
  useStudioEnv();
- const g=useRef<THREE.Group>(null!); const mat=useRef<THREE.MeshPhysicalMaterial>(null!);
+ const g=useRef<THREE.Group>(null!); const mat=useRef<THREE.MeshPhysicalMaterial>(null!); const time=useRef(0);
  const satRefs=useRef<Record<string,THREE.Group|null>>({});
  const {gl,camera}=useThree();
  const target=useRef(new THREE.Color(color)); target.current.set(color);
  const pointer=useRef({x:0,y:0,active:false,burst:0});
  const fish=useRef<Record<string,Fish>>({});
  const tmp=useMemo(()=>({ray:new THREE.Raycaster(),plane:new THREE.Plane(new THREE.Vector3(0,0,1),0),
-  hit:new THREE.Vector3(),dir:new THREE.Vector3(),tan:new THREE.Vector3(),ndc:new THREE.Vector2(),wb:new THREE.Vector3(),lo:new THREE.Vector3()}),[]);
+  hit:new THREE.Vector3(),dir:new THREE.Vector3(),tan:new THREE.Vector3(),ndc:new THREE.Vector2(),wb:new THREE.Vector3(),lo:new THREE.Vector3(),mo:new THREE.Vector3()}),[]);
  useEffect(()=>{
   const el=gl.domElement;
   const set=(e:PointerEvent)=>{
@@ -47,7 +47,7 @@ function Orb({color,temp}:{color:string;temp?:number}){
   return()=>{removeEventListener('pointermove',move);removeEventListener('pointerdown',down);};
  },[gl]);
  useFrame((s,rawDt)=>{
-  const dt=Math.min(rawDt,.033);const t=s.clock.elapsedTime;
+  const dt=Math.min(rawDt,.033);time.current+=dt;const t=time.current;
   const ptr=pointer.current;
   let havePtr=false;
   if(ptr.active){
@@ -55,11 +55,11 @@ function Orb({color,temp}:{color:string;temp?:number}){
    if(tmp.ray.ray.intersectPlane(tmp.plane,tmp.hit))havePtr=true;
   }
   /* same fish physics as the hero: dart away, soft spring home */
-  const mainOff=new THREE.Vector3();
+  const mainOff=tmp.mo.set(0,0,0); /* No per-frame allocation. */
   SATS.forEach((sat,idx)=>{
    const f=fish.current[sat.key]??(fish.current[sat.key]={off:new THREE.Vector3(),vel:new THREE.Vector3()});
-   const steps=Math.min(7,Math.max(1,Math.round(rawDt/.016)));
-   const sdt=Math.min(rawDt,.12)/steps;
+   const steps=Math.min(7,Math.max(1,Math.round(dt/.016)));
+   const sdt=dt/steps;
    for(let step=0;step<steps;step++){
    /* satellite bases orbit with the group: work in world space, convert back */
    tmp.wb.copy(sat.base).applyAxisAngle(YAXIS,g.current.rotation.y);
@@ -108,7 +108,19 @@ function Orb({color,temp}:{color:string;temp?:number}){
  </group>);
 }
 export default function MiniOrb({color,temp}:{color:string;temp?:number}){
- return(<Canvas dpr={[1.25,2]} camera={{position:[0,0,5.4],fov:44,near:.1,far:40}}
+ const [live,setLive]=useState(true); const host=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  let vis=!document.hidden,near=true;
+  const apply=()=>setLive(vis&&near);
+  const onVis=()=>{vis=!document.hidden;apply();};
+  document.addEventListener('visibilitychange',onVis);
+  const io=new IntersectionObserver(es=>{near=es[0].isIntersecting;apply();},{rootMargin:'120px'});
+  if(host.current)io.observe(host.current);
+  return()=>{document.removeEventListener('visibilitychange',onVis);io.disconnect();};
+ },[]);
+ const mobile=typeof window!=='undefined'&&matchMedia('(max-width:760px)').matches;
+ return(<div ref={host} style={{position:'absolute',inset:0}}><Canvas frameloop={live?'always':'never'}
+  dpr={mobile?[1,1.5]:[1,2]} camera={{position:[0,0,5.4],fov:44,near:.1,far:40}}
   gl={{antialias:true,alpha:true,powerPreference:'high-performance',stencil:false}}
   onCreated={({gl})=>{gl.toneMappingExposure=1.05;}}>
   <ambientLight intensity={.55}/><hemisphereLight args={['#ffffff','#9fd8c9',.75]}/>
@@ -116,5 +128,5 @@ export default function MiniOrb({color,temp}:{color:string;temp?:number}){
   <directionalLight position={[-6,-2,4]} intensity={1} color="#bfe6ff"/>
   <directionalLight position={[-3,5,-6]} intensity={.8} color="#ffffff"/>
   <Orb color={color} temp={temp}/>
- </Canvas>);
+ </Canvas></div>);
 }

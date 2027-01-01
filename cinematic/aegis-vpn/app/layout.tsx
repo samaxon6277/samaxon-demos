@@ -14,6 +14,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <head>
+        <link rel="preload" as="image" href="/earth-texture.webp" />
+      </head>
       <body>
         <Nav />
         <main>{children}</main>

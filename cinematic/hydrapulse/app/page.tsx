@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import Film from '@/components/Film';
+import Film, { StorySections } from '@/components/Film';
 import Lab from '@/components/Lab';
 import { COLORS, useStore } from '@/components/store';
 
@@ -15,6 +15,8 @@ export default function Home(){
  const {color,setColor,add,setBagOpen}=useStore();const [added,setAdded]=useState(false);
  return(<>
   <Film/>
+  <div className="page-body">
+  <StorySections/>
   <section className="section lab-section">
    <div className="section-head"><span className="eyebrow">Hands on</span>
     <h2>Do not just watch it.<br/><em>Turn the temperature.</em></h2></div>
@@ -34,7 +36,7 @@ export default function Home(){
    <div className="shop-band-copy">
     <span className="eyebrow">Smart Bottle Pro · 750 ml</span>
     <h2>Yours for <em>$69</em><small> demo price</small></h2>
-    <p>Pick a finish — the bottle in the film above changes with you. Add it to the bag and try the demo checkout.</p>
+    <p>Pick a finish and add it to the bag and try the demo checkout.</p>
     <div className="swatches" role="radiogroup" aria-label="Bottle colour">
      {COLORS.map(c=><button key={c.id} role="radio" aria-checked={color===c.id} aria-label={`Colour ${c.name}`}
        className={color===c.id?'sw on':'sw'} style={{background:`linear-gradient(150deg,${c.sw},${c.dark})`}} onClick={()=>setColor(c.id)}/>)}
@@ -52,5 +54,6 @@ export default function Home(){
     <div><b>USB-C</b><span>cap charging · demo</span></div>
    </div>
   </section>
+  </div>
  </>);
 }

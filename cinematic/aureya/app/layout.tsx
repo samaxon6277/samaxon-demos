@@ -15,7 +15,7 @@ const sans = Inter({
 export const metadata: Metadata = {
   title: "AUREYA — Luxury Jewellery (Demo)",
   description:
-    "A luxury jewellery house: diamond rings, gold haar, earrings and bridal sets in premium photography. Demo site — all prices are sample content.",
+    "A luxury jewellery house: diamond rings, gold necklaces, earrings and bridal sets in premium photography. Demo site — all prices are sample content.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

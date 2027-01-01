@@ -12,7 +12,7 @@ export default function Nav(){
    const y=scrollY;setScrolled(y>40);
    const dy=y-lastY.current;lastY.current=y;
    if(openRef.current||y<140){setHidden(false);accum.current=0;return;}
-   // accumulate in one direction so tiny jitter never flips the bar (zero jhatka)
+   // Accumulate in one direction so tiny jitter never flips the bar (zero jerk).
    accum.current=(Math.sign(dy)===Math.sign(accum.current))?accum.current+dy:dy;
    if(accum.current>26)setHidden(true);
    else if(accum.current<-14)setHidden(false);

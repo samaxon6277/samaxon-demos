@@ -1,6 +1,6 @@
 :root{--sage:#c9d6c0;--sage2:#aebfa3;--paper:#eef2e6;--ink:#101410;--orange:#ff5a00;--cream:#fff8ec}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scrollbar-width:none}
+html{scroll-behavior:auto;scrollbar-width:none;overscroll-behavior-y:none}
 ::-webkit-scrollbar{display:none;width:0;height:0}
 body{margin:0;background:var(--sage);color:var(--ink);font-family:var(--font-body),system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -178,3 +178,22 @@ p{text-wrap:pretty}
   .cardsSection{padding-top:80px;padding-bottom:80px}
 }
 @media(prefers-reduced-motion:reduce){.recDot{animation:none}}
+
+/* ===== FULL-SCREEN HERO PASS — liked design preserved ===== */
+.blueprintInner{width:min(1720px,94vw);grid-template-columns:.9fr 1.1fr}
+.blueprintInner h1{font-size:clamp(60px,7.4vw,140px)}
+.blueprintSvg{max-height:78svh}
+.canvasBox canvas{width:100%!important;height:100%!important}
+@media(max-width:900px){
+  .blueprintInner{gap:14px;padding-top:84px}
+  .blueprintInner h1{font-size:clamp(44px,12.5vw,64px)}
+  .blueprintInner p{display:block;font-size:15px;line-height:1.6;max-width:340px}
+  .blueprintSvg{max-height:36svh;width:100%}
+  .percent{font-size:44px}
+}
+
+@media(max-width:900px){
+  .blueprintInner{grid-template-columns:1fr}
+  .waveMeta{flex-wrap:nowrap;gap:12px}
+  .waveMeta span{white-space:nowrap}
+}

@@ -15,15 +15,15 @@ export default function Nav() {
       const dy = y - lastY.current;
       lastY.current = y;
       if (y < 90) { accum.current = 0; setHidden(false); return; }
-      /* Direction tabhi badlo jab movement pakka ho — chhote jhatke par
-         navbar upar-neeche nachta nahi rahega. */
+      /* Change direction only once the movement is definite, so the navbar
+         does not dance up and down on small jitters. */
       if ((dy > 0) !== (accum.current > 0)) accum.current = 0;
       accum.current += dy;
       if (accum.current > 10 && y > 160) { setHidden(true); accum.current = 0; }
       else if (accum.current < -8) { setHidden(false); accum.current = 0; }
     };
-    /* rAF par nirbhar nahi: slow device / busy main thread par bhi navbar
-       scroll ke saath turant react kare. 32ms throttle + trailing update. */
+    /* Not dependent on rAF: even on a slow device or busy main thread, the
+       navbar reacts to scrolling immediately. 32ms throttle plus trailing update. */
     const on = () => {
       const wait = 32 - (performance.now() - lastRun.current);
       if (wait <= 0) update();

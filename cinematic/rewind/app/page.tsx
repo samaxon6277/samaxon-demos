@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { PlayerState } from "@/components/Player3D";
-const Player3D = dynamic(() => import("@/components/Player3D"), { ssr: false, loading: () => <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", fontFamily: "var(--font-mono)", letterSpacing: ".3em" }}>LOADING 3D…</div> });
+const Player3D = dynamic(() => import("@/components/Player3D"), { ssr: false, loading: () => <div aria-hidden="true" style={{ position: "absolute", inset: 0 }} /> });
 
 const mk = (): PlayerState => ({ rotate: -0.4, tilt: 0.08, explode: 0, playing: true, shell: "#cfe0c4", cassette: "#4d7c4f", drag: 0 });
 
@@ -28,9 +28,10 @@ export default function Home() {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     const drawWave = (p: number) => {
       const cv = waveRef.current; if (!cv) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 760 ? 1.5 : 2);
       const w = cv.clientWidth, h = cv.clientHeight;
       if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
       const x = cv.getContext("2d")!; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
@@ -56,7 +57,7 @@ export default function Home() {
           if (pctRef.current) pctRef.current.textContent = `${String(Math.round(p * 100)).padStart(3, "0")}%`;
           if (barRef.current) barRef.current.style.width = `${p * 100}%`;
           svgRef.current?.querySelectorAll<SVGGeometryElement>(".draw").forEach((el, i, all) => {
-            const local = Math.min(1, Math.max(0, 0.34 + p * 0.98 - (i / all.length) * 0.58));
+            const local = Math.min(1, Math.max(0, 0.58 + p * 1.05 - (i / all.length) * 0.55));
             el.style.strokeDashoffset = String(100 - local * 100);
           });
           svgRef.current?.querySelectorAll<SVGElement>(".fadeIn").forEach(el => { el.style.opacity = String(Math.min(1, Math.max(0, (p - 0.55) * 2.4))); });
@@ -64,7 +65,7 @@ export default function Home() {
       });
       /* initial blueprint seed: hero right side is never blank at 000% */
       svgRef.current?.querySelectorAll<SVGGeometryElement>(".draw").forEach((el, i, all) => {
-        const local = Math.min(1, Math.max(0, 0.34 - (i / all.length) * 0.58));
+        const local = Math.min(1, Math.max(0, 0.58 - (i / all.length) * 0.55));
         el.style.strokeDashoffset = String(100 - local * 100);
       });
       ScrollTrigger.create({
@@ -104,7 +105,9 @@ export default function Home() {
     return () => { window.removeEventListener("resize", onResize); ctx.revert(); };
   }, []);
 
-  const drawProps = { className: "draw", pathLength: 100, strokeDasharray: 100, strokeDashoffset: 84, fill: "none", stroke: "#101410", strokeWidth: 2.4 } as const;
+  const drawProps = { className: "draw", pathLength: 100, strokeDasharray: 100, fill: "none", stroke: "#101410", strokeWidth: 2.4 } as const;
+  /* First paint is the seeded drawing, so there is no jump when JS arrives. */
+  const seed = (i: number) => 100 - Math.min(1, Math.max(0, 0.58 - (i / 17) * 0.55)) * 100;
 
   return <>
     {/* SCENE 1 — BLUEPRINT */}
@@ -120,25 +123,25 @@ export default function Home() {
             <div className="waveMeta"><span>DWG No. RW-90</span><span>Scale 1:1</span></div>
           </div>
           <svg ref={svgRef} className="blueprintSvg" viewBox="0 0 640 460" role="img" aria-label="Blueprint drawing of the Rewind cassette player">
-            <rect {...drawProps} x="70" y="70" width="500" height="320" rx="34" />
-            <rect {...drawProps} x="105" y="105" width="430" height="215" rx="24" stroke="#ff5a00" />
-            <rect {...drawProps} x="160" y="140" width="320" height="105" rx="52" />
-            <circle {...drawProps} cx="225" cy="192" r="42" />
-            <circle {...drawProps} cx="415" cy="192" r="42" />
-            <circle {...drawProps} cx="225" cy="192" r="13" stroke="#ff5a00" />
-            <circle {...drawProps} cx="415" cy="192" r="13" stroke="#ff5a00" />
-            <path {...drawProps} d="M225 192 L415 192" strokeDasharray="100" />
-            <path {...drawProps} d="M110 70 L110 38 M530 70 L530 38 M110 48 L530 48" strokeWidth={1.4} />
-            <path {...drawProps} d="M70 390 L38 390 M70 70 L38 70 M48 70 L48 390" strokeWidth={1.4} />
-            {[150, 225, 300, 375, 450].map(x => <rect key={x} {...drawProps} x={x} y="34" width="52" height="26" rx="7" stroke={x === 300 ? "#ff5a00" : "#101410"} />)}
+            <rect {...drawProps} strokeDashoffset={seed(0)} x="70" y="70" width="500" height="320" rx="34" />
+            <rect {...drawProps} strokeDashoffset={seed(1)} x="105" y="105" width="430" height="215" rx="24" stroke="#ff5a00" />
+            <rect {...drawProps} strokeDashoffset={seed(2)} x="160" y="140" width="320" height="105" rx="52" />
+            <circle {...drawProps} strokeDashoffset={seed(3)} cx="225" cy="192" r="42" />
+            <circle {...drawProps} strokeDashoffset={seed(4)} cx="415" cy="192" r="42" />
+            <circle {...drawProps} strokeDashoffset={seed(5)} cx="225" cy="192" r="13" stroke="#ff5a00" />
+            <circle {...drawProps} strokeDashoffset={seed(6)} cx="415" cy="192" r="13" stroke="#ff5a00" />
+            <path {...drawProps} strokeDashoffset={seed(7)} d="M225 192 L415 192" strokeDasharray="100" />
+            <path {...drawProps} strokeDashoffset={seed(8)} d="M110 70 L110 38 M530 70 L530 38 M110 48 L530 48" strokeWidth={1.4} />
+            <path {...drawProps} strokeDashoffset={seed(9)} d="M70 390 L38 390 M70 70 L38 70 M48 70 L48 390" strokeWidth={1.4} />
+            {[150, 225, 300, 375, 450].map((x, bi) => <rect key={x} {...drawProps} strokeDashoffset={seed(10 + bi)} x={x} y="34" width="52" height="26" rx="7" stroke={x === 300 ? "#ff5a00" : "#101410"} />)}
             
             <g className="fadeIn" opacity="0" fontFamily="monospace" fontSize="17" fill="#101410">
               <text x="252" y="42">500 mm</text><text x="8" y="238" transform="rotate(-90 18 238)">320 mm</text>
               <text x="118" y="362" fontWeight="bold">REWIND · CHROME 90 · SIDE A</text>
               <text x="430" y="428" fill="#ff5a00" fontWeight="bold">TOL ±0.1</text>
             </g>
-            <path {...drawProps} d="M480 320 L560 415" stroke="#ff5a00" strokeWidth={1.6} />
-            <circle {...drawProps} cx="480" cy="320" r="7" stroke="#ff5a00" />
+            <path {...drawProps} strokeDashoffset={seed(15)} d="M480 320 L560 415" stroke="#ff5a00" strokeWidth={1.6} />
+            <circle {...drawProps} strokeDashoffset={seed(16)} cx="480" cy="320" r="7" stroke="#ff5a00" />
           </svg>
         </div>
         <div className="scrollHint">Scroll</div>

@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import Configurator from '@/components/Configurator';
 import {COLLECTIONS,inr} from '@/lib/data';
-import GownFilm from '@/components/GownFilm';
+import HeroVideo from '@/components/HeroVideo';
 const NOTES=[
  {name:'Mulberry Silk',note:'Liquid drape · 19 momme · soft sheen',grad:'linear-gradient(135deg,#7c3aed,#2e1065)'},
  {name:'Royal Brocade',note:'Raised gold motifs woven into cloth',grad:'repeating-linear-gradient(45deg,#92400e 0 10px,#451a03 10px 20px)'},
@@ -13,79 +13,59 @@ const NOTES=[
  {name:'Duchess Satin',note:'Sculptural firmness, architectural fall',grad:'linear-gradient(120deg,#efe6d8,#b8862f)'},
 ];
 export default function Home(){
- const film=useRef(0);
  const wrap=useRef<HTMLDivElement>(null);
  useEffect(()=>{
   gsap.registerPlugin(ScrollTrigger);
   const ctx=gsap.context(()=>{
-   const tl=gsap.timeline({scrollTrigger:{trigger:wrap.current,start:'top top',end:'bottom bottom',scrub:0.6,
-     onUpdate:self=>{film.current=self.progress;
-       const bar=document.querySelector('.film-progress i') as HTMLElement|null;
-       if(bar)bar.style.width=(self.progress*100)+'%';}}});
-   tl.to('.ov-hero',{opacity:0,y:-60,duration:0.16,ease:'power2.in'},0.1)
-     .fromTo('.ov-orbit',{opacity:0,y:50},{opacity:1,y:0,duration:0.14,ease:'power2.out'},0.24)
-     .to('.ov-orbit',{opacity:0,y:-50,duration:0.12,ease:'power2.in'},0.5)
-     .fromTo('.ov-notes',{opacity:0,x:70},{opacity:1,x:0,duration:0.16,ease:'power2.out'},0.64)
-     .fromTo('.note-card',{opacity:0,x:60},{opacity:1,x:0,duration:0.1,stagger:0.035,ease:'power2.out'},0.66)
-     .to('.scroll-hint',{opacity:0,duration:0.08},0.06)
-     .to({},{duration:0.16},0.84);
-   const nums=[{el:'#c2',to:10},{el:'#c3',to:48}];
-   nums.forEach(({el,to})=>{
-    const o={v:0};
-    gsap.to(o,{v:to,ease:'none',scrollTrigger:{trigger:wrap.current,start:'22% top',end:'52% top',scrub:0.6},
-      onUpdate:()=>{const n=document.querySelector(el);if(n)n.textContent=String(Math.round(o.v));}});
-   });
    gsap.utils.toArray<HTMLElement>('.reveal').forEach((el,i)=>{
-    gsap.fromTo(el,{opacity:0,y:40},{opacity:1,y:0,duration:1.1,ease:'expo.out',delay:(i%3)*0.07,
-      scrollTrigger:{trigger:el,start:'top 86%'}});
+    gsap.fromTo(el,{opacity:0,y:44},{opacity:1,y:0,duration:1.15,ease:'expo.out',delay:(i%3)*0.07,
+      scrollTrigger:{trigger:el,start:'top 88%'}});
+   });
+   // counters count up once when they arrive — nothing is scroll-scrubbed
+   [{el:'#c2',to:10},{el:'#c3',to:48}].forEach(({el,to})=>{
+    const o={v:0};
+    gsap.to(o,{v:to,duration:1.8,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 92%',once:true},
+      onUpdate:()=>{const n=document.querySelector(el);if(n)n.textContent=String(Math.round(o.v));}});
    });
   },wrap);
   return()=>ctx.revert();
  },[]);
- return <>
-  <div className="film-wrap" ref={wrap}>
-   <div className="film-sticky">
-    <div className="film-bigtext" aria-hidden="true"><span>ATELIER</span><span className="fill">NOIR</span></div>
-    <div className="film-canvas">
-     <picture>
-      <source media="(max-width:760px)" srcSet="/frames/gown-m/frame-001.webp"/>
-      <img className="gown-poster" src="/frames/gown-d/frame-001.webp" alt="" fetchPriority="high"/>
-     </picture>
-     <GownFilm progress={film}/>
+ return <div ref={wrap}>
+  {/* ===== FULL-SCREEN FILM HERO ===== */}
+  <section className="hero" aria-label="Atelier Noir couture film">
+   <HeroVideo label="Camera slowly orbiting a designer evening gown with gold embroidery"/>
+   <div className="hero-copy" data-hero-fade>
+    <p className="eyebrow hero-in" style={{animationDelay:'.15s'}}>Atelier Noir · Couture Film</p>
+    <h1 className="hero-in" style={{animationDelay:'.3s'}}>Real cloth. Real light.<br/>One slow <em>orbit.</em></h1>
+    <p className="hero-sub hero-in" style={{animationDelay:'.5s'}}>The camera circles a designer evening gown, gold embroidery catching the light fold by fold. Then design your own below.</p>
+    <div className="ov-actions hero-in" style={{animationDelay:'.68s'}}>
+      <a className="btn-primary" href="#studio">Enter the 3D Studio</a>
+      <Link className="btn-ghost" href="/collections">View Collections</Link>
     </div>
-    <div className="film-captions">
-    <div className="film-overlay ov-hero">
-     <p className="eyebrow">Couture Film · Scroll the Orbit</p>
-     <h1>Real cloth. Real light. One slow orbit.</h1>
-     <p>Scroll — the camera circles a designer evening gown, gold embroidery catching the light fold by fold. Scroll back and it rewinds just as smoothly. Then design your own below.</p>
-     <div className="ov-actions">
-       <a className="btn-primary" href="#studio">Enter the 3D Studio</a>
-       <Link className="btn-ghost" href="/collections">View Collections</Link>
-     </div>
-    </div>
-    <div className="film-overlay ov-orbit">
-     <p className="eyebrow">The Light Journey</p>
-     <h2>One garment. Every angle, honest.</h2>
-     <p>Hand-finished folds, sheen that answers the light — every angle of the cloth checked honestly before cutting begins.</p>
-     <div className="counters">
-       <div><strong>8s</strong><span>Orbit film</span></div>
-       <div><strong><span id="c2">0</span></strong><span>Colours live</span></div>
-       <div><strong><span id="c3">0</span>h</strong><span>First fitting*</span></div>
-     </div>
-    </div>
-    <div className="film-overlay ov-notes">
-     <p className="eyebrow">Fabric Notes</p>
-     <h2>Cloth with a memory</h2>
-     {NOTES.map(n=><div className="note-card" key={n.name}>
-       <div className="note-swatch" style={{background:n.grad}}/>
-       <div><strong>{n.name}</strong><span>{n.note}</span></div></div>)}
-     <Link className="btn-ghost" href="/fabrics" style={{marginTop:'.6rem',pointerEvents:'auto'}}>Explore all fabrics</Link>
-    </div>
-    </div>
-    <div className="scroll-hint">SCROLL<i/></div>
-    <div className="film-progress"><i/></div>
    </div>
-  </div>
+   <div className="scroll-hint">SCROLL<i/></div>
+  </section>
+
+  <div className="page-body">
+  <section className="section notes-section">
+   <div className="section-head reveal">
+    <p className="eyebrow">Fabric Notes · The Light Journey</p>
+    <h2>Cloth with a memory</h2>
+    <p>Hand-finished folds, sheen that answers the light — every angle of the cloth checked honestly before cutting begins.</p>
+    <div className="counters">
+      <div><strong>8s</strong><span>Orbit film</span></div>
+      <div><strong><span id="c2">0</span></strong><span>Colours live</span></div>
+      <div><strong><span id="c3">0</span>h</strong><span>First fitting*</span></div>
+    </div>
+   </div>
+   <div className="notes-grid">
+    {NOTES.map(n=><div className="note-card reveal" key={n.name}>
+      <div className="note-swatch" style={{background:n.grad}}/>
+      <div><strong>{n.name}</strong><span>{n.note}</span></div></div>)}
+   </div>
+   <Link className="btn-ghost reveal" href="/fabrics" style={{marginTop:'1.6rem'}}>Explore all fabrics</Link>
+  </section>
   <section className="section" id="studio">
    <div className="section-head reveal">
     <p className="eyebrow">Now In Your Hands</p>
@@ -110,5 +90,6 @@ export default function Home(){
    </div>
    <p className="muted" style={{marginTop:'1.4rem',fontSize:'.88rem'}}>* Demo prices for illustration only.</p>
   </section>
- </>;
+  </div>
+ </div>;
 }

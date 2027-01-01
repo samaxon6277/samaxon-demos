@@ -21,12 +21,12 @@ export const PRODUCTS: Product[] = [
   { slug: "sitare-earrings", name: "Sitare Diamond Earrings", collection: "Bridal", type: "Earrings", metal: "Platinum", stone: "Diamond", price: 132000, carat: "1.60 ct pair", blurb: "Two brilliant stars in platinum, cut to catch candlelight first.", sizes: oneSize },
   { slug: "resham-ruby-earrings", name: "Resham Ruby Earrings", collection: "Signature", type: "Earrings", metal: "Yellow Gold", stone: "Ruby", price: 84500, carat: "2.30 ct pair", blurb: "Ruby drops that move like silk when you turn your head.", sizes: oneSize },
   { slug: "subah-sapphire-earrings", name: "Subah Sapphire Studs", collection: "Everyday", type: "Earrings", metal: "White Gold", stone: "Sapphire", price: 49250, carat: "0.90 ct pair", blurb: "Morning-blue studs for every day that deserves a little ceremony.", sizes: oneSize },
-  { slug: "kangan-diamond-bracelet", name: "Kangan Diamond Bracelet", collection: "Bridal", type: "Bracelet", metal: "Yellow Gold", stone: "Diamond", price: 210000, carat: "4.10 ct total", blurb: "A river of diamonds in a hand-hinged gold kangan, made to be inherited.", sizes: ["2.4", "2.6", "2.8"] },
+  { slug: "kangan-diamond-bracelet", name: "Kangan Diamond Bracelet", collection: "Bridal", type: "Bracelet", metal: "Yellow Gold", stone: "Diamond", price: 210000, carat: "4.10 ct total", blurb: "A river of diamonds in a hand-hinged gold kangan (bangle), made to be inherited.", sizes: ["2.4", "2.6", "2.8"] },
   { slug: "halki-pearl-bracelet", name: "Halki Pearl Bracelet", collection: "Everyday", type: "Bracelet", metal: "Rose Gold", stone: "Pearl", price: 38500, carat: "7 mm pearls", blurb: "A light strand of pearls with a single rose-gold charm.", sizes: ["2.4", "2.6", "2.8"] },
 ];
 
 export const COLLECTIONS = [
-  { name: "Bridal" as const, line: "For the day everything changes", copy: "Solitaires, kangan and pearl strands made to be worn once — and remembered forever. (Demo collection)" },
+  { name: "Bridal" as const, line: "For the day everything changes", copy: "Solitaires, kangan bangles and pearl strands made to be worn once — and remembered forever. (Demo collection)" },
   { name: "Signature" as const, line: "The house hand, unmistakable", copy: "Emerald, ruby and sapphire in AUREYA's soft-claw setting — colour, held gently. (Demo collection)" },
   { name: "Everyday" as const, line: "Ceremony, daily", copy: "Fine chains, studs and pendants that live with you, not in a locker. (Demo collection)" },
 ];

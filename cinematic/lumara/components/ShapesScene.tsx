@@ -1,18 +1,18 @@
 'use client';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 type KF = { p: [number,number,number]; s: number }[];
 const KEYS: Record<string, KF> = {
  ring:   [{p:[2.9,1.7,-.6],s:1},{p:[-3.4,1.2,1.2],s:.9},{p:[-2.7,.4,-1.4],s:.85},{p:[0,2.15,0],s:.8},{p:[3.1,1.5,-.8],s:.95}],
- spiral: [{p:[4.3,-.7,-1.2],s:1},{p:[3.6,1.6,1],s:.9},{p:[2.8,-.5,-1.6],s:.9},{p:[0,.72,0],s:.85},{p:[-3.6,-.9,-1],s:.95}],
+ spiral: [{p:[4.0,-.7,-1.2],s:1},{p:[3.6,1.6,1],s:.9},{p:[2.8,-.5,-1.6],s:.9},{p:[0,.72,0],s:.85},{p:[-3.6,-.9,-1],s:.95}],
  sphere: [{p:[1.9,.1,.4],s:1},{p:[.4,-1.9,1.6],s:1.1},{p:[0,-.55,0],s:1.72},{p:[0,-.72,0],s:1.15},{p:[0,.1,-.4],s:1.5}],
- hex:    [{p:[-4.7,2.7,-1.6],s:1},{p:[-1.6,-2.2,1.4],s:.95},{p:[2.6,1.8,-1.8],s:.9},{p:[0,-2.05,0],s:.9},{p:[-3.2,1.9,-1.2],s:.95}],
+ hex:    [{p:[-5.6,3.15,-2.0],s:.85},{p:[-1.6,-2.2,1.4],s:.95},{p:[2.6,1.8,-1.8],s:.9},{p:[0,-2.05,0],s:.9},{p:[-3.2,1.9,-1.2],s:.95}],
  orb:    [{p:[3.6,2.6,-.2],s:1},{p:[4,-.4,1.8],s:1.15},{p:[-2.9,-1.7,-1.2],s:1},{p:[1.9,1.35,.6],s:.9},{p:[2.2,2.7,0],s:1}],
  ribbon: [{p:[.1,-2.9,-.8],s:1},{p:[1.8,2.4,1.5],s:.9},{p:[-3.1,2,-1.8],s:.85},{p:[-1.9,-1.3,.6],s:.9},{p:[3.4,-2,-.6],s:.95}],
- bead:   [{p:[-1.4,2.9,-.6],s:1},{p:[-4.2,.6,1.6],s:1.1},{p:[3.2,-2,-1.4],s:1},{p:[-1.8,1.5,.4],s:.85},{p:[-2.4,-2.6,0],s:1}],
+ bead:   [{p:[-2.6,3.35,-1.0],s:1},{p:[-4.2,.6,1.6],s:1.1},{p:[3.2,-2,-1.4],s:1},{p:[-1.8,1.5,.4],s:.85},{p:[-2.4,-2.6,0],s:1}],
 };
 /* approximate visual radius of each shape, for the fish-flee sense zone */
 const RADIUS: Record<string, number> = { ring:.98, spiral:1.05, sphere:1.18, hex:.78, orb:.5, ribbon:.95, bead:.38 };
@@ -50,7 +50,7 @@ function Rig({progress,mobile}:{progress:React.RefObject<number>;mobile:boolean}
  useStudioEnv();
  const group=useRef<THREE.Group>(null!);
  const refs=useRef<Record<string,THREE.Group|null>>({});
- const cur=useRef(0); const mouse=useRef({x:0,y:0});
+ const cur=useRef(0); const mouse=useRef({x:0,y:0}); const time=useRef(0);
  const {camera}=useThree();
  const helix=useMemo(helixGeo,[]); const ribbon=useMemo(ribbonGeo,[]);
  /* pointer in NDC, tracked on the window so shapes react even over text/cards */
@@ -79,9 +79,11 @@ function Rig({progress,mobile}:{progress:React.RefObject<number>;mobile:boolean}
   iridescence:.32,iridescenceIOR:1.3,specularIntensity:1.15,envMapIntensity:1.45});
  useFrame((state,rawDt)=>{
   const dt=Math.min(rawDt,.033);
+  /* Own accumulated time: no clock jump when returning from a hidden tab. */
+  time.current+=dt;
   const target=progress.current??0;
-  cur.current=THREE.MathUtils.damp(cur.current,target,4.2,Math.min(rawDt,.05));
-  const p=cur.current,t=state.clock.elapsedTime;
+  cur.current=THREE.MathUtils.damp(cur.current,target,4.2,dt);
+  const p=cur.current,t=time.current;
   const ptr=pointer.current;
   mouse.current.x=THREE.MathUtils.damp(mouse.current.x,ptr.active?ptr.x:0,3,dt);
   mouse.current.y=THREE.MathUtils.damp(mouse.current.y,ptr.active?ptr.y:0,3,dt);
@@ -96,12 +98,18 @@ function Rig({progress,mobile}:{progress:React.RefObject<number>;mobile:boolean}
    const g=refs.current[k]; if(!g) return;
    const s=sample(KEYS[k],p);
    tmp.base.set(s.x*spread, s.y*(mobile?.8:1)+Math.sin(t*.9+idx*1.7)*.14, s.z);
+   if(mobile){tmp.base.x=THREE.MathUtils.clamp(tmp.base.x,-2.6,2.6);
+    /* In portrait the hex and bead used to sit over the copy — push them
+       towards the edges during the hero phase; the offset melts away on scroll. */
+    const heroK=1-THREE.MathUtils.smoothstep(p,0,.25);
+    if(k==='hex'){tmp.base.x-=1.9*heroK;tmp.base.y+=.9*heroK;}
+    if(k==='bead'){tmp.base.x+=2.4*heroK;tmp.base.y+=.7*heroK;}}
    const f=fish.current[k]??(fish.current[k]={off:new THREE.Vector3(),vel:new THREE.Vector3(),spin:0});
    /* fish physics: dart away from a near pointer (with a sideways swirl,
       like a fish flicking its tail), then a soft spring brings it home.
       Sub-stepped so the dart stays lively even if a frame runs long. */
-   const steps=Math.min(7,Math.max(1,Math.round(rawDt/.016)));
-   const sdt=Math.min(rawDt,.12)/steps;
+   const steps=Math.min(7,Math.max(1,Math.round(dt/.016)));
+   const sdt=dt/steps;
    for(let step=0;step<steps;step++){
    if(havePtr){
     tmp.dir.copy(tmp.base).add(f.off).sub(tmp.hit);
@@ -123,7 +131,7 @@ function Rig({progress,mobile}:{progress:React.RefObject<number>;mobile:boolean}
      f.vel.addScaledVector(tmp.dir,2.6*(1-d/(sense*1.9)));
     }
    }
-   /* soft spring home + gentle damping = naram wapas, no jhatka */
+   /* Soft spring home plus gentle damping = a gentle return, no jerk. */
    f.vel.addScaledVector(f.off,-11*sdt);
    f.vel.multiplyScalar(Math.exp(-3.6*sdt));
    if(f.vel.length()>7.5)f.vel.setLength(7.5);
@@ -142,6 +150,11 @@ function Rig({progress,mobile}:{progress:React.RefObject<number>;mobile:boolean}
   pointer.current.burst=0;
   group.current.rotation.y=mouse.current.x*.1+Math.sin(p*Math.PI)*.22;
   group.current.rotation.x=-mouse.current.y*.06;
+  /* Mobile hero: copy above, shapes below — no overlap with the text.
+     As soon as scrolling begins, the shapes ease gently into the centre. */
+  const lift=mobile?-1.55*(1-THREE.MathUtils.smoothstep(p,0,.25)):0;
+  group.current.position.y=THREE.MathUtils.damp(group.current.position.y,lift,4,dt);
+  group.current.position.x=THREE.MathUtils.damp(group.current.position.x,mobile?.5*(1-THREE.MathUtils.smoothstep(p,0,.25)):0,4,dt);
   camera.position.z=THREE.MathUtils.damp(camera.position.z, (mobile?12.6:9.2)-Math.sin(Math.min(p*1.15,1)*Math.PI)*2.4, 3, dt);
   camera.position.y=THREE.MathUtils.damp(camera.position.y, mouse.current.y*.45+Math.sin(p*Math.PI*2)*.35, 3, dt);
   camera.lookAt(0,0,0);
@@ -161,7 +174,19 @@ function Rig({progress,mobile}:{progress:React.RefObject<number>;mobile:boolean}
  </group>);
 }
 export default function ShapesScene({progress,mobile}:{progress:React.RefObject<number>;mobile:boolean}){
- return(<Canvas dpr={mobile?[1.25,1.75]:[1.25,2]} camera={{position:[0,0,9.2],fov:46,near:.1,far:60}}
+ /* Rendering stops completely while the tab is hidden or the hero is off screen. */
+ const [live,setLive]=useState(true); const host=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  let vis=!document.hidden,near=true;
+  const apply=()=>setLive(vis&&near);
+  const onVis=()=>{vis=!document.hidden;apply();};
+  document.addEventListener('visibilitychange',onVis);
+  const io=new IntersectionObserver(es=>{near=es[0].isIntersecting;apply();},{rootMargin:'120px'});
+  if(host.current)io.observe(host.current);
+  return()=>{document.removeEventListener('visibilitychange',onVis);io.disconnect();};
+ },[]);
+ return(<div ref={host} style={{position:'absolute',inset:0}}><Canvas frameloop={live?'always':'never'}
+  dpr={mobile?[1,1.5]:[1,2]} camera={{position:[0,0,9.2],fov:46,near:.1,far:60}}
   gl={{antialias:true,alpha:true,powerPreference:'high-performance',stencil:false}}
   onCreated={({gl})=>{gl.toneMappingExposure=1.05;gl.transmissionResolutionScale=mobile?0.45:0.65;}}>
   <ambientLight intensity={.55}/><hemisphereLight args={['#ffffff','#9fd8c9',.75]}/>
@@ -170,5 +195,5 @@ export default function ShapesScene({progress,mobile}:{progress:React.RefObject<
   <directionalLight position={[-4,6,-6]} intensity={.8} color="#ffffff"/>
   <pointLight position={[0,3,5]} intensity={26} color="#ffffff"/>
   <Rig progress={progress} mobile={mobile}/>
- </Canvas>);
+ </Canvas></div>);
 }

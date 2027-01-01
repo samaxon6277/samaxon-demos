@@ -1,5 +1,4 @@
-// Shared mutable film state: GSAP writes progress, the Earth frame sequence reads it every frame.
-export const film = { progress: 0, textureReady: false, firstFrame: false, framesLoaded: 0 };
+// Demo orbital-census figures (labelled on screen wherever they appear).
 
 const POINTS: Array<[number, number, number]> = [
   // progress, year, debris count (demo figures, labelled on screen)

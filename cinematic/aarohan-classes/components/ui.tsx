@@ -46,7 +46,7 @@ export function Loader() {
       <div className="loader-steps"><i /><i /><i /><i /></div>
       <div className="loader-name">Aarohan <b>Classes</b></div>
       <div className="loader-bar"><i style={{ width: `${pct}%` }} /></div>
-      <div className="loader-pct">SEEDHIYAN TAIYAR HO RAHI HAIN · {pct}%</div>
+      <div className="loader-pct">BUILDING THE STEPS · {pct}%</div>
     </div>
   );
 }
@@ -118,7 +118,7 @@ export function Nav() {
           </nav>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
             <Link href="/admission" className="btn btn-amber nav-cta">Free Demo Class</Link>
-            <button className="menu-btn" onClick={() => setOpen(true)} aria-label="Menu kholo">
+            <button className="menu-btn" onClick={() => setOpen(true)} aria-label="Open menu">
               MENU <span className="bars"><i /><i /><i /></span>
             </button>
           </div>
@@ -128,7 +128,7 @@ export function Nav() {
       <aside className={`drawer${open ? ' open' : ''}`} aria-hidden={!open}>
         <div className="drawer-head">
           <span>MENU — AAROHAN CLASSES</span>
-          <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Menu band karo">{I.close}</button>
+          <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Close menu">{I.close}</button>
         </div>
         <nav>
           {PAGES.map((p, i) => (
@@ -138,8 +138,8 @@ export function Nav() {
           ))}
         </nav>
         <div className="drawer-foot">
-          <Link href="/admission" className="btn btn-primary" style={{ width: '100%' }}>Free Demo Class Book Karo {I.arrow}</Link>
-          <span className="demo-tag" style={{ justifyContent: 'center' }}>Demo website — saari jaankari sample hai</span>
+          <Link href="/admission" className="btn btn-primary" style={{ width: '100%' }}>Book a Free Demo Class {I.arrow}</Link>
+          <span className="demo-tag" style={{ justifyContent: 'center' }}>Demo website — all information is sample data</span>
         </div>
       </aside>
     </>
@@ -157,9 +157,9 @@ export function Footer() {
               <span className="logo-txt"><b style={{ color: '#fff' }}>Aarohan Classes</b><span>JEE · NEET · Boards</span></span>
             </Link>
             <p style={{ lineHeight: 1.7, fontSize: 15, maxWidth: 320 }}>
-              Har seedhi, manzil ke kareeb. Chhote batches, roz practice aur har student par personal dhyaan — yahi Aarohan ka tareeka hai.
+              Every step, closer to the goal. Small batches, daily practice and personal attention for every student — that is the Aarohan way.
             </p>
-            <p style={{ marginTop: 14 }}><span className="demo-tag">Demo website — sample jaankari</span></p>
+            <p style={{ marginTop: 14 }}><span className="demo-tag">Demo website — sample information</span></p>
           </div>
           <div>
             <h4>Courses</h4>
@@ -176,7 +176,7 @@ export function Footer() {
             <Link href="/gallery">Gallery</Link>
           </div>
           <div>
-            <h4>Sampark</h4>
+            <h4>Contact</h4>
             <Link href="/admission">Admission / Free Demo</Link>
             <Link href="/faq">FAQ</Link>
             <Link href="/contact">Contact</Link>
@@ -184,7 +184,7 @@ export function Footer() {
           </div>
         </div>
         <div className="foot-bottom">
-          <span>© 2027 Aarohan Classes — Demo website. Naam, fees aur results sample hain.</span>
+          <span>© 2027 Aarohan Classes — Demo website. Names, fees and results are samples.</span>
           <a className="crafted" href="https://samaxon.site" target="_blank" rel="noreferrer">
             {I.spark} Crafted by SamaXon Digital Solutions
           </a>
@@ -212,7 +212,7 @@ export function PageHero({ crumb, title, sub }: { crumb: string; title: ReactNod
         <div className="crumbs"><Link href="/">Home</Link><span>/</span><span style={{ color: 'var(--indigo)' }}>{crumb}</span></div>
         <h1>{title}</h1>
         <p>{sub}</p>
-        <p style={{ marginTop: 18 }}><span className="demo-tag">Demo sample — asal jaankari institute se confirm karein</span></p>
+        <p style={{ marginTop: 18 }}><span className="demo-tag">Demo sample — please confirm real details with the institute</span></p>
       </div>
     </section>
   );
@@ -224,12 +224,12 @@ export function CtaBand() {
       <div className="wrap">
         <Reveal>
           <div className="cta-band">
-            <span className="eyebrow" style={{ color: '#FCD34D' }}>Pehli seedhi muft hai</span>
-            <h2>Ek free demo class me<br />khud dekh lo farq.</h2>
-            <p>Koi fees nahi, koi zabardasti nahi. Class attend karo, teachers se milo, phir faisla karo. (Demo website — booking sample hai.)</p>
+            <span className="eyebrow" style={{ color: '#FCD34D' }}>The first step is free</span>
+            <h2>Experience the difference<br />in one free demo class.</h2>
+            <p>No fees, no pressure. Attend the class, meet the teachers, then decide. (Demo website — booking is a sample.)</p>
             <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap', position: 'relative' }}>
-              <Link href="/admission" className="btn btn-amber">Free Demo Book Karo {I.arrow}</Link>
-              <Link href="/courses" className="btn btn-ghost">Courses Dekho</Link>
+              <Link href="/admission" className="btn btn-amber">Book a Free Demo {I.arrow}</Link>
+              <Link href="/courses" className="btn btn-ghost">Explore Courses</Link>
             </div>
           </div>
         </Reveal>

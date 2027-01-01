@@ -1,8 +1,10 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
-/* Real AI hotel imagery — stills from the Flow/Veo luxury-hotel walkthrough film.
-   No code-drawn palace/items anywhere. Desktop frame N pairs with mobile frame ceil(N/2). */
+/* Real AI hotel imagery — stills taken from the walkthrough film itself.
+   No code-drawn palace/items anywhere. Frame numbers from the old data map
+   onto the film stills so early scenes show the lobby, late ones the suite. */
+const STILLS = ['/film/still-0.4.jpg','/film/still-1.6.jpg','/film/still-2.8.jpg','/film/still-4.0.jpg','/film/still-5.2.jpg','/film/still-6.4.jpg','/film/still-7.6.jpg'];
 const SCENE_FRAMES: Record<string, number[]> = {
   resort:[6,18,30], lobby:[10,18,24,32], pool:[14,22,28], fountain:[16,26,34],
   villa:[84,92,96], terrace:[80,88,94], dining:[18,26,32], cafe:[12,20,28], night:[44,56,68],
@@ -11,12 +13,9 @@ export function ArtScene({scene='resort', title='', frame}:{scene?:string;hue?:s
   const list = SCENE_FRAMES[scene] || SCENE_FRAMES.resort;
   const hash = [...title].reduce((a,c)=>a+c.charCodeAt(0),0);
   const n = frame ?? list[hash % list.length];
-  const pad = (v:number)=>String(v).padStart(3,'0');
+  const src = STILLS[Math.min(STILLS.length-1, Math.max(0, Math.round(n/16)))];
   return (
-    <picture>
-      <source media="(max-width: 768px)" srcSet={`/film/mobile/${pad(Math.ceil(n/2))}.webp`} />
-      <img className="art-svg art-photo" src={`/film/desktop/${pad(n)}.webp`} alt={title ? `${title} — Emerald Aurelia luxury hotel` : 'Emerald Aurelia luxury hotel interior'} loading="lazy" />
-    </picture>
+    <img className="art-svg art-photo" src={src} alt={title ? `${title} — Emerald Aurelia luxury hotel` : 'Emerald Aurelia luxury hotel interior'} loading="lazy" />
   );
 }
 

@@ -103,7 +103,7 @@ function BookStack({ pos, rot = 0, s = 1 }: any) {
 
 function OpenBook({ pos, s = 1 }: any) {
   const lt = useMemo(() => pageTexture('Aarohan'), []);
-  const rt = useMemo(() => pageTexture('Manzil'), []);
+  const rt = useMemo(() => pageTexture('The Goal'), []);
   return (
     <group position={pos} scale={s} rotation={[-.32, 0, 0]}>
       <mesh position={[-1.02, 0, 0]} rotation={[0, 0, .1]} castShadow><boxGeometry args={[2.05, .16, 2.7]} /><meshStandardMaterial color={INDIGO} roughness={.5} /></mesh>
@@ -215,7 +215,7 @@ function Campus() {
       </mesh>
       <mesh position={[0, -.55, 9.5]} receiveShadow><boxGeometry args={[6.4, .18, 6]} /><meshStandardMaterial color="#F1E9FF" roughness={.95} /></mesh>
 
-      {/* staircase — the aarohan */}
+      {/* staircase — the ascent */}
       {Array.from({ length: STEPS }).map((_, i) => {
         const p = stepPos(i);
         const t = i / (STEPS - 1);
@@ -333,7 +333,7 @@ function CameraRig({ progressRef }: { progressRef: React.MutableRefObject<number
     const pos = curves.pos.getPoint(eased);
     const mobile = size.width < 760;
     if (mobile) { pos.x *= 1.02; pos.z += 8; pos.y += 1.6; }
-    // gentle breathing sway, never a jhatka
+    // gentle breathing sway, never a jolt
     pos.y += Math.sin(state.clock.elapsedTime * .5) * .12;
     camera.position.copy(pos);
     const look = curves.look.getPoint(eased);

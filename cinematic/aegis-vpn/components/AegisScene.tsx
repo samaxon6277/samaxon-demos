@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { film, seg, ease, clamp01 } from "@/lib/film";
@@ -25,6 +25,18 @@ const fresnel = (color: string, power: number, intensity: number) =>
   });
 
 const R = 1.55;
+/* Soft round sprite for points — default square points read as stray
+   grey squares when a star drifts near the camera. */
+function dotTexture() {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const x = c.getContext("2d")!;
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, "rgba(255,255,255,1)");
+  g.addColorStop(0.4, "rgba(255,255,255,.85)");
+  g.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c); return t;
+}
 function latLon(lat: number, lon: number, r: number): THREE.Vector3 {
   const phi = ((90 - lat) * Math.PI) / 180, th = ((lon + 180) * Math.PI) / 180;
   return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th));
@@ -42,10 +54,16 @@ function World() {
   const { size } = useThree();
   const mobile = size.width < 700;
 
+  const texState = useRef({ loaded: false, fade: 0 });
+  const earthMat = useRef<THREE.MeshStandardMaterial>(null!);
+  const smoothP = useRef(0); const time = useRef(0);
+  const tmpV = useMemo(() => new THREE.Vector3(), []);
   const assets = useMemo(() => {
-    const tex = new THREE.TextureLoader().load("/earth-texture.webp");
+    const tex = new THREE.TextureLoader().load("/earth-texture.webp", () => { texState.current.loaded = true; });
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    const dot = dotTexture();
 
     const SN = mobile ? 500 : 950, sp = new Float32Array(SN * 3);
     for (let i = 0; i < SN; i++) {
@@ -80,7 +98,7 @@ function World() {
     void hub;
 
     return {
-      tex, starGeo, domeGeo, arcCurves, arcGeos,
+      tex, dot, starGeo, domeGeo, arcCurves, arcGeos,
       globeMat: fresnel("#2563eb", 3.2, 0.9),
       haloMat: fresnel("#0ea5e9", 2.6, 0.35),
     };
@@ -101,12 +119,16 @@ function World() {
     }
   };
 
-  useFrame((state) => {
-    const p = film.progress, t = state.clock.elapsedTime;
+  useFrame((state, rawDt) => {
+    const dt = Math.min(rawDt, 0.05);
+    time.current += dt; /* No clock jump when returning to the tab. */
+    /* Scroll progress is damped, so native and touch scroll steps stay smooth too. */
+    smoothP.current = THREE.MathUtils.damp(smoothP.current, film.progress, 5.5, dt);
+    const p = smoothP.current, t = time.current;
     (window as unknown as { __aegisProgress: number; __aegisDrag: number }).__aegisProgress = p;
     (window as unknown as { __aegisDrag: number }).__aegisDrag = film.dragX;
     collect(globe.current, "g"); collect(dome.current, "d");
-    const offX = mobile ? 0 : 1.55, baseScale = mobile ? 0.72 : 1;
+    const offX = mobile ? 0 : 1.72, baseScale = mobile ? 0.72 : 1;
 
     // Digital Earth: hero from the first frame, stays through chapters 1-2,
     // dissolves into the protection dome in chapter 3.
@@ -114,9 +136,15 @@ function World() {
     const gPresence = 1 - gOut;
     const zoom = ease(seg(p, 0.18, 0.42)); // chapter 1: lean in closer
     globe.current.visible = gPresence > 0.01;
-    globe.current.position.set(offX, (mobile ? 1.42 : 0.12) + gOut * 1.3, 0);
-    globe.current.scale.setScalar(Math.max(0.001, baseScale * (mobile ? 0.8 : 1.02) * (1 + zoom * 0.14) * (1 - gOut * 0.35)));
-    if (!film.dragging) { film.dragX += film.dragVel; film.dragVel *= 0.94; }
+    globe.current.position.set(offX, (mobile ? 1.78 : 0.12) + gOut * 1.3, 0);
+    globe.current.scale.setScalar(Math.max(0.001, baseScale * (mobile ? 0.7 : 1.12) * (1 + zoom * 0.14) * (1 - gOut * 0.35)));
+    /* Frame-rate-independent inertia (previously a per-frame 0.94, which
+       felt different at 120Hz than at 30fps). */
+    if (!film.dragging && film.dragVel !== 0) {
+      film.dragX += film.dragVel * dt * 60;
+      film.dragVel *= Math.exp(-3.7 * dt);
+      if (Math.abs(film.dragVel) < 0.0004) film.dragVel = 0;
+    }
     // Start facing India/Asia (Mumbai hub), scroll turns the Earth westward.
     globeSpin.current.rotation.y = -3.95 + t * 0.03 + film.dragX + ease(seg(p, 0.1, 0.66)) * 1.55;
     globeSpin.current.rotation.x = 0.2;
@@ -130,11 +158,13 @@ function World() {
     pulses.current.children.forEach((s, i) => {
       const curve = assets.arcCurves[i % assets.arcCurves.length];
       const u = (t * 0.14 + i * 0.23) % 1;
-      s.position.copy(curve.getPoint(u));
+      s.position.copy(curve.getPoint(u, tmpV));
       const fade = Math.sin(u * Math.PI);
       s.scale.setScalar(0.6 + fade * 0.9);
     });
-    applyOpacity(mats.current.g, gPresence);
+    /* Once the Earth texture arrives, the whole globe fades in gently — no sudden pop. */
+    texState.current.fade = THREE.MathUtils.damp(texState.current.fade, texState.current.loaded ? 1 : 0, 3.5, dt);
+    applyOpacity(mats.current.g, gPresence * texState.current.fade);
 
     // Protection dome
     const dIn = ease(seg(p, 0.7, 0.84));
@@ -159,15 +189,15 @@ function World() {
       <pointLight position={[4, 3, 5]} intensity={60} color="#38bdf8" />
       <pointLight position={[-5, -2, 3]} intensity={30} color="#2563eb" />
       <points geometry={assets.starGeo}>
-        <pointsMaterial size={0.045} color="#93c5fd" transparent opacity={0.75} depthWrite={false} />
+        <pointsMaterial size={0.055} map={assets.dot} alphaMap={assets.dot} color="#93c5fd" transparent opacity={0.8} depthWrite={false} />
       </points>
 
       {/* DIGITAL EARTH — real map texture, server markers, user pulses, routes */}
       <group ref={globe}>
         <group ref={globeSpin}>
           <mesh renderOrder={1}>
-            <sphereGeometry args={[R, 64, 64]} />
-            <meshStandardMaterial map={assets.tex} emissiveMap={assets.tex} emissive="#7dd3fc"
+            <sphereGeometry args={[R, 96, 96]} />
+            <meshStandardMaterial ref={earthMat} map={assets.tex} emissiveMap={assets.tex} emissive="#7dd3fc"
               emissiveIntensity={0.55} roughness={0.55} metalness={0.15} transparent opacity={1} />
           </mesh>
           {assets.arcGeos.map((g, i) => (
@@ -229,7 +259,7 @@ function World() {
       {/* PROTECTION DOME */}
       <group ref={dome}>
         <points geometry={assets.domeGeo}>
-          <pointsMaterial size={0.04} color="#7dd3fc" transparent opacity={0.8} depthWrite={false} blending={THREE.AdditiveBlending} />
+          <pointsMaterial size={0.05} map={assets.dot} alphaMap={assets.dot} color="#7dd3fc" transparent opacity={0.8} depthWrite={false} blending={THREE.AdditiveBlending} />
         </points>
         <mesh>
           <sphereGeometry args={[2.15, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
@@ -260,9 +290,23 @@ function World() {
 }
 
 export default function AegisScene() {
+  const [live, setLive] = useState(true);
+  const host = useRef<HTMLDivElement>(null);
+  const [mobile] = useState(() => typeof window !== "undefined" && matchMedia("(max-width:760px)").matches);
+  useEffect(() => {
+    let vis = !document.hidden, near = true;
+    const apply = () => setLive(vis && near);
+    const onVis = () => { vis = !document.hidden; apply(); };
+    document.addEventListener("visibilitychange", onVis);
+    const io = new IntersectionObserver((es) => { near = es[0].isIntersecting; apply(); }, { rootMargin: "120px" });
+    if (host.current) io.observe(host.current);
+    return () => { document.removeEventListener("visibilitychange", onVis); io.disconnect(); };
+  }, []);
   return (
+    <div ref={host} style={{ position: "absolute", inset: 0 }}>
     <Canvas
-      dpr={[1, 1.75]}
+      frameloop={live ? "always" : "never"}
+      dpr={mobile ? [1, 1.5] : [1, 2]}
       camera={{ position: [0, 0, 7.4], fov: 42 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ touchAction: "pan-y" }}
@@ -270,5 +314,6 @@ export default function AegisScene() {
     >
       <World />
     </Canvas>
+    </div>
   );
 }

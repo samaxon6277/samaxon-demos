@@ -38,7 +38,7 @@ export function Header(){
     const update=()=>{
       const y=window.scrollY, dy=y-lastY;
       setScrolled(y>40);
-      // hide on scroll down, return on scroll up — small dead-zone = zero jhatka
+      // hide on scroll down, return on scroll up — small dead-zone = zero judder
       if(y<120) setHidden(false);
       else if(dy>7) setHidden(true);
       else if(dy<-5) setHidden(false);

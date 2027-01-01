@@ -34,6 +34,7 @@ const HeartIcon = ({ filled = false }: { filled?: boolean }) => (
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const { bagCount, wishlist, setDrawer } = useStore();
 
@@ -42,6 +43,7 @@ export function Nav() {
     let last = window.scrollY, acc = 0, raf = 0;
     const on = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0;
       const y = window.scrollY; const d = y - last; last = y;
+      setScrolled(y > 80);
       if (y < 140) { setHidden(false); acc = 0; return; }
       acc += d;
       if (acc > 26) { setHidden(true); acc = 0; }
@@ -59,7 +61,7 @@ export function Nav() {
 
   return (
     <>
-      <header className={`nav${hidden && !open ? " nav-hidden" : ""}`}>
+      <header className={`nav${scrolled ? " scrolled" : ""}${hidden && !open ? " nav-hidden" : ""}`}>
         <Link href="/" className="brand" aria-label="AUREYA home">
           <GemMark />
           <span>AUREYA<small>LUXURY JEWELLERY · DEMO</small></span>
